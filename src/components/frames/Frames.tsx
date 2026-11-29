@@ -8,8 +8,6 @@ import { ZoomIn } from "lucide-react";
 export interface FramesProps {
   entries: FrameEntry[];
   onOpen: (entry: FrameEntry) => void;
-  title?: string;
-  wireCount?: number;
 }
 
 const asset = (path: string) => `/${path.replace(/^\//, "")}`;
@@ -19,115 +17,131 @@ const getWebpAsset = (path: string) => {
 };
 
 const TILT_ANGLES = [
-  "-2deg",
-  "1.8deg",
-  "-1.4deg",
-  "2.2deg",
-  "-2deg",
-  "1.5deg",
-  "-2.4deg",
-  "1.7deg",
+  "-1.6deg",
+  "1.4deg",
   "-1.2deg",
-  "2deg",
+  "1.8deg",
+  "-1.5deg",
+  "1.2deg",
+  "-1.8deg",
+  "1.5deg",
 ];
 
-export function Frames({ entries, onOpen, wireCount }: FramesProps) {
-  // If there are more than 5 entries (e.g. 10 competitions), split across 2 wire tiers for balanced gallery composition
-  const shouldSplitTiers = entries.length > 5;
-  const tiers = shouldSplitTiers
-    ? [entries.slice(0, Math.ceil(entries.length / 2)), entries.slice(Math.ceil(entries.length / 2))]
-    : [entries];
-
-  let globalIndex = 0;
-
+export function Frames({ entries, onOpen }: FramesProps) {
   return (
-    <div className={`frames-gallery ${entries.length === 1 ? "frames-gallery--single" : ""}`}>
-      {tiers.map((tierEntries, tierIndex) => (
-        <div key={`tier-${tierIndex}`} className="frames-tier">
-          {/* Horizontal suspension clothesline wire across the wall */}
-          <div className="frames-wire-cable" aria-hidden="true">
-            <span className="frames-wire-sag" />
-          </div>
+    <div className="gallery-wall-layout">
+      <div className="gallery-frames-grid">
+        {entries.map((entry, index) => {
+          const tilt = TILT_ANGLES[index % TILT_ANGLES.length];
 
-          <div className="frames-row">
-            {tierEntries.map((entry) => {
-              const tilt = TILT_ANGLES[globalIndex % TILT_ANGLES.length];
-              const currentIndex = globalIndex++;
-
-              return (
-                <div
-                  key={entry.id}
-                  className="frame-suspension-assembly"
-                  style={{ "--tilt": tilt } as React.CSSProperties}
+          return (
+            <div
+              key={entry.id}
+              className="gallery-frame-assembly"
+              style={{ "--tilt": tilt } as React.CSSProperties}
+            >
+              {/* Wall Nail Pin & Triangular Hanging Wire (/\ Hanger) */}
+              <div className="gallery-hanger" aria-hidden="true">
+                <svg
+                  className="gallery-wire-svg"
+                  viewBox="0 0 140 44"
+                  preserveAspectRatio="none"
                 >
-                  {/* Wooden Clothespin / Peg on Wire */}
-                  <div className="frame-peg" aria-hidden="true" />
+                  {/* Left Wire Cord */}
+                  <line
+                    x1="70"
+                    y1="6"
+                    x2="14"
+                    y2="42"
+                    stroke="#222222"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                  />
+                  {/* Right Wire Cord */}
+                  <line
+                    x1="70"
+                    y1="6"
+                    x2="126"
+                    y2="42"
+                    stroke="#222222"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                  />
+                  {/* Wall Nail Head */}
+                  <circle
+                    cx="70"
+                    cy="6"
+                    r="4.5"
+                    fill="#333333"
+                    stroke="#111111"
+                    strokeWidth="1.5"
+                  />
+                  <circle cx="68.5" cy="4.5" r="1.5" fill="#FFFFFF" opacity="0.6" />
+                </svg>
+              </div>
 
-                  {/* Dual Graphite Suspension Cords */}
-                  <div className="frame-cords" aria-hidden="true">
-                    <span className="frame-cord frame-cord--left" />
-                    <span className="frame-cord frame-cord--right" />
-                  </div>
+              {/* Wooden Picture Frame Interactive Button */}
+              <button
+                className="gallery-frame-card"
+                type="button"
+                onClick={() => onOpen(entry)}
+                aria-label={`Inspect ${entry.name}: ${entry.result}`}
+              >
+                {/* Outer Wooden Moulding */}
+                <div className="frame-wood-outer">
+                  {/* Inner Paper Matting (Passe-Partout) */}
+                  <div className="frame-matting">
+                    {/* Viewport for Certificate / Artwork */}
+                    <div className="frame-viewport">
+                      {entry.asset ? (
+                        <picture>
+                          <source
+                            srcSet={getWebpAsset(entry.asset)}
+                            type="image/webp"
+                          />
+                          <img
+                            src={asset(entry.asset)}
+                            alt={entry.name}
+                            className="frame__img"
+                            loading="lazy"
+                          />
+                        </picture>
+                      ) : (
+                        <FramePlaceholder
+                          id={entry.id}
+                          name={entry.name}
+                          result={entry.result}
+                          category={entry.category}
+                        />
+                      )}
 
-                  {/* Tactile Wooden Frame Button */}
-                  <button
-                    className="frame"
-                    type="button"
-                    onClick={() => onOpen(entry)}
-                    aria-label={`Inspect ${entry.name}: ${entry.result}`}
-                  >
-                    {/* Outer Wooden Moulding & Inner Passe-Partout */}
-                    <div className="frame-wood-outer">
-                      <div className="frame-matting">
-                        <div className="frame-viewport">
-                          {entry.asset ? (
-                            <picture>
-                              <source srcSet={getWebpAsset(entry.asset)} type="image/webp" />
-                              <img
-                                src={asset(entry.asset)}
-                                alt={entry.name}
-                                className="frame__img"
-                                loading="lazy"
-                              />
-                            </picture>
-                          ) : (
-                            <FramePlaceholder
-                              id={entry.id}
-                              name={entry.name}
-                              result={entry.result}
-                              category={entry.category}
-                            />
-                          )}
-
-                          {/* Hover Inspect Cue */}
-                          <div className="frame-inspect-overlay" aria-hidden="true">
-                            <ZoomIn size={22} className="inspect-icon" />
-                            <span>Inspect</span>
-                          </div>
-                        </div>
-
-                        {/* Result Sub-Badge Ribbon */}
-                        <div className="frame-result-badge">
-                          <span>{entry.result}</span>
-                        </div>
+                      {/* Hover Inspect Cue */}
+                      <div className="frame-inspect-overlay" aria-hidden="true">
+                        <ZoomIn size={22} className="inspect-icon" />
+                        <span>Inspect</span>
                       </div>
                     </div>
 
-                    {/* Bottom Hand-Lettered Plaque */}
-                    <div className="frame-caption">
-                      <strong className="frame__label">{entry.name}</strong>
-                      <span className="frame__sub">
-                        {entry.year ? `${entry.year} • ` : ""}
-                        {entry.organizer ?? entry.category}
-                      </span>
+                    {/* Result Ribbon Sub-Badge */}
+                    <div className="frame-result-badge">
+                      <span>{entry.result}</span>
                     </div>
-                  </button>
+                  </div>
                 </div>
-              );
-            })}
-          </div>
-        </div>
-      ))}
+
+                {/* Hand-Lettered Plaque Below Frame */}
+                <div className="frame-caption">
+                  <strong className="frame__label">{entry.name}</strong>
+                  <span className="frame__sub">
+                    {entry.year ? `${entry.year} • ` : ""}
+                    {entry.organizer ?? entry.category}
+                  </span>
+                </div>
+              </button>
+            </div>
+          );
+        })}
+      </div>
     </div>
   );
 }

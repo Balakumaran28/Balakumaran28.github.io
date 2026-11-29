@@ -100,33 +100,127 @@ export default function HomePage() {
 
   const openModal = (payload: ModalPayload) => setModal(payload);
 
-  const competitionFrames: FrameEntry[] = useMemo(
-    () =>
-      competitions.entries.map((entry) => ({
-        id: entry.id,
-        name: entry.name,
-        year: entry.year,
-        result: entry.result,
-        category: entry.category,
-        asset: entry.asset,
-        description: entry.description,
-        organizer: entry.organizer,
-      })),
+  // Floor 03: Hall of Fame (Part 1 - Tournaments & Hackathons)
+  const hallOfFameFloor3: FrameEntry[] = useMemo(
+    () => [
+      {
+        id: "competition-international-hackathon-360-2026",
+        name: "International Hackathon 360 - 3.0",
+        year: 2026,
+        result: "Winner (Domain 1: Open Challenge)",
+        category: "International Hackathon",
+        asset: "assets/competitions/international-hackathon-360-2026-winner.png",
+        description: "Team hackathon victory in Open Challenge Solutions at KPR Institute and ECLearnix.",
+        organizer: "KPR Institute & ECLearnix",
+      },
+      {
+        id: "competition-campus-innovation-2026",
+        name: "Campus Innovation 2026",
+        year: 2026,
+        result: "Winner & Lead (INR 10,000 Seed Grant)",
+        category: "Campus Innovation",
+        asset: null,
+        description: "Team project for a campus ride-sharing application for staff carpooling. Awarded INR 10,000 seed grant.",
+        organizer: "KPR Institute of Engineering & Technology",
+      },
+      {
+        id: "competition-bug-hunt-thiran-2026",
+        name: "Bug Hunt Showdown, THIRAN 2026",
+        year: 2026,
+        result: "Second Prize",
+        category: "Bug Hunting",
+        asset: "assets/competitions/bug-hunt-thiran-2026-second-place.png",
+        description: "Second-position achievement in technical bug hunting at Sri Eshwar THIRAN 2026.",
+        organizer: "Sri Eshwar College of Engineering",
+      },
+      {
+        id: "competition-aavishkar-2025",
+        name: "AAVISHKAR '25",
+        year: 2025,
+        result: "First Place (Poster Presentation)",
+        category: "Poster Presentation",
+        asset: "assets/competitions/aavishkar-2025-certificate.png",
+        description: "First-place poster-presentation achievement at Coimbatore Institute of Technology.",
+        organizer: "Coimbatore Institute of Technology",
+      },
+      {
+        id: "competition-cryptera-2025",
+        name: "CRYPTERA 2025",
+        year: 2025,
+        result: "Third Place (Paper Presentation)",
+        category: "Paper Presentation",
+        asset: "assets/competitions/cryptera-2025-third-place.png",
+        description: "Third-place paper-presentation achievement at Coimbatore Institute of Technology.",
+        organizer: "Coimbatore Institute of Technology",
+      },
+      {
+        id: "competition-innovesense-2026",
+        name: "Innovesense 2026",
+        year: 2026,
+        result: "College-Level Finalist",
+        category: "Innovation Competition",
+        asset: "assets/competitions/innovesense-2026-certificate.png",
+        description: "College-level finalist at Centre for Innovation, Incubation and Entrepreneurship Development.",
+        organizer: "KPR Institute CIIED",
+      },
+    ],
     []
   );
 
-  const awardFrames: FrameEntry[] = useMemo(
-    () =>
-      awards.entries.map((entry) => ({
-        id: entry.id,
-        name: entry.name,
-        year: entry.year,
+  // Floor 04: Hall of Fame (Part 2 - Honors, Awards & Premier Challenges)
+  const hallOfFameFloor4: FrameEntry[] = useMemo(
+    () => [
+      {
+        id: "award-anandham-excellence-2026",
+        name: "Anandham Excellence Award",
+        year: 2026,
         result: "Excellence Award",
-        category: "Recognition",
-        asset: entry.supportingEvidence,
-        description: entry.achievementDescription,
-        organizer: entry.issuer,
-      })),
+        category: "Youth Foundation Honor",
+        asset: "assets/awards/anandham-excellence-award-2026.jpeg",
+        description: "Received an Anandham Excellence Award on 2026-10-04 from Anandham Youth Foundation.",
+        organizer: "Anandham Youth Foundation",
+      },
+      {
+        id: "competition-ieee-xtreme-20",
+        name: "IEEE Xtreme 20.0",
+        year: 2026,
+        result: "Global Team Rank 372 / 8,683",
+        category: "Global Programming Competition",
+        asset: null,
+        description: "Team global rank 372 among 8,683 participants in IEEE Xtreme 20.0.",
+        organizer: "IEEE",
+      },
+      {
+        id: "competition-ieee-xtreme-19",
+        name: "IEEE Xtreme 19.0",
+        year: 2025,
+        result: "Programming Competitor",
+        category: "Global Programming Competition",
+        asset: null,
+        description: "Participated in IEEE Xtreme 19.0 global virtual programming challenge.",
+        organizer: "IEEE",
+      },
+      {
+        id: "competition-smart-india-hackathon",
+        name: "Smart India Hackathon",
+        year: 2025,
+        result: "College-Level Finalist",
+        category: "National Hackathon",
+        asset: null,
+        description: "College-level finalist for Smart India Hackathon solving nationwide challenges.",
+        organizer: "Government of India & AICTE",
+      },
+      {
+        id: "competition-ai-healthx-2025",
+        name: "AI HealthX Hackathon",
+        year: 2025,
+        result: "Hackathon Finalist",
+        category: "AI Hackathon",
+        asset: null,
+        description: "Finalist in AI HealthX Hackathon developing AI-driven healthcare solutions.",
+        organizer: "HealthX Innovation Forum",
+      },
+    ],
     []
   );
 
@@ -197,19 +291,19 @@ export default function HomePage() {
           onOpen={openView}
         />
 
-        {/* Floor 03: Competitions */}
-        <section className="floor floor--frames" id="competitions-floor">
+        {/* Floor 03: Hall of Fame (Part 1 - Tournaments & Hackathons) */}
+        <section className="floor floor--hall-of-fame" id="competitions-floor">
           <FloorLabel
-            eyebrow="03 / pinned papers"
-            title="Competitions"
-            copy="A few results, clipped to the line. Open a frame to see the evidence."
+            eyebrow="03 / Hall of Fame"
+            title="Hall of Fame"
+            copy="Tournament victories, hackathon championships, and innovation awards."
           />
           <Frames
-            entries={competitionFrames}
+            entries={hallOfFameFloor3}
             onOpen={(entry) =>
               openModal({
                 title: entry.name,
-                eyebrow: `${entry.year ?? "All-Time"} / Competition`,
+                eyebrow: `${entry.year ?? "All-Time"} / Hall of Fame`,
                 description:
                   entry.description ??
                   `${entry.result}${entry.organizer ? ` at ${entry.organizer}` : ""}.`,
@@ -226,25 +320,28 @@ export default function HomePage() {
           <span className="floor__number">03</span>
         </section>
 
-        {/* Floor 04: Awards */}
-        <section className="floor floor--frames" id="awards-floor">
+        {/* Floor 04: Hall of Fame (Part 2 - Honors, Awards & Premier Challenges) */}
+        <section className="floor floor--hall-of-fame" id="awards-floor">
           <FloorLabel
-            eyebrow="04 / a small constellation"
-            title="Awards"
-            copy="Recognition belongs on the wall, but the work is what keeps the room warm."
+            eyebrow="04 / Hall of Fame"
+            title="Hall of Fame"
+            copy="Special recognitions, global programming ranks, and merit distinctions."
           />
           <Frames
-            entries={awardFrames}
+            entries={hallOfFameFloor4}
             onOpen={(entry) =>
               openModal({
                 title: entry.name,
-                eyebrow: `${entry.year} / Award Recognition`,
-                description: entry.description ?? entry.result,
+                eyebrow: `${entry.year ?? "All-Time"} / Hall of Fame`,
+                description:
+                  entry.description ??
+                  `${entry.result}${entry.organizer ? ` at ${entry.organizer}` : ""}.`,
                 tags: [
+                  entry.result,
+                  entry.category,
                   entry.organizer ?? "Recognition",
-                  "Anandham Youth Foundation",
-                  "Verified Plaque & Certificate",
-                ],
+                  entry.asset ? "Verified Plaque & Certificate" : "Owner Verified",
+                ].filter(Boolean) as string[],
                 image: entry.asset ? asset(entry.asset) : null,
               })
             }

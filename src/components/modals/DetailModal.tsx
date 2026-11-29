@@ -10,16 +10,19 @@ export interface DetailModalProps {
 }
 
 export function DetailModal({ content, onClose }: DetailModalProps) {
+  const isHallOfFame = content.eyebrow.toLowerCase().includes("hall of fame");
   const isCompetition = content.eyebrow.toLowerCase().includes("competition");
   const isAward = content.eyebrow.toLowerCase().includes("award") || content.eyebrow.toLowerCase().includes("recognition");
 
-  const headerTitle = isCompetition
+  const headerTitle = isHallOfFame
+    ? "hall of fame record"
+    : isCompetition
     ? "competition record"
     : isAward
     ? "award recognition"
     : "project details";
 
-  const tagsHeader = isCompetition || isAward
+  const tagsHeader = isHallOfFame || isCompetition || isAward
     ? "highlights & verification"
     : "tech stack";
 

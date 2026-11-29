@@ -7,7 +7,7 @@ describe('portfolio hallway', () => {
     render(<HomePage />)
     expect(screen.getByRole('heading', { name: /Balakumaran S S/i })).toBeInTheDocument()
     expect(screen.getAllByRole('button', { name: /scroll down to explore/i }).length).toBe(2)
-    expect(screen.getByRole('heading', { name: 'Competitions' })).toBeInTheDocument()
+    expect(screen.getAllByRole('heading', { name: /Hall of Fame/i }).length).toBeGreaterThan(0)
     expect(screen.getByRole('heading', { name: 'Contact me' })).toBeInTheDocument()
   })
 })
