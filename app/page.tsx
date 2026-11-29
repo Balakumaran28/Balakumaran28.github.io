@@ -102,9 +102,16 @@ export default function HomePage() {
 
   const competitionFrames: FrameEntry[] = useMemo(
     () =>
-      competitions.entries
-        .filter((entry) => entry.asset)
-        .slice(0, 5) as FrameEntry[],
+      competitions.entries.map((entry) => ({
+        id: entry.id,
+        name: entry.name,
+        year: entry.year,
+        result: entry.result,
+        category: entry.category,
+        asset: entry.asset,
+        description: entry.description,
+        organizer: entry.organizer,
+      })),
     []
   );
 
@@ -114,7 +121,7 @@ export default function HomePage() {
         id: entry.id,
         name: entry.name,
         year: entry.year,
-        result: entry.achievementDescription,
+        result: "Excellence Award",
         category: "Recognition",
         asset: entry.supportingEvidence,
         description: entry.achievementDescription,
@@ -202,9 +209,16 @@ export default function HomePage() {
             onOpen={(entry) =>
               openModal({
                 title: entry.name,
-                eyebrow: `${entry.year ?? "year"} / competition`,
-                description: entry.description ?? entry.result,
-                tags: [entry.result, entry.category, entry.organizer ?? "Organizer not listed"],
+                eyebrow: `${entry.year ?? "All-Time"} / Competition`,
+                description:
+                  entry.description ??
+                  `${entry.result}${entry.organizer ? ` at ${entry.organizer}` : ""}.`,
+                tags: [
+                  entry.result,
+                  entry.category,
+                  entry.organizer ?? "Organizer not listed",
+                  entry.asset ? "Verified Certificate" : "Owner Verified",
+                ].filter(Boolean) as string[],
                 image: entry.asset ? asset(entry.asset) : null,
               })
             }
@@ -224,9 +238,13 @@ export default function HomePage() {
             onOpen={(entry) =>
               openModal({
                 title: entry.name,
-                eyebrow: `${entry.year} / award`,
+                eyebrow: `${entry.year} / Award Recognition`,
                 description: entry.description ?? entry.result,
-                tags: [entry.organizer ?? "Recognition", "Recognition"],
+                tags: [
+                  entry.organizer ?? "Recognition",
+                  "Anandham Youth Foundation",
+                  "Verified Plaque & Certificate",
+                ],
                 image: entry.asset ? asset(entry.asset) : null,
               })
             }

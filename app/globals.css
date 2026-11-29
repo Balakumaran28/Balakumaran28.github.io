@@ -690,3 +690,485 @@
     display: none !important;
   }
 }
+
+/* =============================================================================
+   Phase 4 — Hanging Frames System (Competitions & Awards Gallery)
+   Multi-tier wire suspension, wooden pegs, dual cords, double-beveled moulding,
+   authentic sketchbook SVG placeholders, and organic frame tilts.
+   ============================================================================= */
+
+/* Frames Floor Base (Floors 03 & 04) */
+.floor--frames {
+  position: relative !important;
+  min-height: 720px !important;
+  background-color: var(--scene) !important;
+  isolation: isolate;
+  border-bottom: 3px solid rgba(34, 34, 34, 0.35);
+  padding: clamp(80px, 10vh, 120px) clamp(16px, 4vw, 60px) 70px !important;
+}
+
+/* Floor 03 & 04 Hanging Sign Styling */
+.floor--frames .floor__label {
+  position: relative;
+  width: max-content;
+  max-width: 90%;
+  margin: 0 auto 36px;
+  text-align: center;
+  z-index: 10;
+}
+.floor--frames .floor__label p {
+  margin: 0 0 6px;
+  color: var(--faint);
+  font: 14px/1 var(--body);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.floor--frames .floor__label h2 {
+  position: relative;
+  display: inline-block;
+  margin: 0;
+  padding: 8px 32px;
+  border: 2px solid var(--ink);
+  background: var(--paper);
+  box-shadow: 4px 6px 0 rgba(34, 34, 34, 0.2);
+  font: clamp(28px, 4vw, 44px)/1 var(--heading);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  transform: rotate(-1deg);
+  border-radius: 2px;
+}
+.floor--frames .floor__label h2::before,
+.floor--frames .floor__label h2::after {
+  content: "";
+  position: absolute;
+  top: -24px;
+  width: 2px;
+  height: 26px;
+  background: var(--ink);
+}
+.floor--frames .floor__label h2::before {
+  left: 20%;
+  transform: rotate(12deg);
+}
+.floor--frames .floor__label h2::after {
+  right: 20%;
+  transform: rotate(-12deg);
+}
+.floor--frames .floor__label small {
+  display: block;
+  margin-top: 10px;
+  font-size: 14px;
+  color: var(--faint);
+  letter-spacing: 0.03em;
+}
+
+/* Gallery Container & Tier Layout */
+.frames-gallery {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 88px;
+  max-width: 1240px;
+  margin: 0 auto;
+  z-index: 5;
+}
+
+/* Single Award Spotlight Layout */
+.frames-gallery--single {
+  max-width: 480px;
+  gap: 0;
+}
+.frames-gallery--single .frames-row {
+  display: flex;
+  justify-content: center;
+  padding-top: 48px;
+}
+.frames-gallery--single .frame-suspension-assembly {
+  max-width: 380px;
+}
+.frames-gallery--single .frame-wood-outer {
+  border-width: 9px;
+  padding: 12px;
+}
+.frames-gallery--single .frame-viewport {
+  aspect-ratio: 16 / 11;
+}
+
+/* Individual Wire Tier */
+.frames-tier {
+  position: relative;
+  width: 100%;
+}
+
+/* Horizontal Wire Cable Stretching Across Scene */
+.frames-wire-cable {
+  position: relative;
+  width: 100%;
+  height: 3px;
+  background: var(--ink);
+  box-shadow: 0 3px 0 rgba(34, 34, 34, 0.15);
+  margin-bottom: -12px;
+  z-index: 2;
+  transform: rotate(-0.3deg);
+}
+
+/* Frames Grid Row */
+.frames-row {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(14px, 2vw, 26px);
+  padding-top: 50px;
+}
+
+/* Suspension Assembly: Peg + Dual Cords + Frame */
+.frame-suspension-assembly {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+/* Wooden Peg / Clothespin on Wire */
+.frame-peg {
+  position: absolute;
+  top: -48px;
+  width: 13px;
+  height: 30px;
+  background: var(--wood-light);
+  border: 1.5px solid var(--ink);
+  border-radius: 2px;
+  box-shadow: 2px 2px 0 rgba(34, 34, 34, 0.22);
+  z-index: 6;
+}
+.frame-peg::after {
+  content: "";
+  position: absolute;
+  top: 10px;
+  left: -2px;
+  right: -2px;
+  height: 2px;
+  background: #555;
+  border-radius: 1px;
+}
+
+/* Dual Graphite Cords Branching from Peg */
+.frame-cords {
+  position: absolute;
+  top: -24px;
+  left: 0;
+  right: 0;
+  height: 26px;
+  pointer-events: none;
+  z-index: 4;
+}
+.frame-cord {
+  position: absolute;
+  top: 0;
+  width: 1.5px;
+  height: 26px;
+  background: var(--ink);
+}
+.frame-cord--left {
+  left: calc(50% - 22px);
+  transform: rotate(20deg);
+  transform-origin: top center;
+}
+.frame-cord--right {
+  right: calc(50% - 22px);
+  transform: rotate(-20deg);
+  transform-origin: top center;
+}
+
+/* Tactile Picture Frame Interactive Button */
+.frame {
+  position: relative;
+  width: 100%;
+  border: none;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  text-align: center;
+  transform: rotate(var(--tilt, 0deg));
+  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.2s ease;
+  outline: none;
+}
+.frame:focus {
+  outline: none;
+}
+.frame:hover {
+  transform: rotate(0deg) translateY(-8px) scale(1.02);
+}
+.frame:focus-visible {
+  transform: rotate(0deg) translateY(-8px) scale(1.02);
+  outline: 2px dashed var(--green);
+  outline-offset: 6px;
+}
+
+/* Outer Wooden Moulding */
+.frame-wood-outer {
+  border: 7px solid var(--wood-dark);
+  outline: 2px solid var(--wood-light);
+  outline-offset: -5px;
+  background: var(--wood-light);
+  box-shadow: 5px 8px 0 rgba(34, 34, 34, 0.2);
+  border-radius: 2px;
+  padding: 7px;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.frame:hover .frame-wood-outer,
+.frame:focus-visible .frame-wood-outer {
+  border-color: #55331b;
+  box-shadow: 8px 12px 0 rgba(34, 34, 34, 0.26);
+}
+
+/* Inner Passe-Partout / Matting */
+.frame-matting {
+  background: var(--paper);
+  border: 1px solid rgba(34, 34, 34, 0.35);
+  padding: 6px;
+  box-shadow: inset 1px 1px 3px rgba(34, 34, 34, 0.08);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Picture / Artwork Viewport */
+.frame-viewport {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--white);
+  border: 1px solid var(--ink);
+}
+.frame__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.88) contrast(1.02);
+  transition: transform 0.3s ease;
+}
+.frame:hover .frame__img {
+  transform: scale(1.04);
+}
+
+/* Hover Inspect Overlay */
+.frame-inspect-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(34, 34, 34, 0.55);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  font: 13px/1 var(--heading);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  gap: 4px;
+}
+.frame:hover .frame-inspect-overlay {
+  opacity: 1;
+}
+
+/* Illustrated Sketchbook SVG Placeholders */
+.sketch-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+  text-align: center;
+  background: repeating-linear-gradient(0deg, transparent 0 12px, rgba(34, 34, 34, 0.04) 13px 14px), #faf8f5;
+}
+.placeholder-svg {
+  width: 54px;
+  height: 54px;
+  flex-shrink: 0;
+}
+.placeholder-badge-text {
+  margin-top: 4px;
+}
+.placeholder-badge-text strong {
+  display: block;
+  font: 11px/1.1 var(--heading);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.placeholder-badge-text span {
+  display: block;
+  font-size: 10px;
+  color: var(--faint);
+  margin-top: 1px;
+  white-space: nowrap;
+}
+.sketch-placeholder--ieee {
+  background: #f0f7fb;
+}
+.sketch-placeholder--ieee-subtle {
+  background: #f7fafc;
+}
+.sketch-placeholder--orange {
+  background: #fdf8f4;
+}
+.sketch-placeholder--teal {
+  background: #f2faf9;
+}
+
+/* Result Sub-Badge Ribbon */
+.frame-result-badge {
+  width: 100%;
+  margin-top: 6px;
+  padding: 3px 6px;
+  background: var(--paper-inner);
+  border: 1px solid var(--ink);
+  border-radius: 1px;
+  box-shadow: 1px 2px 0 rgba(34, 34, 34, 0.15);
+  font: bold 11px/1.2 var(--heading);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Caption Plaque at Bottom */
+.frame-caption {
+  margin-top: 10px;
+  margin-bottom: 4px;
+  width: 100%;
+  text-align: center;
+}
+.frame__label {
+  display: block;
+  font: 16px/1.15 var(--heading);
+  color: var(--ink);
+  letter-spacing: 0.02em;
+  max-width: 18ch;
+  margin: 0 auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.frame__sub {
+  display: block;
+  margin-top: 3px;
+  font: 12px/1.2 var(--body);
+  color: #4a4a4a;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Detail Modal Media & Verification Enhancements */
+.detail-modal__media-container {
+  position: relative;
+  z-index: 1;
+  margin: 18px auto;
+  text-align: center;
+  max-width: 520px;
+}
+.detail-modal__media {
+  display: block;
+  width: 100%;
+  max-height: 280px;
+  object-fit: contain;
+  border: 2px solid var(--ink);
+  background: var(--white);
+  box-shadow: 4px 6px 0 rgba(34, 34, 34, 0.2);
+}
+.detail-modal__media-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 8px;
+  font: 14px var(--heading);
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.detail-modal__media-link:hover {
+  color: var(--green);
+}
+.detail-modal__verified-note {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  max-width: 480px;
+  margin: 16px auto;
+  padding: 10px 16px;
+  background: #edf7ed;
+  border: 1px dashed #2e7d32;
+  border-radius: 2px;
+  color: #1e4620;
+  font-size: 13px;
+}
+.detail-modal__verified-note .verified-icon {
+  color: #2e7d32;
+  flex-shrink: 0;
+}
+
+/* Responsive Frames Breakpoints */
+@media (max-width: 1100px) {
+  .frames-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+}
+
+@media (max-width: 680px) {
+  .frames-gallery {
+    gap: 48px;
+  }
+  .frames-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    padding-top: 38px;
+  }
+  .frame-wood-outer {
+    border-width: 5px;
+    padding: 5px;
+  }
+  .frame-peg {
+    top: -38px;
+    width: 11px;
+    height: 24px;
+  }
+  .frame-cords {
+    top: -20px;
+    height: 20px;
+  }
+  .frame-cord {
+    height: 20px;
+  }
+  .frame-cord--left {
+    left: calc(50% - 16px);
+  }
+  .frame-cord--right {
+    right: calc(50% - 16px);
+  }
+  .placeholder-svg {
+    width: 42px;
+    height: 42px;
+  }
+  .placeholder-badge-text strong {
+    font-size: 10px;
+  }
+  .frame__label {
+    font-size: 13px;
+  }
+}
+
