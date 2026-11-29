@@ -2131,4 +2131,141 @@
   }
 }
 
+/* =============================================================================
+   Phase 7 — Verified GitHub REST Integration, Filter Tabs & Wire Pagination
+   Tactile category filter pills, live GitHub synchronization button, and
+   wire pagination controls for projects clothesline.
+   ============================================================================= */
+
+/* Filter Bar & Controls on Balcony */
+.balcony-filter-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+  z-index: 10;
+  max-width: 95vw;
+}
+
+.filter-tabs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.filter-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 12px;
+  border: 1.5px solid var(--ink);
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow: 2px 3px 0 rgba(34, 34, 34, 0.16);
+  font: 12.5px/1 var(--heading);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink);
+  cursor: pointer;
+  border-radius: 2px;
+  transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+}
+
+.filter-tab:hover {
+  transform: translateY(-2px);
+  background: var(--paper-inner);
+  box-shadow: 3px 4px 0 rgba(34, 34, 34, 0.2);
+}
+
+.filter-tab--active {
+  background: #f7e1b5 !important;
+  border-color: #925300 !important;
+  color: #703c00 !important;
+  font-weight: bold;
+  transform: translateY(-2px);
+  box-shadow: 0 0 0 2px #d28c23, 2px 4px 0 rgba(34, 34, 34, 0.22) !important;
+}
+
+.filter-count {
+  font-size: 11px;
+  opacity: 0.85;
+}
+
+/* Sync with GitHub Button */
+.balcony-refresh-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border: 1.5px solid var(--ink);
+  background: var(--wood);
+  box-shadow: 2px 3px 0 var(--wood-dark);
+  font: 12px/1 var(--heading);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink);
+  cursor: pointer;
+  border-radius: 2px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.balcony-refresh-btn:hover {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 2px 0 var(--wood-dark);
+  background: var(--wood-light);
+}
+
+/* Wire Pagination Controls */
+.clothesline-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 14px;
+  z-index: 10;
+}
+
+.wire-page-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 14px;
+  border: 1.5px solid var(--ink);
+  background: var(--paper);
+  box-shadow: 3px 3px 0 rgba(34, 34, 34, 0.18);
+  font: 13px/1 var(--heading);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink);
+  cursor: pointer;
+  border-radius: 2px;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.wire-page-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  background: var(--white);
+}
+
+.wire-page-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.wire-page-indicator {
+  padding: 4px 10px;
+  border: 1px dashed var(--ink);
+  background: rgba(255, 255, 255, 0.7);
+  font: 12.5px/1 var(--heading);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ink);
+  border-radius: 2px;
+}
+
+
 

@@ -9,7 +9,7 @@ import type {
   RepoFetchStatus,
   ViewId,
 } from "../src/types/portfolio";
-import { fetchPublicRepos, type GitHubRepo } from "../lib/github";
+import { fetchPublicRepos, type GitHubRepo, getRepoCategory } from "../lib/github";
 
 import competitions from "../src/data/competitions.json";
 import awards from "../src/data/awards.json";
@@ -45,6 +45,8 @@ export default function HomePage() {
   const [repos, setRepos] = useState<GitHubRepo[]>([]);
   const [repoStatus, setRepoStatus] = useState<RepoFetchStatus>("idle");
   const [repoError, setRepoError] = useState("");
+  const [projectCategory, setProjectCategory] = useState<string>("all");
+  const [projectPage, setProjectPage] = useState<number>(1);
 
   // Lock body scroll when a modal or room overlay is active
   useEffect(() => {
@@ -85,6 +87,47 @@ export default function HomePage() {
         setRepoStatus("error");
       });
   }, [view, repoStatus]);
+
+  const refreshRepos = () => {
+    setRepoStatus("loading");
+    setRepoError("");
+    fetchPublicRepos(true)
+      .then((items) => {
+        setRepos(items);
+        setRepoStatus("ready");
+      })
+      .catch((error: Error) => {
+        setRepoError(error.message);
+        setRepoStatus("error");
+      });
+  };
+
+  const projectCategories = useMemo(() => {
+    const counts = { all: repos.length, ai: 0, backend: 0, systems: 0, tools: 0 };
+    repos.forEach((r) => {
+      const cat = getRepoCategory(r);
+      counts[cat] = (counts[cat] || 0) + 1;
+    });
+    return [
+      { id: "all", label: "All Projects", count: counts.all },
+      { id: "ai", label: "AI & Vision", count: counts.ai },
+      { id: "backend", label: "Backend", count: counts.backend },
+      { id: "systems", label: "Systems & Security", count: counts.systems },
+      { id: "tools", label: "Tools", count: counts.tools },
+    ].filter((c) => c.id === "all" || c.count > 0);
+  }, [repos]);
+
+  const filteredRepos = useMemo(() => {
+    if (projectCategory === "all") return repos;
+    return repos.filter((r) => getRepoCategory(r) === projectCategory);
+  }, [repos, projectCategory]);
+
+  const PAGE_SIZE = 6;
+  const totalPages = Math.max(1, Math.ceil(filteredRepos.length / PAGE_SIZE));
+  const paginatedRepos = useMemo(() => {
+    const start = (projectPage - 1) * PAGE_SIZE;
+    return filteredRepos.slice(start, start + PAGE_SIZE);
+  }, [filteredRepos, projectPage]);
 
   const openView = (next: Exclude<ViewId, null>) => {
     if (next === "projects" && repoStatus === "idle") setRepoStatus("loading");
@@ -227,14 +270,20 @@ export default function HomePage() {
   const modalForRepo = (repo: GitHubRepo): ModalPayload => ({
     title: repo.name,
     eyebrow: "Public project / GitHub",
-    description: repo.description ?? "This public repository does not include a description yet.",
+    description:
+      repo.description ??
+      "Public open-source repository on GitHub featuring source code, documentation, and implementation details.",
     tags: [
       repo.language ?? "Code",
-      ...repo.topics.slice(0, 3),
+      ...repo.topics.slice(0, 4),
       `${repo.stargazers_count} stars`,
-    ],
+      `Updated ${new Date(repo.updated_at).toLocaleDateString("en-US", {
+        month: "short",
+        year: "numeric",
+      })}`,
+    ].filter(Boolean) as string[],
     action: {
-      label: "Open project",
+      label: "Open repository on GitHub",
       href: repo.html_url,
     },
   });
@@ -411,7 +460,7 @@ export default function HomePage() {
         <Balcony
           title="Projects"
           subtitle="public repositories / fetched from GitHub"
-          papers={repos.map((repo) => ({
+          papers={paginatedRepos.map((repo) => ({
             id: String(repo.id),
             title: repo.name,
             subtitle: repo.language ?? "repository",
@@ -426,10 +475,17 @@ export default function HomePage() {
           onBack={closeView}
           status={repoStatus}
           error={repoError}
-          onRetry={() => {
-            setRepoStatus("loading");
-            setRepoError("");
+          onRetry={refreshRepos}
+          categories={projectCategories}
+          activeCategory={projectCategory}
+          onSelectCategory={(cat) => {
+            setProjectCategory(cat);
+            setProjectPage(1);
           }}
+          onRefresh={refreshRepos}
+          page={projectPage}
+          totalPages={totalPages}
+          onPageChange={setProjectPage}
         />
       )}
 

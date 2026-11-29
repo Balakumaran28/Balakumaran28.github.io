@@ -1,8 +1,14 @@
 "use client";
 
 import React from "react";
-import { ArrowLeft, RefreshCw, ZoomIn, ExternalLink } from "lucide-react";
+import { ArrowLeft, RefreshCw, ZoomIn } from "lucide-react";
 import type { ModalPayload, PaperItem, RepoFetchStatus } from "../../types/portfolio";
+
+export interface CategoryTab {
+  id: string;
+  label: string;
+  count: number;
+}
 
 export interface BalconyProps {
   title: string;
@@ -15,6 +21,13 @@ export interface BalconyProps {
   status: RepoFetchStatus;
   error: string;
   onRetry: () => void;
+  categories?: CategoryTab[];
+  activeCategory?: string;
+  onSelectCategory?: (id: string) => void;
+  onRefresh?: () => void;
+  page?: number;
+  totalPages?: number;
+  onPageChange?: (page: number) => void;
 }
 
 const asset = (path: string) => `/${path.replace(/^\//, "")}`;
@@ -43,6 +56,13 @@ export function Balcony({
   status,
   error,
   onRetry,
+  categories,
+  activeCategory = "all",
+  onSelectCategory,
+  onRefresh,
+  page = 1,
+  totalPages = 1,
+  onPageChange,
 }: BalconyProps) {
   const handlePaper = (paper: PaperItem) => {
     if (selected === paper.id) {
@@ -73,6 +93,43 @@ export function Balcony({
         </div>
       </div>
 
+      {/* Category Filter Tabs & GitHub Sync Action (Phase 7) */}
+      {categories && categories.length > 0 && (
+        <div className="balcony-filter-bar">
+          <div className="filter-tabs">
+            {categories.map((cat) => (
+              <button
+                key={cat.id}
+                type="button"
+                className={`filter-tab ${
+                  activeCategory === cat.id ? "filter-tab--active" : ""
+                }`}
+                onClick={() => onSelectCategory && onSelectCategory(cat.id)}
+              >
+                <span>{cat.label}</span>
+                <span className="filter-count">({cat.count})</span>
+              </button>
+            ))}
+          </div>
+
+          {onRefresh && (
+            <button
+              type="button"
+              className="balcony-refresh-btn"
+              onClick={onRefresh}
+              title="Fetch fresh data from GitHub"
+              aria-label="Synchronize with GitHub"
+            >
+              <RefreshCw
+                size={13}
+                className={status === "loading" ? "spin-icon" : ""}
+              />
+              <span>Sync GitHub</span>
+            </button>
+          )}
+        </div>
+      )}
+
       {/* Status Notifications */}
       {status === "loading" && (
         <div className="balcony-status-badge">
@@ -89,7 +146,9 @@ export function Balcony({
         </div>
       )}
       {status === "ready" && papers.length === 0 && (
-        <div className="balcony-status-badge">No records available to display.</div>
+        <div className="balcony-status-badge">
+          No records found in this category. Try selecting another filter.
+        </div>
       )}
 
       {/* Sagging Clothesline Cable & Pinned Papers */}
@@ -110,7 +169,9 @@ export function Balcony({
               return (
                 <div
                   key={paper.id}
-                  className={`paper-peg-assembly ${isSelected ? "is-selected" : ""}`}
+                  className={`paper-peg-assembly ${
+                    isSelected ? "is-selected" : ""
+                  }`}
                   style={{ "--tilt": tilt } as React.CSSProperties}
                 >
                   {/* Two-Pronged Wooden Clothespin Peg */}
@@ -127,7 +188,9 @@ export function Balcony({
                     type="button"
                     onClick={() => handlePaper(paper)}
                     aria-label={`${paper.title}: ${paper.subtitle}. ${
-                      isSelected ? "Click again to inspect full details" : "Click to preview in color"
+                      isSelected
+                        ? "Click again to inspect full details"
+                        : "Click to preview in color"
                     }`}
                   >
                     {/* Paper Thumbnail / Sketch Illustration */}
@@ -136,17 +199,26 @@ export function Balcony({
                         <img
                           src={asset(paper.image)}
                           alt={paper.title}
-                          className={`paper-img ${isSelected ? "paper-img--color" : "paper-img--sketch"}`}
+                          className={`paper-img ${
+                            isSelected ? "paper-img--color" : "paper-img--sketch"
+                          }`}
                         />
                       ) : (
-                        <div className={`paper-diagram ${isSelected ? "paper-diagram--active" : ""}`}>
+                        <div
+                          className={`paper-diagram ${
+                            isSelected ? "paper-diagram--active" : ""
+                          }`}
+                        >
                           <div className="diagram-sketch-lines">
                             <span className="line line--1" />
                             <span className="line line--2" />
                             <span className="line line--3" />
                           </div>
                           <strong className="diagram-tag">
-                            {paper.subtitle || (paper.kind === "project" ? "SOURCE CODE" : "FIELD WORK")}
+                            {paper.subtitle ||
+                              (paper.kind === "project"
+                                ? "SOURCE CODE"
+                                : "FIELD WORK")}
                           </strong>
                         </div>
                       )}
@@ -180,6 +252,33 @@ export function Balcony({
               );
             })}
           </div>
+
+          {/* Wire Pagination Controls (Phase 7) */}
+          {totalPages > 1 && (
+            <div className="clothesline-pagination">
+              <button
+                type="button"
+                className="wire-page-btn"
+                disabled={page <= 1}
+                onClick={() => onPageChange && onPageChange(page - 1)}
+                aria-label="View previous wire line"
+              >
+                ← Previous Wire
+              </button>
+              <span className="wire-page-indicator">
+                Wire {page} of {totalPages}
+              </span>
+              <button
+                type="button"
+                className="wire-page-btn"
+                disabled={page >= totalPages}
+                onClick={() => onPageChange && onPageChange(page + 1)}
+                aria-label="View next wire line"
+              >
+                Next Wire →
+              </button>
+            </div>
+          )}
         </div>
       )}
 

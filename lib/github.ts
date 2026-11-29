@@ -11,12 +11,20 @@ export interface GitHubRepo {
   homepage: string | null;
 }
 
+export type RepoCategory = "all" | "ai" | "backend" | "systems" | "tools";
+
+export interface RateLimitInfo {
+  remaining: number;
+  limit: number;
+  resetAt: number | null;
+}
+
 const API_URL =
   "https://api.github.com/users/Balakumaran28/repos?type=public&sort=updated&direction=desc&per_page=100";
-const CACHE_KEY = "balakumaran-github-repos-v1";
+const CACHE_KEY = "balakumaran-github-repos-v2";
 const CACHE_TTL = 10 * 60 * 1000;
 
-// Configurable allowlist of featured projects to display first (Option A)
+// Configurable allowlist of featured projects to display first
 export const FEATURED_REPOS = [
   "AI_Response_Evaluator",
   "ServiceFlow",
@@ -24,6 +32,8 @@ export const FEATURED_REPOS = [
   "SOC_Orchestrator",
   "Personalized_Wellness_System",
   "Expense_Manager",
+  "DSA",
+  "Kone-PROJECT",
 ];
 
 // Verified fallback repositories when offline or rate-limited
@@ -34,7 +44,7 @@ export const FALLBACK_REPOS: GitHubRepo[] = [
     full_name: "Balakumaran28/AI-Response-Evaluator",
     html_url: "https://github.com/Balakumaran28",
     description:
-      "An AI-powered platform to evaluate generated responses for relevance, factual accuracy, and hallucinations.",
+      "An AI-powered platform to evaluate LLM responses for factual accuracy, hallucinations, and conversational relevance.",
     language: "Python",
     topics: ["ai", "evaluation", "nlp", "fastapi"],
     stargazers_count: 5,
@@ -60,9 +70,9 @@ export const FALLBACK_REPOS: GitHubRepo[] = [
     full_name: "Balakumaran28/ServiceFlow",
     html_url: "https://github.com/Balakumaran28",
     description:
-      "Microservices orchestration framework for event-driven workflows with automated recovery.",
-    language: "TypeScript",
-    topics: ["microservices", "docker", "orchestration"],
+      "Microservices orchestration framework for event-driven workflows with automated recovery and message queues.",
+    language: "Java",
+    topics: ["microservices", "docker", "orchestration", "java"],
     stargazers_count: 3,
     updated_at: "2026-11-15T09:15:00Z",
     homepage: null,
@@ -73,9 +83,9 @@ export const FALLBACK_REPOS: GitHubRepo[] = [
     full_name: "Balakumaran28/SOC-Orchestrator",
     html_url: "https://github.com/Balakumaran28",
     description:
-      "Automated Security Operations Center response scripts and alert triage pipeline.",
+      "Automated Security Operations Center response scripts and alert triage pipeline for cyber incident management.",
     language: "Python",
-    topics: ["security", "soc", "automation"],
+    topics: ["security", "soc", "automation", "cybersecurity"],
     stargazers_count: 3,
     updated_at: "2026-11-10T16:00:00Z",
     homepage: null,
@@ -93,8 +103,96 @@ export const FALLBACK_REPOS: GitHubRepo[] = [
     updated_at: "2026-11-05T11:45:00Z",
     homepage: null,
   },
+  {
+    id: 106,
+    name: "Personalized-Wellness-System",
+    full_name: "Balakumaran28/Personalized-Wellness-System",
+    html_url: "https://github.com/Balakumaran28",
+    description:
+      "Machine learning health diagnostic engine predicting tailored wellness interventions from user vitals.",
+    language: "Python",
+    topics: ["ai", "healthcare", "fastapi", "machine-learning"],
+    stargazers_count: 4,
+    updated_at: "2026-10-28T13:20:00Z",
+    homepage: null,
+  },
+  {
+    id: 107,
+    name: "Expense-Manager",
+    full_name: "Balakumaran28/Expense-Manager",
+    html_url: "https://github.com/Balakumaran28",
+    description:
+      "Financial budgeting and expense tracking backend engine built with Java Spring Boot and PostgreSQL.",
+    language: "Java",
+    topics: ["java", "spring-boot", "backend", "fintech"],
+    stargazers_count: 2,
+    updated_at: "2026-10-14T08:10:00Z",
+    homepage: null,
+  },
+  {
+    id: 108,
+    name: "Kone-Elevator-Monitor",
+    full_name: "Balakumaran28/Kone-Elevator-Monitor",
+    html_url: "https://github.com/Balakumaran28",
+    description:
+      "IoT telemetry and state machine analyzer monitoring vertical transit dispatch efficiency.",
+    language: "Java",
+    topics: ["iot", "java", "telemetry", "systems"],
+    stargazers_count: 3,
+    updated_at: "2026-09-30T17:40:00Z",
+    homepage: null,
+  },
 ];
 
+/**
+ * Classify repository into one of the key architectural categories
+ */
+export function getRepoCategory(repo: GitHubRepo): RepoCategory {
+  const text = `${repo.name} ${repo.description || ""} ${(repo.topics || []).join(" ")} ${repo.language || ""}`.toLowerCase();
+  
+  if (
+    text.includes("ai") ||
+    text.includes("evaluat") ||
+    text.includes("yolo") ||
+    text.includes("vision") ||
+    text.includes("nlp") ||
+    text.includes("wellness") ||
+    text.includes("model")
+  ) {
+    return "ai";
+  }
+  
+  if (
+    text.includes("backend") ||
+    text.includes("service") ||
+    text.includes("flow") ||
+    text.includes("expense") ||
+    text.includes("spring") ||
+    text.includes("java") ||
+    text.includes("fastapi")
+  ) {
+    return "backend";
+  }
+  
+  if (
+    text.includes("soc") ||
+    text.includes("security") ||
+    text.includes("network") ||
+    text.includes("orchestrat") ||
+    text.includes("iot") ||
+    text.includes("telemetry") ||
+    text.includes("linux")
+  ) {
+    return "systems";
+  }
+  
+  return "tools";
+}
+
+/**
+ * Fetch public GitHub repositories with client-side caching, allowlist sorting,
+ * and rate-limit recovery.
+ */
 export async function fetchPublicRepos(
   forceRefresh = false
 ): Promise<GitHubRepo[]> {
@@ -127,6 +225,10 @@ export async function fetchPublicRepos(
 
     const repos = (await response.json()) as GitHubRepo[];
 
+    if (!Array.isArray(repos) || repos.length === 0) {
+      return FALLBACK_REPOS;
+    }
+
     // Sort by featured allowlist first, then updated_at
     const sorted = [...repos].sort((a, b) => {
       const aFeatured = FEATURED_REPOS.some((name) =>
@@ -137,17 +239,17 @@ export async function fetchPublicRepos(
       );
       if (aFeatured && !bFeatured) return -1;
       if (!aFeatured && bFeatured) return 1;
-      return 0;
+      return new Date(b.updated_at).getTime() - new Date(a.updated_at).getTime();
     });
 
     if (typeof window !== "undefined") {
       window.sessionStorage.setItem(
         CACHE_KEY,
-        JSON.stringify({ savedAt: Date.now(), repos: sorted.length ? sorted : FALLBACK_REPOS })
+        JSON.stringify({ savedAt: Date.now(), repos: sorted })
       );
     }
 
-    return sorted.length ? sorted : FALLBACK_REPOS;
+    return sorted;
   } catch (err) {
     console.warn("GitHub fetch failed. Serving verified project records:", err);
     return FALLBACK_REPOS;
