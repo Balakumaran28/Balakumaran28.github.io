@@ -2911,3 +2911,253 @@
     font-size: 10.5px;
   }
 }
+
+/* ==========================================================================
+   Phase 10 — Accessibility, Animations, Audio & Interaction Polish
+   ========================================================================== */
+
+/* Accessibility: Skip to Main Content Link */
+.skip-link {
+  position: absolute;
+  top: -120px;
+  left: 20px;
+  z-index: 1000;
+  padding: 12px 22px;
+  background: var(--paper);
+  border: 2.5px solid var(--ink);
+  color: var(--ink);
+  font: 16px var(--heading);
+  text-decoration: none;
+  box-shadow: 4px 6px 0 rgba(34, 34, 34, 0.25);
+  border-radius: 2px;
+  transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+  top: 18px;
+  outline: 3px solid var(--green);
+  outline-offset: 3px;
+}
+
+/* Motion Physics: Organic Paper Sway on Clothesline */
+@keyframes clotheslineSway {
+  0%, 100% {
+    transform: rotate(var(--tilt, 0deg));
+  }
+  50% {
+    transform: rotate(calc(var(--tilt, 0deg) + 1.2deg));
+  }
+}
+
+.clothesline .paper {
+  animation: clotheslineSway 6s ease-in-out infinite;
+  transform-origin: top center;
+}
+
+.clothesline .paper:nth-child(even) {
+  animation-delay: -2.5s;
+}
+
+.clothesline .paper:nth-child(3n) {
+  animation-delay: -4.2s;
+}
+
+.clothesline .paper:hover,
+.clothesline .paper.paper--selected {
+  animation: none !important;
+}
+
+/* Motion Physics: Inward Door Arrows Pulse */
+@keyframes arrowPulse {
+  0%, 100% {
+    transform: translateY(0);
+    opacity: 0.7;
+  }
+  50% {
+    transform: translateY(-5px);
+    opacity: 1;
+  }
+}
+
+.door-arrow--left {
+  animation: arrowPulse 2.8s ease-in-out infinite;
+}
+
+.door-arrow--right {
+  animation: arrowPulse 2.8s ease-in-out infinite -1.4s;
+}
+
+/* Motion Physics: Floating Scroll & Return Signs */
+@keyframes signFloat {
+  0%, 100% {
+    transform: rotate(-1.5deg) translateY(0);
+  }
+  50% {
+    transform: rotate(-1.5deg) translateY(-4px);
+  }
+}
+
+.scroll-sign {
+  animation: signFloat 4.5s ease-in-out infinite;
+}
+
+/* Trophy & Achievements Modal Styling */
+.trophy-modal {
+  max-width: 680px !important;
+  text-align: center;
+}
+
+.trophy-modal__head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 22px;
+}
+
+.trophy-icon-wrapper {
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  border: 3px solid var(--ink);
+  background: radial-gradient(circle, #ffeaa7 0%, #fab1a0 100%);
+  box-shadow: 0 0 0 5px rgba(255, 234, 167, 0.4), 4px 6px 0 rgba(34, 34, 34, 0.2);
+  margin-bottom: 12px;
+}
+
+.trophy-gold-icon {
+  color: #8c5b00;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.2));
+}
+
+.trophy-modal__eyebrow {
+  font: 12px/1 var(--display);
+  letter-spacing: 0.16em;
+  color: var(--faint);
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.trophy-modal__title {
+  margin: 0;
+  font: clamp(28px, 4vw, 38px)/1.05 var(--heading);
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.trophy-modal__subtitle {
+  margin: 8px auto 0;
+  max-width: 46ch;
+  font-size: 15px;
+  color: #444;
+}
+
+.trophy-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  text-align: left;
+  margin: 20px 0;
+}
+
+.trophy-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 12px;
+  background: #ffffff;
+  border: 2px solid var(--ink);
+  box-shadow: 3px 4px 0 rgba(34, 34, 34, 0.14);
+  border-radius: 2px;
+}
+
+.trophy-card__icon {
+  font-size: 24px;
+  line-height: 1;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.trophy-card__content {
+  flex: 1;
+  min-width: 0;
+}
+
+.trophy-card__title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 4px;
+}
+
+.trophy-card__title {
+  margin: 0;
+  font: 16px/1.15 var(--heading);
+  color: var(--ink);
+}
+
+.trophy-card__badge {
+  font-size: 10px;
+  font-family: var(--display);
+  letter-spacing: 0.08em;
+  color: #1e7e34;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-weight: bold;
+}
+
+.trophy-card__desc {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.35;
+  color: #555;
+}
+
+.trophy-modal__footer {
+  margin-top: 16px;
+}
+
+.trophy-jump-btn {
+  margin: 0 auto !important;
+}
+
+/* Reduced Motion Override (A11y Standard) */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .clothesline .paper {
+    animation: none !important;
+  }
+  .door-arrow--left,
+  .door-arrow--right {
+    animation: none !important;
+  }
+  .scroll-sign {
+    animation: none !important;
+  }
+}
+
+/* Mobile Adjustments for Trophy Modal */
+@media (max-width: 600px) {
+  .trophy-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .trophy-icon-wrapper {
+    width: 62px;
+    height: 62px;
+  }
+  .trophy-modal__title {
+    font-size: 26px;
+  }
+}
