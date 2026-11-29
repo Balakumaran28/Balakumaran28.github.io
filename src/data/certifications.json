@@ -1,0 +1,7 @@
+{
+  "entries": [
+    {"id":"cert-rhcsa","name":"Red Hat Certified System Administrator (RHCSA)","issuer":"Red Hat","issueDate":"2025-12","credentialId":null,"verificationUrl":"https://www.credly.com/badges/78d2b2d1-b656-4eb9-9362-29cf3b9e6f51","certificateAsset":null,"relevantSkills":["Linux administration","RHEL"],"classification":"professional-certification","verificationStatus":"locally documented with public Credly URL","publicationStatus":"approved","sourceReference":"03_Certifications/Certifications.txt"},
+    {"id":"cert-digital-transformation","name":"Digital Transformation and Technological Innovation","issuer":null,"issueDate":"2026-10","credentialId":null,"verificationUrl":null,"certificateAsset":null,"relevantSkills":[],"classification":"course-or-training-record","verificationStatus":"owner/source record supplied; issuer and certificate not locally identified","publicationStatus":"needs-review","sourceReference":"03_Certifications/Certifications.txt"}
+  ],
+  "sortOrder":"newest-first"
+}

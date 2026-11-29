@@ -1,0 +1,15 @@
+{
+  "categories": [
+    {"id":"programming-languages","name":"Programming Languages","skills":["Java","Python","C","SQL","PHP"],"sourceReference":"08_Skills/Skills.txt"},
+    {"id":"java-backend","name":"Java Backend Development","skills":["Core Java","Spring Boot","Spring Data JPA","Hibernate","Spring Security","JDBC","Servlets","REST APIs","JWT","Maven"],"sourceReference":"08_Skills/Skills.txt"},
+    {"id":"backend-technologies","name":"Backend Technologies","skills":["Node.js","FastAPI"],"sourceReference":"08_Skills/Skills.txt"},
+    {"id":"frontend","name":"Frontend","skills":["HTML","CSS","JavaScript","TypeScript","React","Tailwind CSS"],"sourceReference":"08_Skills/Skills.txt"},
+    {"id":"ai-ml","name":"AI and Machine Learning","skills":["PyTorch","YOLOv8","SAM","RAG","OpenCV"],"sourceReference":"08_Skills/Skills.txt"},
+    {"id":"databases","name":"Databases","skills":["PostgreSQL","MySQL","Oracle SQL","ChromaDB"],"sourceReference":"08_Skills/Skills.txt"},
+    {"id":"cybersecurity-networking","name":"Cybersecurity and Networking","skills":["Linux Administration","Network Security","Wireshark","Computer Networks"],"sourceReference":"08_Skills/Skills.txt"},
+    {"id":"tools-platforms","name":"Tools and Platforms","skills":["Git","GitHub","Flyway","JUnit 5","VS Code","Ubuntu","Kali Linux","RHEL"],"sourceReference":"08_Skills/Skills.txt"},
+    {"id":"core-cs","name":"Core Computer Science","skills":["Data Structures and Algorithms","OOP","DBMS","Operating Systems"],"sourceReference":"08_Skills/Skills.txt"}
+  ],
+  "proficiencyModel":null,
+  "note":"No proficiency percentages or invented levels are used. Skills are presented as listed or evidenced technologies."
+}

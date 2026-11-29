@@ -1,0 +1,19 @@
+{
+  "id": "profile-balakumaran-ss",
+  "fullName": "Balakumaran S S",
+  "headline": "Computer Science undergraduate building backend, AI and cybersecurity solutions",
+  "summary": "Computer Science undergraduate with practical experience in backend development, cybersecurity, machine learning and artificial intelligence. RHCSA certified, with experience in REST APIs, computer vision and Java applications. Chair of the IEEE Education Society at KPR Institute of Engineering and Technology.",
+  "photo": "assets/profile/balakumaran-profile.jpeg",
+  "location": null,
+  "socialLinks": [
+    {"label": "LinkedIn", "url": "https://www.linkedin.com/in/balakumaranss/"},
+    {"label": "GitHub", "url": "https://github.com/Balakumaran28"},
+    {"label": "LeetCode", "url": "https://leetcode.com/u/Balakumaran_S_S/"},
+    {"label": "GeeksforGeeks", "url": "https://www.geeksforgeeks.org/profile/balakumarv5m3"},
+    {"label": "CodeChef", "url": "https://www.codechef.com/users/kpr24cs025"}
+  ],
+  "resume": null,
+  "areasOfInterest": ["Backend development", "Artificial intelligence", "Machine learning", "Computer vision", "Cybersecurity", "Linux administration"],
+  "publicationStatus": "owner-confirmed",
+  "sourceReference": "01_Profile/Profile.txt"
+}

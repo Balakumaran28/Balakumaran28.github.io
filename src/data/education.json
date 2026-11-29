@@ -1,0 +1,9 @@
+{
+  "entries": [
+    {"id":"education-kpriet-be-cse","institution":"KPR Institute of Engineering and Technology","degree":"BE Computer Science and Engineering","department":"Computer Science and Engineering","startDate":"2024-06","endDate":null,"expectedEndYear":2028,"performance":{"cgpa":"9.29/10","scope":"up to IV Semester"},"achievements":[],"supportingDocuments":[],"verificationStatus":"owner-confirmed and locally supported by education text","publicationStatus":"approved","sourceReference":"02_Education/Education.txt"},
+    {"id":"education-school-xii","institution":"S Murugaiyan Memorial Model and Higher Secondary School","degree":"Class XII","department":null,"startDate":"2023","endDate":"2024","performance":{"percentage":"93%","marks":"562/600"},"achievements":[],"supportingDocuments":[],"verificationStatus":"locally documented","publicationStatus":"approved","sourceReference":"02_Education/Education.txt"},
+    {"id":"education-school-xi","institution":"S Murugaiyan Memorial Model and Higher Secondary School","degree":"Class XI","department":null,"startDate":"2022","endDate":"2023","performance":{"percentage":"93%","marks":"562/600"},"achievements":[],"supportingDocuments":[],"verificationStatus":"locally documented","publicationStatus":"approved","sourceReference":"02_Education/Education.txt"},
+    {"id":"education-school-x","institution":"S Murugaiyan Memorial Model and Higher Secondary School","degree":"Class X","department":null,"startDate":"2021","endDate":"2022","performance":{"percentage":"97%","marks":"485/500"},"achievements":[],"supportingDocuments":[],"verificationStatus":"owner-confirmed and locally documented","publicationStatus":"approved","sourceReference":"02_Education/Education.txt"}
+  ],
+  "sortOrder":"newest-first"
+}
