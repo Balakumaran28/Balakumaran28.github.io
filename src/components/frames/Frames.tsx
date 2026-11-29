@@ -32,3 +32,4 @@ export function Frames({ entries, onOpen }: FramesProps) {
     </div>
   );
 }
+

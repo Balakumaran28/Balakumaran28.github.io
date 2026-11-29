@@ -69,3 +69,4 @@ export function DetailModal({ content, onClose }: DetailModalProps) {
     </div>
   );
 }
+

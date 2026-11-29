@@ -159,3 +159,4 @@ export function RoomView({ view, onBack, onOpen }: RoomViewProps) {
     </section>
   );
 }
+

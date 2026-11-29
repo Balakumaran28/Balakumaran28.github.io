@@ -15,3 +15,4 @@ export function FloorLabel({ eyebrow, title, copy }: FloorLabelProps) {
     </div>
   );
 }
+

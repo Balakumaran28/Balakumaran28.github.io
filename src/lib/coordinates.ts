@@ -292,3 +292,4 @@ export function getSceneContainerStyle(
     backgroundRepeat: "no-repeat",
   };
 }
+

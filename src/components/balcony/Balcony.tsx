@@ -123,3 +123,4 @@ export function Balcony({
     </section>
   );
 }
+

@@ -234,40 +234,47 @@ export default function HomePage() {
           <span className="floor__number">04</span>
         </section>
 
-        {/* Floor 05: Skills */}
-        <section className="floor" id="skills-floor">
+        {/* Floor 05: Skills Corridor */}
+        <section className="floor floor--corridor" id="skills-floor">
           <FloorLabel
             eyebrow="05 / tools on the table"
             title="Skills"
             copy="No percentage bars. Just the tools, languages and systems that appear in the archive."
           />
-          <div className="skill-door-grid">
-            <Door
-              id="core"
-              label="Core & languages"
-              subtitle="the fundamentals"
-              icon={<Code2 size={42} />}
-              onOpen={openView}
-            />
-            <Door
-              id="ai"
-              label="AI/ML, security & tools"
-              subtitle="the applied edge"
-              icon={<ShieldCheck size={42} />}
-              onOpen={openView}
-            />
+          <div className="door-grid door-grid--2">
+            <div className="door-slot">
+              <span className="door-arrow door-arrow--left" aria-hidden="true">↶</span>
+              <Door
+                id="core"
+                label="Core & languages"
+                subtitle="the fundamentals"
+                icon={<Code2 size={42} />}
+                onOpen={openView}
+              />
+            </div>
+            <div className="door-slot">
+              <span className="door-arrow door-arrow--right" aria-hidden="true">↷</span>
+              <Door
+                id="ai"
+                label="AI/ML, security & tools"
+                subtitle="the applied edge"
+                icon={<ShieldCheck size={42} />}
+                onOpen={openView}
+              />
+            </div>
           </div>
           <span className="floor__number">05</span>
         </section>
 
         {/* Floor 06: IEEE Centered Single Door */}
-        <section className="floor floor--ieee" id="ieee-floor">
+        <section className="floor floor--corridor floor--ieee" id="ieee-floor">
           <FloorLabel
             eyebrow="06 / the society door"
             title="IEEE"
             copy="Leadership, workshops, school sessions and the people gathered around a useful idea."
           />
-          <div className="ieee-door">
+          <div className="ieee-door-slot">
+            <span className="door-arrow door-arrow--left" aria-hidden="true">↝</span>
             <Door
               id="ieee"
               label="IEEE"
@@ -275,6 +282,7 @@ export default function HomePage() {
               icon={<Network size={42} />}
               onOpen={openView}
             />
+            <span className="door-arrow door-arrow--right" aria-hidden="true">↜</span>
           </div>
           <span className="floor__number">06</span>
         </section>

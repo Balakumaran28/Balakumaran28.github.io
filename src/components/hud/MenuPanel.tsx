@@ -29,3 +29,4 @@ export function MenuPanel({ onNavigate }: MenuPanelProps) {
     </nav>
   );
 }
+

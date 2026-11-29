@@ -366,3 +366,327 @@
     padding: 9px 20px !important;
   }
 }
+
+/* =============================================================================
+   Phase 3 — Hallway Corridor & Tactile Wooden Door System
+   Authentic hallway-floor.png backdrop, panelled wood doors, signs, and stickers.
+   ============================================================================= */
+
+/* Corridor Floor Backdrop with Real Illustrated Artwork */
+.floor--corridor {
+  position: relative !important;
+  min-height: 820px !important;
+  background-color: var(--scene) !important;
+  background-image: url('/assets/background-demo/hallway-floor.png') !important;
+  background-size: cover !important;
+  background-position: center bottom !important;
+  background-repeat: no-repeat !important;
+  isolation: isolate;
+  border-bottom: 3px solid rgba(34, 34, 34, 0.4);
+  padding: clamp(90px, 12vh, 140px) clamp(16px, 5vw, 80px) 70px !important;
+}
+
+/* Remove CSS gradient pseudo-elements on corridor floors */
+.floor--corridor::before,
+.floor--corridor::after {
+  display: none !important;
+}
+
+/* Door Grid Container */
+.door-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(30px, 8vw, 120px);
+  max-width: 980px;
+  margin: 30px auto 0;
+  align-items: center;
+  justify-items: center;
+}
+
+/* Single-Door Floor 06 Centered Layout */
+.ieee-door-slot {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  max-width: 420px;
+  margin: 20px auto 0;
+}
+.ieee-door-slot .door-arrow--left {
+  left: -55px;
+}
+.ieee-door-slot .door-arrow--right {
+  right: -55px;
+}
+
+/* Door Slot Assembly */
+.door-slot {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
+/* Directional Curved Sketch Motion Arrows */
+.door-arrow {
+  position: absolute;
+  top: 140px;
+  font-size: 58px;
+  line-height: 1;
+  color: var(--wood-dark);
+  font-family: var(--heading);
+  font-weight: bold;
+  pointer-events: none;
+  z-index: 4;
+  filter: drop-shadow(2px 2px 0 rgba(34, 34, 34, 0.15));
+  transition: transform 0.2s ease;
+}
+.door-arrow--left {
+  left: -48px;
+  transform: rotate(-12deg);
+}
+.door-arrow--right {
+  right: -48px;
+  transform: rotate(12deg);
+}
+.door-slot:hover .door-arrow--left {
+  transform: rotate(-18deg) scale(1.1);
+}
+.door-slot:hover .door-arrow--right {
+  transform: rotate(18deg) scale(1.1);
+}
+
+/* Door Wrapper & Assembly */
+.door-wrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(340px, 100%);
+}
+
+/* Hanging Hand-Lettered Wooden Sign with Suspension Wires */
+.door-sign-assembly {
+  position: relative;
+  width: max-content;
+  display: flex;
+  justify-content: center;
+  margin-bottom: -10px;
+  z-index: 10;
+}
+.door-sign-wire {
+  position: absolute;
+  top: -24px;
+  width: 2px;
+  height: 26px;
+  background: var(--ink);
+  box-shadow: 1px 1px 0 rgba(255, 255, 255, 0.3);
+}
+.door-sign-wire--left {
+  left: 20%;
+  transform: rotate(14deg);
+}
+.door-sign-wire--right {
+  right: 20%;
+  transform: rotate(-14deg);
+}
+.door__sign {
+  position: relative !important;
+  top: auto !important;
+  left: auto !important;
+  transform: rotate(-1.5deg) !important;
+  padding: 8px 24px !important;
+  border: 2px solid var(--ink) !important;
+  background: var(--paper) !important;
+  box-shadow: 4px 5px 0 rgba(34, 34, 34, 0.2) !important;
+  font: 24px/1 var(--heading) !important;
+  letter-spacing: 0.04em !important;
+  text-transform: uppercase !important;
+  border-radius: 2px;
+  white-space: nowrap;
+  transition: transform 0.2s ease;
+}
+.door-wrapper:hover .door__sign {
+  transform: rotate(0deg) scale(1.02) !important;
+}
+
+/* Panelled Wooden Door Architecture */
+.door {
+  position: relative !important;
+  width: 100% !important;
+  height: 440px !important;
+  padding: 22px 18px 24px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  border: 12px solid var(--wood-dark) !important;
+  border-bottom-width: 18px !important;
+  background: repeating-linear-gradient(88deg, transparent 0 38px, rgba(138, 94, 54, 0.24) 40px 43px),
+    linear-gradient(90deg, var(--wood-dark) 0%, var(--wood) 18%, var(--wood-light) 50%, var(--wood) 82%, var(--wood-dark) 100%) !important;
+  box-shadow: 10px 14px 0 rgba(34, 34, 34, 0.22) !important;
+  cursor: pointer;
+  border-radius: 3px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  overflow: visible !important;
+}
+.door:hover,
+.door:focus-visible {
+  transform: translateY(-8px) rotate(-0.5deg) !important;
+  box-shadow: 14px 20px 0 rgba(34, 34, 34, 0.26) !important;
+  outline: 4px solid var(--green) !important;
+  outline-offset: 4px;
+}
+
+/* Inset Door Panels */
+.door-panel {
+  position: relative;
+  width: 100%;
+  border: 2px solid rgba(34, 34, 34, 0.55);
+  background: rgba(138, 94, 54, 0.16);
+  box-shadow: inset 0 0 16px rgba(75, 44, 20, 0.28);
+  border-radius: 2px;
+}
+.door-panel--upper {
+  height: 160px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.door-panel--lower {
+  height: 190px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+}
+
+/* Round Badge in Upper Panel */
+.door__badge {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 96px;
+  height: 96px;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: rgba(234, 219, 198, 0.94);
+  color: var(--wood-dark);
+  box-shadow: 3px 4px 0 rgba(34, 34, 34, 0.2);
+  transition: transform 0.2s ease;
+}
+.door:hover .door__badge {
+  transform: scale(1.06) rotate(3deg);
+}
+
+/* Door Stickers & Pinned Notes in Lower Panel */
+.door__sticker {
+  position: static !important;
+  display: inline-flex !important;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border: 1px solid var(--ink);
+  background: var(--paper-inner);
+  box-shadow: 2px 2px 0 rgba(34, 34, 34, 0.2);
+  font: 16px/1 var(--heading);
+  border-radius: 2px;
+  transform: rotate(-3deg);
+  transition: transform 0.2s ease;
+}
+.door:hover .door__sticker {
+  transform: rotate(0deg) scale(1.05);
+}
+.door__sticker--code-pill {
+  background: #f2d37e;
+  font-weight: bold;
+}
+.door__sticker--tech-one {
+  background: var(--tape);
+  color: white;
+}
+.door__sticker--ieee-diamond {
+  background: #006699;
+  color: white;
+  font-weight: bold;
+}
+.door__paper-note--pinned {
+  position: relative !important;
+  display: inline-block !important;
+  padding: 6px 12px !important;
+  border: 1px solid var(--ink) !important;
+  background: var(--white) !important;
+  font: 14px/1 var(--heading) !important;
+  box-shadow: 2px 3px 0 rgba(34, 34, 34, 0.18) !important;
+  transform: rotate(2deg) !important;
+  border-radius: 2px;
+}
+.door-tape--blue {
+  position: absolute;
+  top: -8px;
+  left: 30%;
+  width: 45px;
+  height: 14px;
+  background: rgba(127, 166, 201, 0.82);
+  box-shadow: 1px 1px 2px rgba(34, 34, 34, 0.15);
+  transform: rotate(-6deg);
+}
+
+/* Tactile Brass Door Knob */
+.door__knob {
+  position: absolute;
+  top: 52%;
+  right: 12px;
+  z-index: 6;
+  width: 22px;
+  height: 22px;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #f7e6b5, var(--wood-light) 60%, var(--wood-dark));
+  box-shadow: 3px 3px 0 rgba(34, 34, 34, 0.35);
+  transition: transform 0.15s ease;
+}
+.door:hover .door__knob {
+  transform: scale(1.1);
+}
+
+/* Door Subtitle Caption */
+.door__caption {
+  position: absolute !important;
+  bottom: -28px !important;
+  color: var(--ink) !important;
+  font: 16px/1 var(--heading) !important;
+  letter-spacing: 0.05em !important;
+  text-transform: lowercase !important;
+  background: rgba(250, 250, 252, 0.88) !important;
+  padding: 4px 12px !important;
+  border: 1px dashed rgba(34, 34, 34, 0.45) !important;
+  border-radius: 2px;
+  white-space: nowrap;
+}
+
+/* Mobile & Tablet Adjustments for Corridor Floors */
+@media (max-width: 768px) {
+  .floor--corridor {
+    min-height: auto !important;
+    padding-top: 85px !important;
+    padding-bottom: 50px !important;
+    background-position: 40% bottom !important;
+  }
+  .door-grid {
+    grid-template-columns: 1fr !important;
+    gap: 65px !important;
+    max-width: 340px !important;
+  }
+  .door {
+    height: 400px !important;
+  }
+  .door-arrow {
+    display: none !important;
+  }
+}

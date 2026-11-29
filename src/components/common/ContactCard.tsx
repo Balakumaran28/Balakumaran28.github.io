@@ -29,3 +29,4 @@ export function ContactCard({ href, icon, label, sub }: ContactCardProps) {
     <div className="contact-card">{content}</div>
   );
 }
+

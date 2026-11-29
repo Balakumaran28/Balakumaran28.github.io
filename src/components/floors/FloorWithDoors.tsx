@@ -1,16 +1,6 @@
 "use client";
 
 import React from "react";
-import {
-  Award,
-  BadgeCheck,
-  Braces,
-  BriefcaseBusiness,
-  FolderKanban,
-  GraduationCap,
-  Network,
-  ShieldCheck,
-} from "lucide-react";
 import type { ViewId } from "../../types/portfolio";
 import { FloorLabel } from "../common/FloorLabel";
 import { Door } from "../doors/Door";
@@ -22,17 +12,8 @@ export interface FloorWithDoorsProps {
   title: string;
   doors: [Exclude<ViewId, null>, string, string][];
   onOpen: (view: Exclude<ViewId, null>) => void;
+  copy?: string;
 }
-
-const ICON_MAP: Record<Exclude<ViewId, null>, React.ComponentType<{ size?: number }>> = {
-  education: GraduationCap,
-  certifications: BadgeCheck,
-  projects: FolderKanban,
-  internships: BriefcaseBusiness,
-  core: Braces,
-  ai: ShieldCheck,
-  ieee: Network,
-};
 
 export function FloorWithDoors({
   id,
@@ -41,38 +22,51 @@ export function FloorWithDoors({
   title,
   doors,
   onOpen,
+  copy = "Choose a door. Each one opens into a real part of the archive.",
 }: FloorWithDoorsProps) {
   return (
-    <section className="floor" id={id}>
+    <section
+      className="floor floor--corridor"
+      id={id}
+      aria-label={`${title} Floor`}
+    >
+      {/* Floor Eyebrow & Title */}
       <FloorLabel
         eyebrow={`${number} / ${label}`}
         title={title}
-        copy="Choose a door. Each one opens into a real part of the archive."
+        copy={copy}
       />
-      <div className="door-grid">
+
+      {/* Door Grid with Directional Motion Arrows */}
+      <div className={`door-grid door-grid--${doors.length}`}>
         {doors.map(([key, name, subtitle], index) => {
-          const IconComp = ICON_MAP[key] ?? Award;
+          const isRight = index % 2 === 1;
           return (
             <div className="door-slot" key={key}>
+              {/* Directional Curved Sketch Arrow */}
               <span
-                className={`door-arrow door-arrow--${
-                  index ? "right" : "left"
-                }`}
+                className={`door-arrow door-arrow--${isRight ? "right" : "left"}`}
+                aria-hidden="true"
               >
-                ↝
+                {isRight ? "↷" : "↶"}
               </span>
+
+              {/* Wooden Door */}
               <Door
                 id={key}
                 label={name}
                 subtitle={subtitle}
-                icon={<IconComp size={44} />}
                 onOpen={onOpen}
               />
             </div>
           );
         })}
       </div>
-      <span className="floor__number">{number}</span>
+
+      {/* Etched Floor Number */}
+      <span className="floor__number" aria-hidden="true">
+        {number}
+      </span>
     </section>
   );
 }
