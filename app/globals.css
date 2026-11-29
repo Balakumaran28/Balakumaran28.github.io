@@ -113,3 +113,256 @@
 .scene-horizon-marker--balcony {
   top: 60.04%;
 }
+
+/* =============================================================================
+   Phase 2 — Authentic Illustrated Landing Room (Floor 00)
+   Real hand-drawn landing-room.png artwork, sketch portrait, and paper note.
+   ============================================================================= */
+
+/* Floor 00 Scene Backdrop with Real Artwork */
+.floor--hero {
+  position: relative !important;
+  min-height: 100svh !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  padding: clamp(90px, 12vh, 130px) clamp(16px, 4vw, 60px) 40px !important;
+  background-color: var(--scene) !important;
+  background-image: url('/assets/background-demo/landing-room.png') !important;
+  background-size: cover !important;
+  background-position: center bottom !important;
+  background-repeat: no-repeat !important;
+  isolation: isolate;
+  border-bottom: 3px solid rgba(34, 34, 34, 0.4);
+}
+
+/* Remove CSS placeholder overlays on hero floor so hand-drawn artwork shines */
+.floor--hero::before,
+.floor--hero::after {
+  display: none !important;
+}
+
+/* Hero Stage Layout Grid across wall canvas */
+.hero-stage {
+  display: grid;
+  grid-template-columns: minmax(130px, 0.35fr) minmax(360px, 1.15fr) minmax(290px, 0.8fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 60px);
+  max-width: 1360px;
+  width: 100%;
+  margin: auto;
+  z-index: 2;
+}
+
+/* Blue Tape Accents on Parchment Note */
+.paper-tape {
+  position: absolute;
+  width: 90px;
+  height: 32px;
+  background: rgba(127, 166, 201, 0.8);
+  box-shadow: 1px 2px 4px rgba(34, 34, 34, 0.16);
+  z-index: 10;
+  pointer-events: none;
+}
+.paper-tape--top-left {
+  top: -14px;
+  left: -14px;
+  transform: rotate(-14deg);
+}
+.paper-tape--bottom-right {
+  bottom: -12px;
+  right: -12px;
+  transform: rotate(12deg);
+}
+
+/* Creative Role Sketch Mark */
+.sketch-mark {
+  color: var(--wood-dark);
+  font-weight: bold;
+}
+
+/* Reserved Mascot Space */
+.mascot-reserve {
+  position: relative;
+  min-height: 290px;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  border: 2px dashed rgba(34, 34, 34, 0.48);
+  background: rgba(250, 250, 252, 0.42);
+  backdrop-filter: blur(2px);
+  color: var(--ink);
+  transform: rotate(-1.5deg);
+  border-radius: 4px;
+  box-shadow: 4px 6px 0 rgba(34, 34, 34, 0.08);
+  transition: transform 0.2s ease;
+}
+.mascot-reserve:hover {
+  transform: rotate(0deg);
+}
+.mascot-reserve strong {
+  font: clamp(22px, 2.2vw, 32px) / 0.95 var(--heading);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.mascot-reserve small {
+  display: block;
+  margin-top: 8px;
+  color: var(--faint);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+}
+
+/* Framed Portrait */
+.portrait-paper {
+  position: relative;
+  width: min(340px, 100%);
+  padding: 14px 14px 18px;
+  background: var(--white);
+  border: 2px solid var(--ink);
+  box-shadow: 8px 11px 0 rgba(34, 34, 34, 0.18);
+  transform: rotate(2deg);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.portrait-paper:hover {
+  transform: rotate(0deg) scale(1.02);
+  box-shadow: 11px 14px 0 rgba(34, 34, 34, 0.22);
+}
+.portrait-paper__tape {
+  position: absolute;
+  top: -16px;
+  left: 32%;
+  width: 95px;
+  height: 30px;
+  background: rgba(127, 166, 201, 0.82);
+  transform: rotate(-4deg);
+  box-shadow: 1px 2px 3px rgba(34, 34, 34, 0.15);
+  z-index: 5;
+}
+.portrait-paper__frame {
+  border: 1px solid rgba(34, 34, 34, 0.3);
+  background: var(--scene);
+  padding: 6px;
+  border-radius: 2px;
+}
+.portrait-paper__img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+}
+.portrait-paper__actions {
+  display: flex;
+  justify-content: center;
+  margin-top: 6px;
+}
+.portrait-toggle-btn {
+  padding: 4px 12px;
+  border: 1px dashed var(--faint);
+  background: rgba(250, 250, 252, 0.9);
+  font-size: 12px;
+  font-family: var(--body);
+  color: var(--ink);
+  cursor: pointer;
+  border-radius: 2px;
+  transition: all 0.15s ease;
+}
+.portrait-toggle-btn:hover {
+  background: var(--paper);
+  border-color: var(--ink);
+  transform: translateY(-1px);
+}
+
+/* Floorboard Scroll Down Sign */
+.scroll-sign {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 10px !important;
+  width: max-content !important;
+  margin: 32px auto 8px !important;
+  padding: 11px 28px !important;
+  border: 2px solid var(--ink) !important;
+  background: var(--wood-light) !important;
+  box-shadow: 5px 6px 0 var(--wood-dark) !important;
+  font: 22px var(--heading) !important;
+  letter-spacing: 0.04em !important;
+  text-transform: uppercase !important;
+  transform: rotate(-1.2deg) !important;
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  z-index: 5;
+}
+.scroll-sign:hover,
+.scroll-sign:focus-visible {
+  transform: translate(2px, 2px) rotate(0deg) !important;
+  box-shadow: 3px 4px 0 var(--wood-dark) !important;
+  outline: 3px solid var(--green) !important;
+  outline-offset: 3px;
+}
+.scroll-sign__arrow {
+  animation: bounceDown 1.6s infinite ease-in-out;
+}
+
+@keyframes bounceDown {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(4px);
+  }
+}
+
+/* Mobile & Tablet Responsive Adjustments for Landing Room */
+@media (max-width: 1024px) {
+  .hero-stage {
+    grid-template-columns: minmax(110px, 0.3fr) minmax(300px, 1fr) minmax(260px, 0.8fr);
+    gap: 24px;
+  }
+  .portrait-paper {
+    width: min(290px, 100%);
+  }
+}
+
+@media (max-width: 768px) {
+  .floor--hero {
+    padding-top: 85px !important;
+    padding-bottom: 30px !important;
+    background-position: 45% bottom !important;
+  }
+  .hero-stage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 28px;
+  }
+  .hero-copy--paper {
+    order: 1;
+    width: 100%;
+    max-width: 500px;
+    padding: 26px 20px;
+    transform: rotate(-0.5deg);
+  }
+  .portrait-wrap {
+    order: 2;
+    min-height: auto;
+  }
+  .portrait-paper {
+    width: 260px;
+    transform: rotate(1deg);
+  }
+  .mascot-reserve {
+    order: 3;
+    width: 220px;
+    min-height: 90px;
+    margin-top: 4px;
+    transform: rotate(-1deg);
+  }
+  .scroll-sign {
+    order: 4;
+    margin-top: 20px !important;
+    font-size: 18px !important;
+    padding: 9px 20px !important;
+  }
+}
