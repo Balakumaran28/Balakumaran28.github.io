@@ -2269,3 +2269,556 @@
 
 
 
+
+/* ==========================================================================
+   Phase 8 — Contact Floor 07 & Carved Wooden Footer Plaque
+   ========================================================================== */
+
+.floor--contact {
+  position: relative !important;
+  min-height: 980px !important;
+  background-color: var(--scene) !important;
+  background-image: url('/assets/background-demo/hallway-floor.png') !important;
+  background-size: cover !important;
+  background-position: center bottom !important;
+  background-repeat: no-repeat !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding-top: clamp(80px, 8vw, 110px) !important;
+  padding-bottom: 50px !important;
+  isolation: isolate;
+  overflow: visible !important;
+}
+
+/* Suspended Tilted Wooden Sign Assembly */
+.contact-sign-assembly {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto 35px;
+  z-index: 5;
+}
+
+.contact-sign-wire {
+  position: absolute;
+  top: -55px;
+  width: 2px;
+  height: 58px;
+  background: #333;
+  z-index: 2;
+}
+
+.contact-sign-wire--left {
+  left: 22%;
+  transform: rotate(-7deg);
+  transform-origin: bottom center;
+}
+
+.contact-sign-wire--right {
+  right: 22%;
+  transform: rotate(7deg);
+  transform-origin: bottom center;
+}
+
+.wire-nail {
+  position: absolute;
+  top: -4px;
+  left: -4px;
+  width: 10px;
+  height: 10px;
+  background: #222;
+  border-radius: 50%;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+}
+
+.contact-wood-sign {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px 46px 14px;
+  background: repeating-linear-gradient(88deg, transparent 0 41px, rgba(138, 94, 54, 0.22) 44px 47px),
+              linear-gradient(135deg, #a66a38 0%, #c48f55 25%, #d2a878 50%, #c48f55 75%, #8a5e36 100%);
+  border: 4px solid #4e3215;
+  border-radius: 4px;
+  box-shadow: 5px 8px 0 rgba(34, 34, 34, 0.25), inset 0 2px 4px rgba(255, 255, 255, 0.35);
+  transform: rotate(-1.5deg);
+  text-align: center;
+}
+
+.sign-screw {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #d4af37;
+  border: 1.5px solid #4a3600;
+  box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+.sign-screw::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 1px;
+  right: 1px;
+  height: 1.5px;
+  background: #333;
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.sign-screw--tl { top: 6px; left: 8px; }
+.sign-screw--tr { top: 6px; right: 8px; }
+.sign-screw--bl { bottom: 6px; left: 8px; }
+.sign-screw--br { bottom: 6px; right: 8px; }
+
+.contact-sign-eyebrow {
+  font: 12px/1 var(--display);
+  letter-spacing: 0.16em;
+  color: #3a220a;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+  opacity: 0.85;
+}
+
+.contact-sign-title {
+  margin: 0;
+  font: clamp(38px, 5.5vw, 64px)/0.95 var(--heading);
+  letter-spacing: -0.01em;
+  color: #1a1a1a;
+  text-shadow: 1px 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+.contact-sign-subtitle {
+  margin: 14px auto 0;
+  max-width: 58ch;
+  font: 15px/1.45 var(--heading);
+  color: #444;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.55);
+  padding: 5px 16px;
+  border-radius: 3px;
+  border: 1px dashed rgba(34, 34, 34, 0.25);
+}
+
+/* Sagging Cable Container & Wire */
+.contact-cable-container {
+  position: relative;
+  width: 100%;
+  max-width: 1140px;
+  margin: 25px auto 40px;
+  z-index: 4;
+}
+
+.contact-cable-wire {
+  position: absolute;
+  top: -14px;
+  left: 0;
+  right: 0;
+  height: 16px;
+  border-bottom: 2.5px solid #2b2b2b;
+  border-radius: 0 0 50% 50% / 0 0 100% 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.cable-anchor {
+  position: absolute;
+  top: 8px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #444;
+  border: 2px solid #111;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.cable-anchor--left { left: -8px; }
+.cable-anchor--right { right: -8px; }
+
+/* Contact Cards Grid */
+.contact-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(12px, 1.8vw, 22px);
+  position: relative;
+  z-index: 3;
+}
+
+/* Individual Hanging Paper Contact Card */
+.contact-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  background: #fafafc;
+  border: 2.5px solid var(--ink);
+  box-shadow: 4px 6px 0 rgba(34, 34, 34, 0.16);
+  padding: 26px 12px 18px;
+  border-radius: 2px;
+  text-decoration: none;
+  color: var(--ink);
+  cursor: pointer;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
+  min-height: 200px;
+  justify-content: space-between;
+}
+
+/* Playful slight tilts */
+.contact-card--tilt-1 { transform: rotate(-2.2deg); }
+.contact-card--tilt-2 { transform: rotate(1.8deg); }
+.contact-card--tilt-3 { transform: rotate(-1.2deg); }
+.contact-card--tilt-4 { transform: rotate(2deg); }
+.contact-card--tilt-5 { transform: rotate(-2.5deg); }
+
+.contact-card:hover {
+  transform: translateY(-8px) scale(1.02) rotate(0deg) !important;
+  box-shadow: 6px 12px 0 rgba(34, 34, 34, 0.22) !important;
+  background: #ffffff !important;
+}
+
+.contact-card:focus-visible {
+  transform: translateY(-8px) scale(1.02) rotate(0deg) !important;
+  outline: 3px solid var(--green) !important;
+  outline-offset: 4px;
+}
+
+/* Clothespin Peg */
+.contact-clothespin {
+  position: absolute;
+  top: -16px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 14px;
+  height: 32px;
+  background: linear-gradient(90deg, #b07d4b, #d4a574 40%, #b07d4b);
+  border: 1.5px solid var(--ink);
+  border-radius: 2px;
+  z-index: 5;
+  box-shadow: 1px 2px 4px rgba(0, 0, 0, 0.25);
+}
+
+.clothespin-spring {
+  position: absolute;
+  top: 12px;
+  left: -1px;
+  right: -1px;
+  height: 4px;
+  background: #555;
+  border-top: 1px solid #222;
+  border-bottom: 1px solid #777;
+  border-radius: 1px;
+}
+
+/* Blue tape accent on alternating cards */
+.contact-card--tilt-1 .contact-card__tape,
+.contact-card--tilt-3 .contact-card__tape,
+.contact-card--tilt-5 .contact-card__tape {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 32px;
+  height: 12px;
+  background: rgba(127, 166, 201, 0.45);
+  transform: rotate(15deg);
+  border: 0.5px solid rgba(34, 34, 34, 0.15);
+  pointer-events: none;
+}
+
+/* Icon Badge */
+.contact-card__icon-badge {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: var(--paper-inner);
+  color: var(--ink);
+  box-shadow: 2px 2px 0 rgba(34, 34, 34, 0.12);
+  margin-bottom: 10px;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.contact-card:hover .contact-card__icon-badge {
+  transform: scale(1.1) rotate(-5deg);
+  background: var(--wood-light);
+}
+
+.contact-card__content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.contact-card__category {
+  font: 10px/1 var(--display);
+  letter-spacing: 0.14em;
+  color: var(--faint);
+  text-transform: uppercase;
+  margin-bottom: 4px;
+  display: block;
+}
+
+.contact-card__title {
+  font: 20px/1.1 var(--heading);
+  margin: 0 0 4px;
+  color: var(--ink);
+}
+
+.contact-card__value {
+  font-size: 13px;
+  font-family: var(--body);
+  color: #333;
+  margin: 0 0 10px;
+  word-break: break-all;
+}
+
+.contact-card__action {
+  font: 12px/1 var(--heading);
+  text-transform: uppercase;
+  color: #6d4217;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  background: rgba(196, 143, 85, 0.15);
+  border-radius: 2px;
+}
+
+.contact-card__action--static {
+  color: #555;
+  background: rgba(0, 0, 0, 0.05);
+}
+
+/* Footer Plaque Container */
+.footer-plaque-container {
+  width: 100%;
+  max-width: 960px;
+  margin: 25px auto 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  z-index: 5;
+}
+
+/* Carved Wooden Plaque */
+.wooden-footer-plaque {
+  position: relative;
+  width: 100%;
+  padding: 22px 32px;
+  background: repeating-linear-gradient(88deg, transparent 0 41px, rgba(138, 94, 54, 0.22) 44px 47px),
+              linear-gradient(180deg, #b57c42 0%, #c48f55 30%, #8a5e36 100%);
+  border: 4px solid #4a2f14;
+  border-bottom-width: 6px;
+  border-radius: 4px;
+  box-shadow: 0 8px 24px rgba(34, 34, 34, 0.26), inset 0 2px 4px rgba(255, 255, 255, 0.35);
+  text-align: center;
+}
+
+.plaque-screw {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #d4af37;
+  border: 1.5px solid #4a3600;
+  box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+.plaque-screw::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 1.5px;
+  right: 1.5px;
+  height: 1.5px;
+  background: #333;
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.plaque-screw--tl { top: 8px; left: 10px; }
+.plaque-screw--tr { top: 8px; right: 10px; }
+.plaque-screw--bl { bottom: 8px; left: 10px; }
+.plaque-screw--br { bottom: 8px; right: 10px; }
+
+.plaque-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+
+.plaque-title {
+  font: clamp(20px, 2.5vw, 26px)/1 var(--heading);
+  letter-spacing: 0.12em;
+  color: #1a1a1a;
+}
+
+.plaque-year {
+  font: 14px/1 var(--display);
+  color: #4a2f14;
+  font-weight: bold;
+}
+
+.plaque-subtitle {
+  font: 14px/1 var(--heading);
+  letter-spacing: 0.08em;
+  color: #2c1a0a;
+  text-transform: uppercase;
+}
+
+.plaque-desc {
+  font: 14px/1.4 var(--heading);
+  color: #2b1808;
+  margin: 4px 0 8px;
+}
+
+.plaque-meta {
+  font-size: 12px;
+  color: #432811;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.plaque-dot {
+  opacity: 0.6;
+}
+
+/* Return to Top Button */
+.return-to-top-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 22px;
+  background: var(--wood);
+  border: 2.5px solid var(--ink);
+  border-radius: 3px;
+  box-shadow: 4px 5px 0 var(--wood-dark);
+  font: 14px/1 var(--heading);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink);
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.return-to-top-btn:hover {
+  transform: translateY(-3px) rotate(-1deg);
+  box-shadow: 2px 3px 0 var(--wood-dark);
+  background: var(--wood-light);
+}
+
+.return-to-top-btn:focus-visible {
+  outline: 3px solid var(--green);
+  outline-offset: 3px;
+}
+
+/* Responsive adjustments for Floor 07 */
+@media (max-width: 992px) {
+  .contact-cards-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .contact-card:nth-child(4) {
+    grid-column: 1 / 2;
+  }
+  .contact-card:nth-child(5) {
+    grid-column: 2 / 3;
+  }
+}
+
+@media (max-width: 680px) {
+  .floor--contact {
+    padding-top: 110px !important;
+    padding-bottom: 50px !important;
+    min-height: auto !important;
+  }
+  .contact-sign-assembly {
+    margin-bottom: 25px;
+  }
+  .contact-sign-wire {
+    top: -45px;
+    height: 48px;
+  }
+  .contact-wood-sign {
+    padding: 8px 20px;
+  }
+  .contact-sign-title {
+    font-size: 36px;
+  }
+  .contact-sign-subtitle {
+    font-size: 13px;
+    padding: 4px 10px;
+  }
+  .contact-cards-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .contact-card {
+    padding: 20px 8px 12px;
+    min-height: 165px;
+  }
+  .contact-card__icon-badge {
+    width: 38px;
+    height: 38px;
+    margin-bottom: 6px;
+  }
+  .contact-card__icon-badge svg {
+    width: 18px;
+    height: 18px;
+  }
+  .contact-card__category {
+    font-size: 9px;
+    letter-spacing: 0.1em;
+  }
+  .contact-card__title {
+    font-size: 16px;
+    margin: 0 0 2px;
+  }
+  .contact-card__value {
+    font-size: 11px;
+    margin: 0 0 6px;
+  }
+  .contact-card__action {
+    font-size: 10.5px;
+    padding: 2px 6px;
+  }
+  .contact-card:nth-child(4) {
+    grid-column: auto;
+  }
+  .contact-card:nth-child(5) {
+    grid-column: 1 / -1;
+    max-width: 260px;
+    margin: 0 auto;
+    width: 100%;
+  }
+  .wooden-footer-plaque {
+    padding: 16px 12px;
+  }
+  .plaque-brand {
+    flex-direction: column;
+    gap: 4px;
+  }
+  .plaque-title {
+    font-size: 18px;
+  }
+  .plaque-desc {
+    font-size: 12px;
+  }
+  .plaque-meta {
+    font-size: 10.5px;
+  }
+}
