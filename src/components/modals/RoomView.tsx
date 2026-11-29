@@ -26,12 +26,20 @@ export function RoomView({ view, onBack, onOpen }: RoomViewProps) {
       ? "IEEE Education Society"
       : view[0].toUpperCase() + view.slice(1);
 
+  const floorEyebrow =
+    view === "education" || view === "certifications"
+      ? "FLOOR 01 / ARCHIVE"
+      : view === "core" || view === "ai"
+      ? "FLOOR 05 / WORKSHOP"
+      : "FLOOR 06 / CHAPTER ROOM";
+
   let entries: {
     title: string;
     meta: string;
     description: string;
     tags?: string[];
     asset?: string | null;
+    url?: string | null;
   }[] = [];
 
   if (view === "education") {
@@ -42,6 +50,8 @@ export function RoomView({ view, onBack, onOpen }: RoomViewProps) {
         ? Object.values(entry.performance).join(" / ")
         : "",
       tags: entry.achievements,
+      asset: null,
+      url: null,
     }));
   }
 
@@ -52,6 +62,7 @@ export function RoomView({ view, onBack, onOpen }: RoomViewProps) {
       description: entry.classification,
       tags: entry.relevantSkills,
       asset: entry.certificateAsset,
+      url: entry.verificationUrl,
     }));
   }
 
@@ -67,7 +78,7 @@ export function RoomView({ view, onBack, onOpen }: RoomViewProps) {
       )
       .map((category) => ({
         title: category.name,
-        meta: "skills",
+        meta: "SKILLS CATEGORY",
         description: category.skills.join(" · "),
         tags: category.skills,
       }));
@@ -86,7 +97,7 @@ export function RoomView({ view, onBack, onOpen }: RoomViewProps) {
       )
       .map((category) => ({
         title: category.name,
-        meta: "skills",
+        meta: "SKILLS CATEGORY",
         description: category.skills.join(" · "),
         tags: category.skills,
       }));
@@ -98,7 +109,7 @@ export function RoomView({ view, onBack, onOpen }: RoomViewProps) {
       meta:
         event.date ??
         event.year?.toString() ??
-        "date unresolved",
+        "DATE UNRESOLVED",
       description: event.description,
       tags: [
         event.role,
@@ -111,33 +122,49 @@ export function RoomView({ view, onBack, onOpen }: RoomViewProps) {
 
   return (
     <section className="room-overlay" aria-label={`${heading} detail`}>
+      {/* Return to Hallway Button (Top-Left, matching Balcony style) */}
       <button
-        className="back-button room-close"
+        className="room-back-btn"
         type="button"
         onClick={onBack}
-        aria-label="Return to hallway"
+        aria-label="Return to hallway corridor"
       >
-        <ArrowLeft size={22} />
+        <ArrowLeft size={20} />
+        <span>Return to Hallway</span>
       </button>
+
+      {/* Main Parchment Folder Sheet */}
       <div className="room-sheet">
-        <p className="detail-modal__eyebrow">a room in the hallway</p>
-        <h2>{heading}</h2>
+        {/* Blue painter's tape accent at top center */}
+        <span className="room-sheet__tape" aria-hidden="true" />
+
+        {/* Room Header Area */}
+        <div className="room-sheet__head">
+          <p className="room-sheet__eyebrow">{floorEyebrow}</p>
+          <h2 className="room-sheet__title">{heading}</h2>
+        </div>
+
+        {/* Entries Grid */}
         <div className="room-grid">
           {entries.map((entry, index) => (
             <article className="room-entry" key={`${entry.title}-${index}`}>
-              <span className="room-entry__meta">{entry.meta}</span>
-              <h3>{entry.title}</h3>
-              <p>{entry.description}</p>
-              {entry.tags && (
-                <ul>
-                  {entry.tags.slice(0, 5).map((tag) => (
-                    <li key={tag}>{tag}</li>
+              <div className="room-entry__header">
+                <span className="room-entry__meta">{entry.meta}</span>
+              </div>
+              <h3 className="room-entry__title">{entry.title}</h3>
+              <p className="room-entry__desc">{entry.description}</p>
+              {entry.tags && entry.tags.length > 0 && (
+                <div className="room-entry__tags">
+                  {entry.tags.slice(0, 6).map((tag) => (
+                    <span key={tag} className="room-tag">
+                      {tag}
+                    </span>
                   ))}
-                </ul>
+                </div>
               )}
-              {entry.asset && (
+              {(entry.asset || entry.url) && (
                 <button
-                  className="under-link"
+                  className="room-entry__action"
                   type="button"
                   onClick={() =>
                     onOpen({
@@ -146,10 +173,22 @@ export function RoomView({ view, onBack, onOpen }: RoomViewProps) {
                       description: entry.description,
                       tags: entry.tags ?? [],
                       image: entry.asset ? asset(entry.asset) : null,
+                      action: entry.url
+                        ? {
+                            label: "Verify credential online",
+                            href: entry.url,
+                          }
+                        : entry.asset
+                        ? {
+                            label: "Open full certificate",
+                            href: asset(entry.asset),
+                          }
+                        : undefined,
                     })
                   }
                 >
-                  view evidence <ArrowUpRight size={14} />
+                  <span>{entry.asset ? "View Evidence Document" : "Verify Credential"}</span>
+                  <ArrowUpRight size={15} />
                 </button>
               )}
             </article>
@@ -159,4 +198,3 @@ export function RoomView({ view, onBack, onOpen }: RoomViewProps) {
     </section>
   );
 }
-

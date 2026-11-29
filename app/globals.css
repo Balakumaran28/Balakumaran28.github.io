@@ -1644,3 +1644,491 @@
   }
 }
 
+/* =============================================================================
+   Phase 6 — Parchment Detail Modal & Room Overlays
+   Warm parchment detail modals with double graphite borders, corner tape accents,
+   media verification, and atmospheric sketchbook RoomView overlays for
+   Education, Certifications, Core Skills, AI/ML Tools, and IEEE chapter rooms.
+   ============================================================================= */
+
+/* Room Overlay Fullscreen Surface */
+.room-overlay {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 65 !important;
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch !important;
+  padding: 85px clamp(16px, 4vw, 40px) 60px !important;
+  background-color: #ede9e1 !important;
+  background-image: repeating-linear-gradient(
+    115deg,
+    transparent 0 28px,
+    rgba(34, 34, 34, 0.03) 29px 31px
+  ) !important;
+  animation: roomFadeIn 0.22s ease both;
+}
+
+@keyframes roomFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Return to Hallway Button in Room Overlays */
+.room-back-btn {
+  position: fixed !important;
+  top: 22px;
+  left: 24px;
+  z-index: 75;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 18px;
+  border: 2px solid var(--ink);
+  background: var(--paper);
+  box-shadow: 4px 5px 0 rgba(34, 34, 34, 0.22);
+  font: 16px/1 var(--heading);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink);
+  cursor: pointer;
+  border-radius: 2px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.room-back-btn:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 3px 0 rgba(34, 34, 34, 0.22);
+  background: var(--white);
+}
+
+/* Main Parchment Folder Sheet */
+.room-sheet {
+  position: relative;
+  width: min(1040px, 100%);
+  margin: 0 auto;
+  padding: clamp(24px, 4vw, 48px);
+  border: 4px double var(--ink);
+  background: rgba(246, 240, 230, 0.97);
+  box-shadow: 8px 14px 0 rgba(34, 34, 34, 0.18);
+  border-radius: 2px;
+}
+
+/* Blue painter's tape accent at top center */
+.room-sheet__tape {
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-1deg);
+  width: 90px;
+  height: 24px;
+  background: rgba(127, 166, 201, 0.85);
+  border: 1px solid rgba(34, 34, 34, 0.25);
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.12);
+  z-index: 2;
+}
+
+/* Room Header */
+.room-sheet__head {
+  text-align: center;
+  margin-bottom: 26px;
+  position: relative;
+}
+.room-sheet__eyebrow {
+  margin: 0 0 6px;
+  color: var(--faint);
+  font: 13px/1 var(--heading);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.room-sheet__title {
+  margin: 0 auto;
+  display: inline-block;
+  padding: 4px 22px;
+  border: 2px solid var(--ink);
+  background: var(--paper-inner);
+  font: clamp(32px, 4.5vw, 54px)/1.1 var(--heading);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink);
+  transform: rotate(-0.5deg);
+  box-shadow: 4px 4px 0 rgba(34, 34, 34, 0.15);
+}
+
+/* Entries Grid */
+.room-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+/* Room Entry Card */
+.room-entry {
+  position: relative;
+  padding: 20px 22px;
+  border: 2px solid var(--ink);
+  background: rgba(255, 255, 255, 0.85);
+  box-shadow: 4px 6px 0 rgba(34, 34, 34, 0.12);
+  border-radius: 2px;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+.room-entry:hover {
+  transform: translateY(-3px);
+  box-shadow: 6px 9px 0 rgba(34, 34, 34, 0.16);
+}
+.room-entry__header {
+  margin-bottom: 8px;
+}
+.room-entry__meta {
+  display: inline-block;
+  padding: 3px 8px;
+  border: 1px solid rgba(34, 34, 34, 0.4);
+  background: var(--paper-inner);
+  font: 11px/1 var(--heading);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink);
+  border-radius: 2px;
+}
+.room-entry__title {
+  margin: 0 0 8px;
+  font: clamp(20px, 2.2vw, 26px)/1.15 var(--heading);
+  letter-spacing: 0.02em;
+  color: var(--ink);
+}
+.room-entry__desc {
+  margin: 0 0 12px;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: #3b3b3b;
+}
+.room-entry__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: auto;
+  margin-bottom: 12px;
+}
+.room-tag {
+  padding: 3px 8px;
+  border: 1px solid rgba(34, 34, 34, 0.35);
+  background: rgba(245, 245, 248, 0.9);
+  font: 11.5px var(--heading);
+  letter-spacing: 0.03em;
+  color: var(--ink);
+  border-radius: 2px;
+}
+
+/* Action button inside room entry to open DetailModal certificate */
+.room-entry__action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border: 1.5px solid var(--ink);
+  background: var(--wood);
+  color: var(--ink);
+  font: 13.5px/1 var(--heading);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 2px 3px 0 rgba(34, 34, 34, 0.2);
+  border-radius: 2px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  margin-top: 4px;
+  align-self: flex-start;
+}
+.room-entry__action:hover {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 2px 0 rgba(34, 34, 34, 0.2);
+  background: var(--wood-light);
+}
+
+/* =============================================================================
+   Parchment Detail Modal Styles
+   ============================================================================= */
+
+.modal-backdrop {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 85 !important;
+  display: grid !important;
+  place-items: center !important;
+  padding: clamp(14px, 3.5vw, 32px) !important;
+  background: rgba(24, 24, 28, 0.65) !important;
+  backdrop-filter: blur(4px) !important;
+  animation: backdropFadeIn 0.2s ease both;
+}
+
+@keyframes backdropFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.detail-modal {
+  position: relative !important;
+  width: min(780px, 100%) !important;
+  max-height: 88vh !important;
+  overflow-y: auto !important;
+  padding: clamp(26px, 4.5vw, 48px) !important;
+  border: 6px double var(--ink) !important;
+  background: #f7f1e5 !important;
+  box-shadow: 12px 18px 0 rgba(34, 34, 34, 0.38) !important;
+  border-radius: 2px !important;
+  animation: modalPopIn 0.24s cubic-bezier(0.18, 0.9, 0.2, 1) both;
+}
+
+@keyframes modalPopIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Tape accent at top corner of detail modal */
+.detail-modal__tape {
+  position: absolute;
+  top: -12px;
+  left: 36px;
+  width: 80px;
+  height: 22px;
+  background: rgba(127, 166, 201, 0.85);
+  border: 1px solid rgba(34, 34, 34, 0.25);
+  transform: rotate(-3deg);
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.12);
+  z-index: 5;
+}
+
+/* Close Button */
+.detail-modal__close {
+  position: absolute !important;
+  top: 16px !important;
+  right: 16px !important;
+  width: 40px !important;
+  height: 40px !important;
+  display: grid !important;
+  place-items: center !important;
+  border: 2px solid var(--ink) !important;
+  background: var(--paper) !important;
+  box-shadow: 2px 3px 0 rgba(34, 34, 34, 0.2) !important;
+  cursor: pointer !important;
+  border-radius: 2px !important;
+  transition: transform 0.15s ease, background 0.15s ease !important;
+  z-index: 10 !important;
+}
+.detail-modal__close:hover {
+  transform: translate(1px, 1px) rotate(4deg) !important;
+  background: var(--white) !important;
+}
+
+/* Modal Paper Head */
+.detail-modal__paper-head {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.detail-modal__type-badge {
+  font: clamp(26px, 3.8vw, 44px)/1 var(--heading);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.detail-modal__eyebrow-tag {
+  padding: 4px 10px;
+  border: 1.5px solid var(--ink);
+  background: var(--paper-inner);
+  font: 14px/1 var(--heading);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink);
+  transform: rotate(-1.5deg);
+  border-radius: 2px;
+}
+
+/* Modal Title */
+.detail-modal__title {
+  margin: 0 auto 16px !important;
+  display: table !important;
+  padding: 6px 20px !important;
+  border: 2px solid var(--ink) !important;
+  background: #ede2d0 !important;
+  font: clamp(26px, 4vw, 42px)/1.15 var(--heading) !important;
+  letter-spacing: 0.03em !important;
+  text-align: center !important;
+  color: var(--ink) !important;
+  box-shadow: 3px 4px 0 rgba(34, 34, 34, 0.15) !important;
+  transform: rotate(0.4deg);
+}
+
+/* Modal Body */
+.detail-modal__body {
+  margin: 16px auto !important;
+  max-width: 62ch !important;
+  font-size: 16.5px !important;
+  line-height: 1.55 !important;
+  color: #2e2e2e !important;
+  text-align: center !important;
+}
+
+/* Media Container */
+.detail-modal__media-container {
+  margin: 18px auto;
+  max-width: 580px;
+  text-align: center;
+}
+.detail-modal__media {
+  display: block !important;
+  width: 100% !important;
+  max-height: 320px !important;
+  object-fit: contain !important;
+  border: 2.5px solid var(--ink) !important;
+  background: #ffffff !important;
+  box-shadow: 4px 6px 0 rgba(34, 34, 34, 0.18) !important;
+  border-radius: 2px !important;
+}
+.detail-modal__media-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  font: 13px/1 var(--heading);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #925300;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.detail-modal__media-link:hover {
+  color: #b86500;
+}
+
+/* Verified Note for Records Without Images */
+.detail-modal__verified-note {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 14px auto;
+  padding: 10px 18px;
+  border: 1.5px dashed #2e7d32;
+  background: rgba(46, 125, 50, 0.08);
+  font: 14px var(--heading);
+  letter-spacing: 0.03em;
+  color: #1b5e20;
+  border-radius: 2px;
+}
+.verified-icon {
+  color: #2e7d32;
+  flex-shrink: 0;
+}
+
+/* Tags Section */
+.detail-modal__tags-section {
+  margin-top: 20px;
+  text-align: center;
+}
+.detail-modal__section-title {
+  margin-bottom: 10px !important;
+  font: 20px/1 var(--heading) !important;
+  letter-spacing: 0.05em !important;
+  text-transform: uppercase !important;
+  color: var(--ink) !important;
+}
+.tech-list {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  margin: 0 auto !important;
+  max-width: 600px !important;
+}
+.tech-pill {
+  display: inline-block;
+  padding: 6px 12px;
+  border: 1.5px solid var(--ink);
+  background: #ffffff;
+  box-shadow: 2px 2px 0 rgba(34, 34, 34, 0.14);
+  font: 13.5px var(--heading);
+  letter-spacing: 0.02em;
+  color: var(--ink);
+  border-radius: 2px;
+}
+
+/* Modal Action CTA */
+.modal-action {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  margin: 22px auto 0 !important;
+  padding: 11px 24px !important;
+  border: 2px solid var(--ink) !important;
+  background: var(--wood) !important;
+  box-shadow: 4px 5px 0 var(--wood-dark) !important;
+  font: 18px/1 var(--heading) !important;
+  letter-spacing: 0.04em !important;
+  text-transform: uppercase !important;
+  color: var(--ink) !important;
+  text-decoration: none !important;
+  border-radius: 2px !important;
+  transition: transform 0.15s ease, box-shadow 0.15s ease !important;
+}
+.modal-action:hover {
+  transform: translate(2px, 2px) !important;
+  box-shadow: 2px 3px 0 var(--wood-dark) !important;
+  background: var(--wood-light) !important;
+}
+
+/* Responsive adjustments for Room Overlay & Modal */
+@media (max-width: 820px) {
+  .room-grid {
+    grid-template-columns: 1fr;
+  }
+  .room-back-btn {
+    top: 14px;
+    left: 14px;
+    padding: 6px 12px;
+    font-size: 13px;
+  }
+  .room-overlay {
+    padding-top: 68px !important;
+  }
+  .detail-modal {
+    padding: 24px 16px 20px !important;
+  }
+  .detail-modal__paper-head {
+    padding-right: 38px;
+    justify-content: center;
+  }
+  .detail-modal__type-badge {
+    font-size: 24px !important;
+  }
+  .detail-modal__close {
+    top: 10px !important;
+    right: 10px !important;
+    width: 34px !important;
+    height: 34px !important;
+  }
+  .detail-modal__title {
+    font-size: 22px !important;
+  }
+}
+
+

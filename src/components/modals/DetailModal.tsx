@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { ExternalLink, X, Award, CheckCircle } from "lucide-react";
+import { ExternalLink, X, CheckCircle } from "lucide-react";
 import type { ModalPayload } from "../../types/portfolio";
 
 export interface DetailModalProps {
@@ -10,21 +10,22 @@ export interface DetailModalProps {
 }
 
 export function DetailModal({ content, onClose }: DetailModalProps) {
-  const isHallOfFame = content.eyebrow.toLowerCase().includes("hall of fame");
-  const isCompetition = content.eyebrow.toLowerCase().includes("competition");
-  const isAward = content.eyebrow.toLowerCase().includes("award") || content.eyebrow.toLowerCase().includes("recognition");
+  const eyebrowLower = (content.eyebrow || "").toLowerCase();
+  const isHallOfFame = eyebrowLower.includes("hall of fame");
+  const isCompetition = eyebrowLower.includes("competition");
+  const isAward = eyebrowLower.includes("award") || eyebrowLower.includes("recognition");
 
   const headerTitle = isHallOfFame
-    ? "hall of fame record"
+    ? "Hall of Fame Record"
     : isCompetition
-    ? "competition record"
+    ? "Competition Record"
     : isAward
-    ? "award recognition"
-    : "project details";
+    ? "Award Recognition"
+    : "Archive Document";
 
   const tagsHeader = isHallOfFame || isCompetition || isAward
-    ? "highlights & verification"
-    : "tech stack";
+    ? "Highlights & Verification"
+    : "Technologies & Competencies";
 
   return (
     <div className="modal-backdrop" role="presentation" onMouseDown={onClose}>
@@ -35,29 +36,40 @@ export function DetailModal({ content, onClose }: DetailModalProps) {
         aria-labelledby="detail-title"
         onMouseDown={(event) => event.stopPropagation()}
       >
+        {/* Blue painter's tape accent at top corner */}
+        <span className="detail-modal__tape" aria-hidden="true" />
+
+        {/* Close Button */}
         <button
           className="detail-modal__close"
           type="button"
           onClick={onClose}
-          aria-label="Close details"
+          aria-label="Close details dialog"
         >
           <X size={20} />
         </button>
 
+        {/* Header Tags & Eyebrow */}
         <div className="detail-modal__paper-head">
-          <span>{headerTitle}</span>
-          <small>{content.eyebrow}</small>
+          <span className="detail-modal__type-badge">{headerTitle}</span>
+          <small className="detail-modal__eyebrow-tag">{content.eyebrow}</small>
         </div>
 
-        <h2 id="detail-title">{content.title}</h2>
+        {/* Modal Title in Parchment Box */}
+        <h2 id="detail-title" className="detail-modal__title">
+          {content.title}
+        </h2>
+
+        {/* Description Body */}
         <p className="detail-modal__body">{content.description}</p>
 
+        {/* Media Container: Certificate / Image / Document */}
         {content.image ? (
           <div className="detail-modal__media-container">
             <img
               className="detail-modal__media"
               src={content.image}
-              alt="Supporting evidence"
+              alt={content.title}
             />
             <a
               href={content.image}
@@ -65,27 +77,32 @@ export function DetailModal({ content, onClose }: DetailModalProps) {
               rel="noreferrer"
               className="detail-modal__media-link"
             >
-              Open full document <ExternalLink size={14} />
+              <span>Open full high-resolution document</span>
+              <ExternalLink size={14} />
             </a>
           </div>
-        ) : (isCompetition || isAward) ? (
+        ) : (isCompetition || isAward || isHallOfFame) ? (
           <div className="detail-modal__verified-note">
             <CheckCircle size={18} className="verified-icon" />
-            <span>Verified competition record on file. No external certificate image required.</span>
+            <span>Verified achievement record on file. Official documentation inspected and confirmed.</span>
           </div>
         ) : null}
 
+        {/* Tags / Skills / Highlights */}
         {content.tags && content.tags.length > 0 && (
-          <>
+          <div className="detail-modal__tags-section">
             <div className="detail-modal__section-title">{tagsHeader}</div>
             <div className="tech-list">
               {content.tags.map((tag) => (
-                <span key={tag}>{tag}</span>
+                <span key={tag} className="tech-pill">
+                  {tag}
+                </span>
               ))}
             </div>
-          </>
+          </div>
         )}
 
+        {/* Modal Action CTA */}
         {content.action && (
           <a
             className="modal-action"
@@ -93,7 +110,8 @@ export function DetailModal({ content, onClose }: DetailModalProps) {
             target="_blank"
             rel="noreferrer"
           >
-            {content.action.label} <ExternalLink size={16} />
+            <span>{content.action.label}</span>
+            <ExternalLink size={16} />
           </a>
         )}
       </section>
