@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { ArrowLeft, RefreshCw } from "lucide-react";
+import { ArrowLeft, RefreshCw, ZoomIn, ExternalLink } from "lucide-react";
 import type { ModalPayload, PaperItem, RepoFetchStatus } from "../../types/portfolio";
 
 export interface BalconyProps {
@@ -19,6 +19,19 @@ export interface BalconyProps {
 
 const asset = (path: string) => `/${path.replace(/^\//, "")}`;
 
+const TILT_ANGLES = [
+  "-1.5deg",
+  "1.8deg",
+  "-1.2deg",
+  "2deg",
+  "-1.8deg",
+  "1.4deg",
+  "-2.2deg",
+  "1.6deg",
+  "-1deg",
+  "2.2deg",
+];
+
 export function Balcony({
   title,
   subtitle,
@@ -32,95 +45,152 @@ export function Balcony({
   onRetry,
 }: BalconyProps) {
   const handlePaper = (paper: PaperItem) => {
-    if (selected === paper.id) onOpen(paper.payload);
-    else onSelect(paper.id);
+    if (selected === paper.id) {
+      onOpen(paper.payload);
+    } else {
+      onSelect(paper.id);
+    }
   };
 
   return (
     <section className="balcony" aria-label={`${title} balcony`}>
+      {/* Return to Hallway Back Button */}
       <button
-        className="back-button"
+        className="balcony-back-btn"
         type="button"
         onClick={onBack}
-        aria-label="Return to hallway"
+        aria-label="Return to hallway corridor"
       >
-        <ArrowLeft size={22} />
+        <ArrowLeft size={20} />
+        <span>Return to Hallway</span>
       </button>
 
-      {/* Cloud & Skyline Elements */}
-      <div className="cloud cloud--one" />
-      <div className="cloud cloud--two" />
-      <div className="cloud cloud--three" />
-      <div className="skyline" />
-      <div className="balcony-rail" />
-
-      {/* Balcony Header */}
-      <div className="balcony__title">
-        <p>{subtitle}</p>
-        <h2>{title}</h2>
+      {/* Hanging Wooden Sign: PROJECTS or INTERNSHIPS */}
+      <div className="balcony-sign-assembly">
+        <div className="balcony__sign">
+          <p className="balcony-sign-sub">{subtitle}</p>
+          <h2 className="balcony-sign-title">{title}</h2>
+        </div>
       </div>
 
-      {/* Status Indicators */}
+      {/* Status Notifications */}
       {status === "loading" && (
-        <div className="balcony__note">checking the GitHub shelves…</div>
+        <div className="balcony-status-badge">
+          <RefreshCw size={16} className="spin-icon" />
+          <span>Fetching public repositories from GitHub…</span>
+        </div>
       )}
       {status === "error" && (
-        <div className="balcony__note">
-          {error}{" "}
-          <button type="button" className="under-link" onClick={onRetry}>
-            <RefreshCw size={14} /> retry
+        <div className="balcony-status-badge balcony-status-badge--error">
+          <span>{error}</span>
+          <button type="button" className="balcony-retry-btn" onClick={onRetry}>
+            <RefreshCw size={14} /> Retry
           </button>
         </div>
       )}
       {status === "ready" && papers.length === 0 && (
-        <div className="balcony__note">No public papers found yet.</div>
+        <div className="balcony-status-badge">No records available to display.</div>
       )}
 
-      {/* Clothesline of Papers */}
+      {/* Sagging Clothesline Cable & Pinned Papers */}
       {status === "ready" && papers.length > 0 && (
-        <div className="clothesline">
-          {papers.map((paper, index) => (
-            <button
-              className={`paper ${
-                selected === paper.id ? "paper--selected" : ""
-              }`}
-              aria-pressed={selected === paper.id}
-              style={{ "--tilt": `${index % 2 ? 2 : -1}deg` } as React.CSSProperties}
-              type="button"
-              key={paper.id}
-              onClick={() => handlePaper(paper)}
-            >
-              <div className="paper__thumb">
-                {paper.image ? (
-                  <img src={asset(paper.image)} alt={paper.title} />
-                ) : (
-                  <span className="paper__placeholder">
-                    <i />
-                    <i />
-                    <i />
-                    <b>
-                      {paper.kind === "project" ? "code sketch" : "archive note"}
-                    </b>
-                  </span>
-                )}
-              </div>
-              <span className="paper__label">{paper.kind}</span>
-              <h3>{paper.title}</h3>
-              <span className="paper__hint">
-                {selected === paper.id ? "click again to open" : "tap to preview"}
-              </span>
-            </button>
-          ))}
+        <div className="balcony-clothesline-container">
+          {/* Authentic Sagging Clothesline Cable Wire */}
+          <div className="balcony-clothesline-wire" aria-hidden="true">
+            <span className="cable-anchor cable-anchor--left" />
+            <span className="cable-sag-line" />
+            <span className="cable-anchor cable-anchor--right" />
+          </div>
+
+          <div className="clothesline">
+            {papers.map((paper, index) => {
+              const isSelected = selected === paper.id;
+              const tilt = TILT_ANGLES[index % TILT_ANGLES.length];
+
+              return (
+                <div
+                  key={paper.id}
+                  className={`paper-peg-assembly ${isSelected ? "is-selected" : ""}`}
+                  style={{ "--tilt": tilt } as React.CSSProperties}
+                >
+                  {/* Two-Pronged Wooden Clothespin Peg */}
+                  <div className="paper-clothespin" aria-hidden="true">
+                    <span className="pin-prong pin-prong--left" />
+                    <span className="pin-spring" />
+                    <span className="pin-prong pin-prong--right" />
+                  </div>
+
+                  {/* Interactive Hanging Paper Sheet Button */}
+                  <button
+                    className={`paper ${isSelected ? "paper--selected" : ""}`}
+                    aria-pressed={isSelected}
+                    type="button"
+                    onClick={() => handlePaper(paper)}
+                    aria-label={`${paper.title}: ${paper.subtitle}. ${
+                      isSelected ? "Click again to inspect full details" : "Click to preview in color"
+                    }`}
+                  >
+                    {/* Paper Thumbnail / Sketch Illustration */}
+                    <div className="paper__thumb">
+                      {paper.image ? (
+                        <img
+                          src={asset(paper.image)}
+                          alt={paper.title}
+                          className={`paper-img ${isSelected ? "paper-img--color" : "paper-img--sketch"}`}
+                        />
+                      ) : (
+                        <div className={`paper-diagram ${isSelected ? "paper-diagram--active" : ""}`}>
+                          <div className="diagram-sketch-lines">
+                            <span className="line line--1" />
+                            <span className="line line--2" />
+                            <span className="line line--3" />
+                          </div>
+                          <strong className="diagram-tag">
+                            {paper.subtitle || (paper.kind === "project" ? "SOURCE CODE" : "FIELD WORK")}
+                          </strong>
+                        </div>
+                      )}
+
+                      {/* Click to Inspect Overlay Cue */}
+                      {isSelected && (
+                        <div className="paper-inspect-overlay">
+                          <ZoomIn size={20} />
+                          <span>Click to Inspect</span>
+                        </div>
+                      )}
+                    </div>
+
+                    {/* Paper Label & Title */}
+                    <div className="paper-meta">
+                      <span className="paper__kind-badge">{paper.kind}</span>
+                      <h3 className="paper__heading">{paper.title}</h3>
+                      <p className="paper__desc">{paper.description}</p>
+                    </div>
+
+                    {/* Paper Footer Hint */}
+                    <div className="paper-footer-hint">
+                      {isSelected ? (
+                        <span className="hint-active">Open Note ↗</span>
+                      ) : (
+                        <span className="hint-idle">Tap to Preview</span>
+                      )}
+                    </div>
+                  </button>
+                </div>
+              );
+            })}
+          </div>
         </div>
       )}
 
-      {/* Footer Instruction Note */}
-      <div className="balcony__note">
-        {status === "ready" && papers.length > 0
-          ? "select a paper, then open its note"
-          : "the balcony is still being pinned"}
+      {/* Bottom Carved Wooden Plaque Note */}
+      <div className="balcony__plaque-footer" aria-hidden="true">
+        <span>
+          {title === "Projects"
+            ? "MY PROJECTS — Select a paper to view color preview, click again to inspect details"
+            : "INTERNSHIPS — Select a record to view details & certificate"}
+        </span>
       </div>
     </section>
   );
 }
-
