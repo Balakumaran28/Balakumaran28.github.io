@@ -706,7 +706,7 @@
 /* Hall of Fame Floor Backdrop (Floors 03 & 04) with Real landing-room.png Artwork */
 .floor--hall-of-fame {
   position: relative !important;
-  min-height: 860px !important;
+  min-height: 840px !important;
   background-color: var(--scene) !important;
   background-image: url('/assets/background-demo/landing-room.png') !important;
   background-size: cover !important;
@@ -714,7 +714,7 @@
   background-repeat: no-repeat !important;
   isolation: isolate;
   border-bottom: 3px solid rgba(34, 34, 34, 0.4);
-  padding: clamp(90px, 12vh, 130px) clamp(20px, 5vw, 80px) 70px !important;
+  padding: 40px clamp(16px, 4vw, 60px) 150px !important;
 }
 
 /* Remove CSS gradient pseudo-elements on Hall of Fame floors */
@@ -728,14 +728,14 @@
   position: relative;
   width: max-content;
   max-width: 90%;
-  margin: 0 auto 44px;
+  margin: 0 auto 16px;
   text-align: center;
   z-index: 10;
 }
 .floor--hall-of-fame .floor__label p {
-  margin: 0 0 6px;
+  margin: 0 0 4px;
   color: var(--faint);
-  font: 14px/1 var(--body);
+  font: 13px/1 var(--body);
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
@@ -743,14 +743,14 @@
   position: relative;
   display: inline-block;
   margin: 0;
-  padding: 10px 42px;
-  border: 2.5px solid var(--ink);
+  padding: 7px 34px;
+  border: 2px solid var(--ink);
   background: var(--paper);
-  box-shadow: 5px 7px 0 rgba(34, 34, 34, 0.22);
-  font: clamp(30px, 4.5vw, 48px)/1 var(--heading);
-  letter-spacing: 0.06em;
+  box-shadow: 4px 5px 0 rgba(34, 34, 34, 0.2);
+  font: clamp(26px, 3.2vw, 40px)/1 var(--heading);
+  letter-spacing: 0.05em;
   text-transform: uppercase;
-  transform: rotate(-1deg);
+  transform: rotate(-0.8deg);
   border-radius: 2px;
 }
 /* Dual suspension ropes for the wooden sign */
@@ -758,9 +758,9 @@
 .floor--hall-of-fame .floor__label h2::after {
   content: "";
   position: absolute;
-  top: -26px;
+  top: -20px;
   width: 2px;
-  height: 28px;
+  height: 22px;
   background: var(--ink);
 }
 .floor--hall-of-fame .floor__label h2::before {
@@ -773,27 +773,27 @@
 }
 .floor--hall-of-fame .floor__label small {
   display: block;
-  margin-top: 12px;
-  font-size: 15px;
+  margin-top: 6px;
+  font-size: 13px;
   color: #444444;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.02em;
 }
 
-/* Gallery Wall Layout & Photo Arrangement Grid */
+/* Gallery Wall Layout & Photo Arrangement Grid (Centered Wall Placement) */
 .gallery-wall-layout {
   position: relative;
   width: 100%;
-  max-width: 1180px;
+  max-width: 1000px;
   margin: 0 auto;
   z-index: 5;
 }
 
 .gallery-frames-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 46px 36px;
-  justify-items: center;
-  align-items: start;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px 26px;
+  align-items: flex-start;
 }
 
 /* Individual Frame Assembly: Wall Nail + Triangular Wire (/\) + Frame */
@@ -802,22 +802,22 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  width: 100%;
-  max-width: 340px;
+  flex: 0 0 calc(33.333% - 18px);
+  max-width: 265px;
 }
 
 /* Triangular Wire Hanger with Wall Nail Pin */
 .gallery-hanger {
   width: 100%;
-  height: 44px;
+  height: 26px;
   display: flex;
   justify-content: center;
-  margin-bottom: -4px;
+  margin-bottom: -3px;
   z-index: 3;
 }
 .gallery-wire-svg {
-  width: 140px;
-  height: 44px;
+  width: 105px;
+  height: 26px;
   display: block;
   overflow: visible;
   filter: drop-shadow(1px 2px 2px rgba(34, 34, 34, 0.2));
@@ -840,36 +840,36 @@
   outline: none;
 }
 .gallery-frame-card:hover {
-  transform: rotate(0deg) translateY(-8px) scale(1.02);
+  transform: rotate(0deg) translateY(-6px) scale(1.02);
 }
 .gallery-frame-card:focus-visible {
-  transform: rotate(0deg) translateY(-8px) scale(1.02);
+  transform: rotate(0deg) translateY(-6px) scale(1.02);
   outline: 2px dashed var(--green);
-  outline-offset: 6px;
+  outline-offset: 5px;
 }
 
 /* Outer Wooden Moulding */
 .frame-wood-outer {
-  border: 8px solid var(--wood-dark);
+  border: 6px solid var(--wood-dark);
   outline: 2px solid var(--wood-light);
-  outline-offset: -6px;
+  outline-offset: -5px;
   background: var(--wood-light);
-  box-shadow: 6px 10px 0 rgba(34, 34, 34, 0.22);
+  box-shadow: 4px 7px 0 rgba(34, 34, 34, 0.2);
   border-radius: 2px;
-  padding: 8px;
+  padding: 6px;
   transition: box-shadow 0.2s ease, border-color 0.2s ease;
 }
 .gallery-frame-card:hover .frame-wood-outer,
 .gallery-frame-card:focus-visible .frame-wood-outer {
   border-color: #55331b;
-  box-shadow: 9px 14px 0 rgba(34, 34, 34, 0.28);
+  box-shadow: 7px 11px 0 rgba(34, 34, 34, 0.26);
 }
 
 /* Inner Passe-Partout / Matting */
 .frame-matting {
   background: var(--paper);
   border: 1px solid rgba(34, 34, 34, 0.35);
-  padding: 7px;
+  padding: 5px;
   box-shadow: inset 1px 1px 3px rgba(34, 34, 34, 0.08);
   display: flex;
   flex-direction: column;
@@ -880,7 +880,7 @@
 .frame-viewport {
   position: relative;
   width: 100%;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 16 / 10.5;
   overflow: hidden;
   background: #ffffff;
   border: 1px solid var(--ink);
@@ -909,10 +909,10 @@
   color: #fff;
   opacity: 0;
   transition: opacity 0.2s ease;
-  font: 13px/1 var(--heading);
+  font: 12px/1 var(--heading);
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  gap: 4px;
+  gap: 3px;
 }
 .gallery-frame-card:hover .frame-inspect-overlay {
   opacity: 1;
@@ -926,21 +926,21 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 6px;
+  padding: 5px;
   text-align: center;
   background: repeating-linear-gradient(0deg, transparent 0 12px, rgba(34, 34, 34, 0.04) 13px 14px), #faf8f5;
 }
 .placeholder-svg {
-  width: 54px;
-  height: 54px;
+  width: 46px;
+  height: 46px;
   flex-shrink: 0;
 }
 .placeholder-badge-text {
-  margin-top: 4px;
+  margin-top: 3px;
 }
 .placeholder-badge-text strong {
   display: block;
-  font: 11px/1.1 var(--heading);
+  font: 10.5px/1.1 var(--heading);
   letter-spacing: 0.03em;
   text-transform: uppercase;
   color: var(--ink);
@@ -948,7 +948,7 @@
 }
 .placeholder-badge-text span {
   display: block;
-  font-size: 10px;
+  font-size: 9.5px;
   color: var(--faint);
   margin-top: 1px;
   white-space: nowrap;
@@ -969,13 +969,13 @@
 /* Result Sub-Badge Ribbon */
 .frame-result-badge {
   width: 100%;
-  margin-top: 7px;
-  padding: 4px 8px;
+  margin-top: 5px;
+  padding: 3px 6px;
   background: var(--paper-inner);
   border: 1px solid var(--ink);
   border-radius: 1px;
   box-shadow: 1px 2px 0 rgba(34, 34, 34, 0.15);
-  font: bold 12px/1.2 var(--heading);
+  font: bold 11px/1.2 var(--heading);
   letter-spacing: 0.02em;
   text-transform: uppercase;
   color: var(--ink);
@@ -986,14 +986,14 @@
 
 /* Caption Plaque at Bottom */
 .frame-caption {
-  margin-top: 10px;
-  margin-bottom: 4px;
+  margin-top: 6px;
+  margin-bottom: 2px;
   width: 100%;
   text-align: center;
 }
 .frame__label {
   display: block;
-  font: 16px/1.15 var(--heading);
+  font: 14px/1.15 var(--heading);
   color: var(--ink);
   letter-spacing: 0.02em;
   max-width: 20ch;
@@ -1004,8 +1004,8 @@
 }
 .frame__sub {
   display: block;
-  margin-top: 3px;
-  font: 12px/1.2 var(--body);
+  margin-top: 2px;
+  font: 11px/1.2 var(--body);
   color: #4a4a4a;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1067,35 +1067,40 @@
 /* Responsive Frames Breakpoints */
 @media (max-width: 900px) {
   .floor--hall-of-fame {
-    padding-top: 85px !important;
-    padding-bottom: 50px !important;
+    padding-top: 75px !important;
+    padding-bottom: 80px !important;
+  }
+  .gallery-frame-assembly {
+    flex: 0 0 calc(50% - 14px);
+    max-width: 260px;
   }
   .gallery-frames-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 38px 24px;
+    gap: 20px 20px;
   }
 }
 
 @media (max-width: 600px) {
   .floor--hall-of-fame {
-    padding-top: 80px !important;
-    padding-bottom: 45px !important;
+    padding-top: 70px !important;
+    padding-bottom: 60px !important;
+  }
+  .gallery-frame-assembly {
+    flex: 0 0 100%;
+    max-width: 270px;
   }
   .gallery-frames-grid {
-    grid-template-columns: 1fr;
-    max-width: 320px;
-    gap: 32px;
+    gap: 24px;
   }
   .frame-wood-outer {
-    border-width: 6px;
-    padding: 6px;
+    border-width: 5px;
+    padding: 5px;
   }
   .gallery-wire-svg {
-    width: 120px;
-    height: 38px;
+    width: 95px;
+    height: 24px;
   }
   .frame__label {
-    font-size: 15px;
+    font-size: 13.5px;
   }
 }
 
