@@ -738,15 +738,15 @@
 /* Hall of Fame Floor Backdrop (Floors 03 & 04) with Real landing-room.png Artwork */
 .floor--hall-of-fame {
   position: relative !important;
-  min-height: 840px !important;
+  min-height: 980px !important;
   background-color: var(--scene) !important;
   background-image: url('/assets/background-demo/landing-room.png') !important;
   background-size: cover !important;
-  background-position: center bottom !important;
+  background-position: center top !important;
   background-repeat: no-repeat !important;
   isolation: isolate;
   border-bottom: 3px solid rgba(34, 34, 34, 0.4);
-  padding: 40px clamp(16px, 4vw, 60px) 150px !important;
+  padding: 24px clamp(16px, 4vw, 50px) 160px !important;
 }
 
 /* Remove CSS gradient pseudo-elements on Hall of Fame floors */
@@ -760,14 +760,14 @@
   position: relative;
   width: max-content;
   max-width: 90%;
-  margin: 0 auto 16px;
+  margin: 0 auto 12px;
   text-align: center;
   z-index: 10;
 }
 .floor--hall-of-fame .floor__label p {
-  margin: 0 0 4px;
+  margin: 0 0 3px;
   color: var(--faint);
-  font: 13px/1 var(--body);
+  font: 12px/1 var(--body);
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
@@ -775,11 +775,11 @@
   position: relative;
   display: inline-block;
   margin: 0;
-  padding: 7px 34px;
+  padding: 6px 30px;
   border: 2px solid var(--ink);
   background: var(--paper);
   box-shadow: 4px 5px 0 rgba(34, 34, 34, 0.2);
-  font: clamp(26px, 3.2vw, 40px)/1 var(--heading);
+  font: clamp(24px, 2.8vw, 36px)/1 var(--heading);
   letter-spacing: 0.05em;
   text-transform: uppercase;
   transform: rotate(-0.8deg);
@@ -805,8 +805,8 @@
 }
 .floor--hall-of-fame .floor__label small {
   display: block;
-  margin-top: 6px;
-  font-size: 13px;
+  margin-top: 4px;
+  font-size: 12px;
   color: #444444;
   letter-spacing: 0.02em;
 }
@@ -815,7 +815,7 @@
 .gallery-wall-layout {
   position: relative;
   width: 100%;
-  max-width: 1000px;
+  max-width: 960px;
   margin: 0 auto;
   z-index: 5;
 }
@@ -824,7 +824,7 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 16px 26px;
+  gap: 14px 22px;
   align-items: flex-start;
 }
 
@@ -834,22 +834,22 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  flex: 0 0 calc(33.333% - 18px);
-  max-width: 265px;
+  flex: 0 0 calc(33.333% - 16px);
+  max-width: 250px;
 }
 
 /* Triangular Wire Hanger with Wall Nail Pin */
 .gallery-hanger {
   width: 100%;
-  height: 26px;
+  height: 22px;
   display: flex;
   justify-content: center;
-  margin-bottom: -3px;
+  margin-bottom: -2px;
   z-index: 3;
 }
 .gallery-wire-svg {
-  width: 105px;
-  height: 26px;
+  width: 95px;
+  height: 22px;
   display: block;
   overflow: visible;
   filter: drop-shadow(1px 2px 2px rgba(34, 34, 34, 0.2));
@@ -882,26 +882,26 @@
 
 /* Outer Wooden Moulding */
 .frame-wood-outer {
-  border: 6px solid var(--wood-dark);
+  border: 5px solid var(--wood-dark);
   outline: 2px solid var(--wood-light);
-  outline-offset: -5px;
+  outline-offset: -4px;
   background: var(--wood-light);
-  box-shadow: 4px 7px 0 rgba(34, 34, 34, 0.2);
+  box-shadow: 4px 6px 0 rgba(34, 34, 34, 0.2);
   border-radius: 2px;
-  padding: 6px;
+  padding: 4px;
   transition: box-shadow 0.2s ease, border-color 0.2s ease;
 }
 .gallery-frame-card:hover .frame-wood-outer,
 .gallery-frame-card:focus-visible .frame-wood-outer {
   border-color: #55331b;
-  box-shadow: 7px 11px 0 rgba(34, 34, 34, 0.26);
+  box-shadow: 6px 10px 0 rgba(34, 34, 34, 0.26);
 }
 
 /* Inner Passe-Partout / Matting */
 .frame-matting {
   background: var(--paper);
   border: 1px solid rgba(34, 34, 34, 0.35);
-  padding: 5px;
+  padding: 4px;
   box-shadow: inset 1px 1px 3px rgba(34, 34, 34, 0.08);
   display: flex;
   flex-direction: column;
@@ -1001,13 +1001,13 @@
 /* Result Sub-Badge Ribbon */
 .frame-result-badge {
   width: 100%;
-  margin-top: 5px;
-  padding: 3px 6px;
+  margin-top: 4px;
+  padding: 2.5px 5px;
   background: var(--paper-inner);
   border: 1px solid var(--ink);
   border-radius: 1px;
   box-shadow: 1px 2px 0 rgba(34, 34, 34, 0.15);
-  font: bold 11px/1.2 var(--heading);
+  font: bold 10.5px/1.2 var(--heading);
   letter-spacing: 0.02em;
   text-transform: uppercase;
   color: var(--ink);
@@ -1018,14 +1018,14 @@
 
 /* Caption Plaque at Bottom */
 .frame-caption {
-  margin-top: 6px;
-  margin-bottom: 2px;
+  margin-top: 4px;
+  margin-bottom: 0px;
   width: 100%;
   text-align: center;
 }
 .frame__label {
   display: block;
-  font: 14px/1.15 var(--heading);
+  font: 13px/1.15 var(--heading);
   color: var(--ink);
   letter-spacing: 0.02em;
   max-width: 20ch;
@@ -1036,8 +1036,8 @@
 }
 .frame__sub {
   display: block;
-  margin-top: 2px;
-  font: 11px/1.2 var(--body);
+  margin-top: 1px;
+  font: 10.5px/1.2 var(--body);
   color: #4a4a4a;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1191,7 +1191,7 @@
   z-index: 60 !important;
   overflow: hidden !important;
   padding: 0 !important;
-  background-color: var(--scene) !important;
+  background-color: #f7f5f2 !important;
   background-image: url('/assets/background-demo/balcony.png') !important;
   background-size: cover !important;
   background-position: center bottom !important;

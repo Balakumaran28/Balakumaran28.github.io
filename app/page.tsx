@@ -14,6 +14,10 @@ import { fetchPublicRepos, type GitHubRepo, getRepoCategory } from "../lib/githu
 import competitions from "../src/data/competitions.json";
 import awards from "../src/data/awards.json";
 import internships from "../src/data/internships.json";
+import education from "../src/data/education.json";
+import certifications from "../src/data/certifications.json";
+import skills from "../src/data/skills.json";
+import ieee from "../src/data/ieee.json";
 
 // Modular Component Architecture
 import {
@@ -565,9 +569,191 @@ export default function HomePage() {
         />
       )}
 
-      {/* Room Overlays for Education, Certifications, Skills, and IEEE */}
-      {view && !["projects", "internships"].includes(view) && (
-        <RoomView view={view} onBack={closeView} onOpen={openModal} />
+      {view === "education" && (
+        <Balcony
+          title="Education"
+          subtitle="academic foundation / the road so far"
+          papers={education.entries.map((entry) => ({
+            id: entry.id,
+            title: entry.degree,
+            subtitle: entry.institution,
+            kind: "education" as const,
+            image: null,
+            description: entry.performance
+              ? (entry.performance.cgpa
+                  ? `CGPA: ${entry.performance.cgpa} (${entry.performance.scope})`
+                  : `Score: ${entry.performance.percentage} (${entry.performance.marks})`)
+              : (entry.department || "Academic Record"),
+            payload: {
+              title: entry.degree,
+              eyebrow: `${entry.institution} (${entry.startDate}${entry.endDate ? ` – ${entry.endDate}` : " – Present"})`,
+              description: entry.department
+                ? `Department: ${entry.department}. ${entry.performance?.cgpa ? `Cumulative GPA: ${entry.performance.cgpa} (${entry.performance.scope}).` : `Academic performance: ${entry.performance?.percentage} with ${entry.performance?.marks}.`}`
+                : `Academic performance: ${entry.performance?.percentage} with ${entry.performance?.marks}.`,
+              tags: [
+                entry.institution,
+                entry.performance?.cgpa ? `CGPA ${entry.performance.cgpa}` : `Score ${entry.performance?.percentage}`,
+                entry.department,
+                entry.startDate ? `Batch ${entry.startDate}` : null,
+              ].filter(Boolean) as string[],
+            },
+          }))}
+          selected={selectedPaper}
+          onSelect={setSelectedPaper}
+          onOpen={(payload) => openModal(payload)}
+          onBack={closeView}
+          status="ready"
+          error=""
+          onRetry={() => undefined}
+        />
+      )}
+
+      {view === "certifications" && (
+        <Balcony
+          title="Certifications"
+          subtitle="proof of practice / industry credentials"
+          papers={certifications.entries.map((entry) => ({
+            id: entry.id,
+            title: entry.name,
+            subtitle: entry.issuer ?? "Professional Certification",
+            kind: "certification" as const,
+            image: entry.certificateAsset,
+            description: entry.classification.replace(/-/g, " ").toUpperCase() + (entry.issueDate ? ` · Issued ${entry.issueDate}` : ""),
+            payload: {
+              title: entry.name,
+              eyebrow: `${entry.issuer ?? "Professional Certification"} · ${entry.issueDate ?? "Certified"}`,
+              description: entry.verificationStatus ?? "Verified industry credential demonstrating technical competence.",
+              tags: [
+                entry.issuer,
+                entry.classification,
+                ...(entry.relevantSkills || []),
+              ].filter(Boolean) as string[],
+              image: entry.certificateAsset ? asset(entry.certificateAsset) : null,
+              action: entry.verificationUrl
+                ? {
+                    label: "Verify credential online",
+                    href: entry.verificationUrl,
+                  }
+                : undefined,
+            },
+          }))}
+          selected={selectedPaper}
+          onSelect={setSelectedPaper}
+          onOpen={(payload) => openModal(payload)}
+          onBack={closeView}
+          status="ready"
+          error=""
+          onRetry={() => undefined}
+        />
+      )}
+
+      {view === "core" && (
+        <Balcony
+          title="Core & Languages"
+          subtitle="the fundamentals / engineering base"
+          papers={skills.categories
+            .filter((cat) =>
+              [
+                "programming-languages",
+                "java-backend",
+                "backend-technologies",
+                "core-cs",
+              ].includes(cat.id)
+            )
+            .map((cat) => ({
+              id: cat.id,
+              title: cat.name,
+              subtitle: `${cat.skills.length} core technologies`,
+              kind: "skill" as const,
+              image: null,
+              description: cat.skills.join(" · "),
+              payload: {
+                title: cat.name,
+                eyebrow: "Core Computer Science & Backend Stack",
+                description: `Documented technical competencies in ${cat.name.toLowerCase()}: ${cat.skills.join(", ")}.`,
+                tags: cat.skills,
+              },
+            }))}
+          selected={selectedPaper}
+          onSelect={setSelectedPaper}
+          onOpen={(payload) => openModal(payload)}
+          onBack={closeView}
+          status="ready"
+          error=""
+          onRetry={() => undefined}
+        />
+      )}
+
+      {view === "ai" && (
+        <Balcony
+          title="AI/ML, Security & Tools"
+          subtitle="the applied edge / systems & intelligence"
+          papers={skills.categories
+            .filter((cat) =>
+              [
+                "ai-ml",
+                "cybersecurity-networking",
+                "databases",
+                "tools-platforms",
+                "frontend",
+              ].includes(cat.id)
+            )
+            .map((cat) => ({
+              id: cat.id,
+              title: cat.name,
+              subtitle: `${cat.skills.length} applied technologies`,
+              kind: "skill" as const,
+              image: null,
+              description: cat.skills.join(" · "),
+              payload: {
+                title: cat.name,
+                eyebrow: "Applied Intelligence, Systems & Tools",
+                description: `Applied tooling and systems in ${cat.name.toLowerCase()}: ${cat.skills.join(", ")}.`,
+                tags: cat.skills,
+              },
+            }))}
+          selected={selectedPaper}
+          onSelect={setSelectedPaper}
+          onOpen={(payload) => openModal(payload)}
+          onBack={closeView}
+          status="ready"
+          error=""
+          onRetry={() => undefined}
+        />
+      )}
+
+      {view === "ieee" && (
+        <Balcony
+          title="IEEE Education Society"
+          subtitle="leadership, workshops & technical advocacy"
+          papers={ieee.events.map((event) => ({
+            id: event.id,
+            title: event.name,
+            subtitle: event.role,
+            kind: "ieee" as const,
+            image: event.assets && event.assets[0] ? event.assets[0] : null,
+            description: event.description,
+            payload: {
+              title: event.name,
+              eyebrow: `${event.role} · ${event.date ?? (event.year ? String(event.year) : "IEEE KPRIET")}`,
+              description: event.description,
+              tags: [
+                event.role,
+                event.participantCount ? `${event.participantCount} participants` : null,
+                "IEEE Education Society",
+                event.year ? String(event.year) : null,
+              ].filter(Boolean) as string[],
+              image: event.assets && event.assets[0] ? asset(event.assets[0]) : null,
+            },
+          }))}
+          selected={selectedPaper}
+          onSelect={setSelectedPaper}
+          onOpen={(payload) => openModal(payload)}
+          onBack={closeView}
+          status="ready"
+          error=""
+          onRetry={() => undefined}
+        />
       )}
 
       {/* Parchment Detail Modal */}

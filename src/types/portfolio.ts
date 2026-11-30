@@ -20,7 +20,15 @@ export type ViewId =
   | "ieee"
   | null;
 
-export type PaperKind = "competition" | "award" | "internship" | "project";
+export type PaperKind =
+  | "competition"
+  | "award"
+  | "internship"
+  | "project"
+  | "education"
+  | "certification"
+  | "skill"
+  | "ieee";
 
 export type RepoFetchStatus = "idle" | "loading" | "error" | "ready";
 

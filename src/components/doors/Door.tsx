@@ -137,6 +137,7 @@ export function Door({ id, label, subtitle, icon, onOpen }: DoorProps) {
       {/* Main Panelled Wooden Door */}
       <button
         className={`door door--${id}`}
+        data-door-id={id}
         type="button"
         onClick={() => onOpen(id)}
         aria-label={`Open ${label} door`}

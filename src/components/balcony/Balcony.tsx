@@ -287,7 +287,7 @@ export function Balcony({
         <span>
           {title === "Projects"
             ? "MY PROJECTS — Select a paper to view color preview, click again to inspect details"
-            : "INTERNSHIPS — Select a record to view details & certificate"}
+            : `${title.toUpperCase()} — Select a paper to preview, click again to inspect details`}
         </span>
       </div>
     </section>
