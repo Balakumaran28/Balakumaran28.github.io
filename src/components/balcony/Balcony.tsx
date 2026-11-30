@@ -154,11 +154,22 @@ export function Balcony({
       {/* Sagging Clothesline Cable & Pinned Papers */}
       {status === "ready" && papers.length > 0 && (
         <div className="balcony-clothesline-container">
-          {/* Authentic Sagging Clothesline Cable Wire */}
-          <div className="balcony-clothesline-wire" aria-hidden="true">
-            <span className="cable-anchor cable-anchor--left" />
-            <span className="cable-sag-line" />
-            <span className="cable-anchor cable-anchor--right" />
+          {/* Authentic Spring-Physics SVG Clothesline Wire from Reference Code */}
+          <div className="balcony-clothesline-svg-wrap" aria-hidden="true">
+            <svg
+              className="balcony-svg-clothesline"
+              viewBox="0 0 1200 176.8"
+              preserveAspectRatio="none"
+            >
+              <path
+                className="svg--clothesline"
+                fill="none"
+                stroke="#4d4d4d"
+                strokeWidth="4"
+                strokeMiterlimit="10"
+                d="M0.8,1.9c0,0,583.5,238.9,1280,0"
+              />
+            </svg>
           </div>
 
           <div className="clothesline">

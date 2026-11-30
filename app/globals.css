@@ -1347,32 +1347,80 @@
   z-index: 5;
 }
 
-/* Authentic Sagging Clothesline Cable Wire Across Scene */
-.balcony-clothesline-wire {
+/* =============================================================================
+   Spring-Physics SVG Clothesline Wire & Hanging Info Cards (Reference Inspired)
+   ============================================================================= */
+
+.balcony-clothesline-svg-wrap {
   position: absolute;
-  top: 18px;
-  left: 20px;
-  right: 20px;
-  height: 3px;
-  background: var(--ink);
-  box-shadow: 0 3px 0 rgba(34, 34, 34, 0.16);
-  z-index: 2;
-  transform: rotate(-0.3deg);
+  top: 14px;
+  left: 10px;
+  right: 10px;
+  height: 48px;
+  pointer-events: none;
+  z-index: 6;
+  overflow: visible;
 }
-.cable-anchor {
-  position: absolute;
-  top: -4px;
-  width: 10px;
-  height: 10px;
-  background: #222;
-  border-radius: 50%;
-  box-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+
+.balcony-svg-clothesline {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
 }
-.cable-anchor--left {
-  left: -4px;
+
+.svg--clothesline {
+  transform-origin: 0 0;
+  stroke: #4d4d4d;
+  stroke-width: 4px;
+  stroke-miterlimit: 10;
+  vector-effect: non-scaling-stroke;
 }
-.cable-anchor--right {
-  right: -4px;
+
+/* Clothesline hover triggers animated spring-stretch physics on wire */
+.balcony-clothesline-container:hover .svg--clothesline {
+  animation: spring 0.45s ease-in-out alternate infinite;
+}
+
+/* Clothespin Pegs + Hanging Paper Cards sway in harmonic physics */
+.balcony-clothesline-container:hover .paper-peg-assembly:not(.is-selected) {
+  animation: sock 0.45s ease-in-out alternate infinite;
+}
+
+.balcony-clothesline-container:hover .paper-peg-assembly:nth-child(2n):not(.is-selected) {
+  animation-name: sock-reverse;
+  animation-delay: 0.08s;
+}
+
+.balcony-clothesline-container:hover .paper-peg-assembly:nth-child(3n):not(.is-selected) {
+  animation-delay: 0.16s;
+}
+
+@keyframes spring {
+  from {
+    transform: scale(1, 1.01);
+  }
+  to {
+    transform: scale(1, 0.96);
+  }
+}
+
+@keyframes sock {
+  from {
+    transform: rotate(0deg) translateY(0);
+  }
+  to {
+    transform: rotate(3deg) translateY(-4px);
+  }
+}
+
+@keyframes sock-reverse {
+  from {
+    transform: rotate(0deg) translateY(0);
+  }
+  to {
+    transform: rotate(-3deg) translateY(-4px);
+  }
 }
 
 /* Horizontal Scroll Flex Container */
@@ -1399,7 +1447,7 @@
   border-radius: 3px;
 }
 
-/* Individual Paper + Peg Assembly */
+/* Individual Paper + Peg Assembly (Hanging Cards on Clothesline) */
 .paper-peg-assembly {
   position: relative;
   flex: 0 0 clamp(190px, 17vw, 240px);
@@ -1407,7 +1455,9 @@
   display: flex;
   flex-direction: column;
   align-items: center;
+  transform-origin: 50% 0;
   transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+  will-change: transform;
 }
 .paper-peg-assembly.is-selected {
   z-index: 10;
