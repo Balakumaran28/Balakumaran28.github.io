@@ -15,6 +15,8 @@ export { Portrait } from "./common/Portrait";
 export type { PortraitProps } from "./common/Portrait";
 export { ContactCard } from "./common/ContactCard";
 export type { ContactCardProps } from "./common/ContactCard";
+export { Clothespin } from "./common/Clothespin";
+export type { ClothespinProps } from "./common/Clothespin";
 
 // Doors & Corridors
 export { Door } from "./doors/Door";

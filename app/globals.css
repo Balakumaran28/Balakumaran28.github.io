@@ -1476,36 +1476,34 @@
   z-index: 10;
 }
 
-/* Two-Pronged Wooden Clothespin Peg */
+/* Authentic Spring Wooden Clothespin Peg (From Reference Photo) */
 .paper-clothespin {
   position: absolute;
-  top: -18px;
-  width: 13px;
-  height: 34px;
-  background: var(--wood-light);
-  border: 1.5px solid var(--ink);
-  border-radius: 2px;
-  box-shadow: 2px 2px 0 rgba(34, 34, 34, 0.22);
-  z-index: 8;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: space-between;
-  padding: 2px 0;
+  top: -24px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 22px;
+  height: 54px;
+  z-index: 12;
+  pointer-events: none;
+  display: block;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 0;
 }
-.pin-prong {
-  width: 8px;
-  height: 10px;
-  background: var(--wood-light);
+
+.clothespin-peg-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(1.5px 2px 2.5px rgba(34, 34, 34, 0.32));
+  transition: transform 0.2s ease;
 }
-.pin-spring {
-  position: absolute;
-  top: 12px;
-  left: -2px;
-  right: -2px;
-  height: 2px;
-  background: #555555;
-  border-radius: 1px;
+
+.paper-peg-assembly:hover .clothespin-peg-svg {
+  transform: scale(1.04);
 }
 
 /* Interactive Paper Sheet (Default State: Grayscale Sketch) */

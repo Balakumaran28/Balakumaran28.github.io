@@ -3,6 +3,7 @@
 import React from "react";
 import { ArrowLeft, RefreshCw, ZoomIn } from "lucide-react";
 import type { ModalPayload, PaperItem, RepoFetchStatus } from "../../types/portfolio";
+import { Clothespin } from "../common/Clothespin";
 
 export interface CategoryTab {
   id: string;
@@ -185,11 +186,9 @@ export function Balcony({
                   }`}
                   style={{ "--tilt": tilt } as React.CSSProperties}
                 >
-                  {/* Two-Pronged Wooden Clothespin Peg */}
+                  {/* Realistic Spring Wooden Clothespin Peg (From Reference Photo) */}
                   <div className="paper-clothespin" aria-hidden="true">
-                    <span className="pin-prong pin-prong--left" />
-                    <span className="pin-spring" />
-                    <span className="pin-prong pin-prong--right" />
+                    <Clothespin />
                   </div>
 
                   {/* Interactive Hanging Paper Sheet Button */}
