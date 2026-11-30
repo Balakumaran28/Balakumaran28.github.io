@@ -1443,15 +1443,21 @@
   -webkit-overflow-scrolling: touch !important;
   justify-content: flex-start !important;
   z-index: 4 !important;
-  scrollbar-width: thin;
-  scrollbar-color: var(--ink) transparent;
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
 }
 .clothesline::-webkit-scrollbar {
-  height: 6px;
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  background: transparent !important;
 }
 .clothesline::-webkit-scrollbar-thumb {
-  background: var(--ink);
-  border-radius: 3px;
+  display: none !important;
+  background: transparent !important;
+}
+.clothesline::-webkit-scrollbar-track {
+  background: transparent !important;
 }
 
 /* Individual Paper + Peg Assembly (Hanging Cards on Clothesline) */
