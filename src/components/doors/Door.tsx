@@ -35,10 +35,8 @@ export function Door({ id, label, subtitle, icon, onOpen }: DoorProps) {
         return <Code2 size={44} className="door-icon" />;
       case "internships":
         return <BriefcaseBusiness size={44} className="door-icon" />;
-      case "core":
+      case "skills":
         return <Braces size={44} className="door-icon" />;
-      case "ai":
-        return <ShieldCheck size={44} className="door-icon" />;
       case "ieee":
         return <Network size={44} className="door-icon" />;
       default:
@@ -90,23 +88,13 @@ export function Door({ id, label, subtitle, icon, onOpen }: DoorProps) {
             </span>
           </>
         );
-      case "core":
+      case "skills":
         return (
           <>
-            <span className="door__sticker door__sticker--core">Java · Python</span>
+            <span className="door__sticker door__sticker--core">Code · AI · Security</span>
             <span className="door__paper-note door__paper-note--pinned">
               <i className="door-tape door-tape--blue" />
-              fundamentals
-            </span>
-          </>
-        );
-      case "ai":
-        return (
-          <>
-            <span className="door__sticker door__sticker--ai">AI · ML · Cyber</span>
-            <span className="door__paper-note door__paper-note--pinned">
-              <i className="door-tape door-tape--blue" />
-              applied systems
+              stack &amp; tools
             </span>
           </>
         );

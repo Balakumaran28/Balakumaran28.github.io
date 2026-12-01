@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useMemo, useState } from "react";
-import { Code2, Network, ShieldCheck } from "lucide-react";
+import { Code2, Network } from "lucide-react";
 import type {
   FrameEntry,
   ModalPayload,
@@ -445,34 +445,23 @@ export default function HomePage() {
           <span className="floor__number">04</span>
         </section>
 
-        {/* Floor 05: Skills Corridor */}
-        <section className="floor floor--corridor" id="skills-floor">
+        {/* Floor 05: Skills Corridor (Single Centered Door) */}
+        <section className="floor floor--corridor floor--skills" id="skills-floor">
           <FloorLabel
             eyebrow="05 / tools on the table"
             title="Skills"
             copy="No percentage bars. Just the tools, languages and systems that appear in the archive."
           />
-          <div className="door-grid door-grid--2">
-            <div className="door-slot">
-              <span className="door-arrow door-arrow--left" aria-hidden="true">↶</span>
-              <Door
-                id="core"
-                label="Core & languages"
-                subtitle="the fundamentals"
-                icon={<Code2 size={42} />}
-                onOpen={openView}
-              />
-            </div>
-            <div className="door-slot">
-              <span className="door-arrow door-arrow--right" aria-hidden="true">↷</span>
-              <Door
-                id="ai"
-                label="AI/ML, security & tools"
-                subtitle="the applied edge"
-                icon={<ShieldCheck size={42} />}
-                onOpen={openView}
-              />
-            </div>
+          <div className="ieee-door-slot">
+            <span className="door-arrow door-arrow--left" aria-hidden="true">↶</span>
+            <Door
+              id="skills"
+              label="Skills"
+              subtitle="languages, AI/ML & tools"
+              icon={<Code2 size={42} />}
+              onOpen={openView}
+            />
+            <span className="door-arrow door-arrow--right" aria-hidden="true">↷</span>
           </div>
           <span className="floor__number">05</span>
         </section>
@@ -647,71 +636,24 @@ export default function HomePage() {
         />
       )}
 
-      {view === "core" && (
+      {view === "skills" && (
         <Balcony
-          title="Core & Languages"
-          subtitle="the fundamentals / engineering base"
-          papers={skills.categories
-            .filter((cat) =>
-              [
-                "programming-languages",
-                "java-backend",
-                "backend-technologies",
-                "core-cs",
-              ].includes(cat.id)
-            )
-            .map((cat) => ({
-              id: cat.id,
+          title="Skills & Tech Stack"
+          subtitle="languages, backend, AI/ML, security & tools"
+          papers={skills.categories.map((cat) => ({
+            id: cat.id,
+            title: cat.name,
+            subtitle: `${cat.skills.length} ${cat.skills.length === 1 ? "technology" : "technologies"}`,
+            kind: "skill" as const,
+            image: null,
+            description: cat.skills.join(" · "),
+            payload: {
               title: cat.name,
-              subtitle: `${cat.skills.length} core technologies`,
-              kind: "skill" as const,
-              image: null,
-              description: cat.skills.join(" · "),
-              payload: {
-                title: cat.name,
-                eyebrow: "Core Computer Science & Backend Stack",
-                description: `Documented technical competencies in ${cat.name.toLowerCase()}: ${cat.skills.join(", ")}.`,
-                tags: cat.skills,
-              },
-            }))}
-          selected={selectedPaper}
-          onSelect={setSelectedPaper}
-          onOpen={(payload) => openModal(payload)}
-          onBack={closeView}
-          status="ready"
-          error=""
-          onRetry={() => undefined}
-        />
-      )}
-
-      {view === "ai" && (
-        <Balcony
-          title="AI/ML, Security & Tools"
-          subtitle="the applied edge / systems & intelligence"
-          papers={skills.categories
-            .filter((cat) =>
-              [
-                "ai-ml",
-                "cybersecurity-networking",
-                "databases",
-                "tools-platforms",
-                "frontend",
-              ].includes(cat.id)
-            )
-            .map((cat) => ({
-              id: cat.id,
-              title: cat.name,
-              subtitle: `${cat.skills.length} applied technologies`,
-              kind: "skill" as const,
-              image: null,
-              description: cat.skills.join(" · "),
-              payload: {
-                title: cat.name,
-                eyebrow: "Applied Intelligence, Systems & Tools",
-                description: `Applied tooling and systems in ${cat.name.toLowerCase()}: ${cat.skills.join(", ")}.`,
-                tags: cat.skills,
-              },
-            }))}
+              eyebrow: "Technical Skills Archive",
+              description: `Documented technical competencies and tools in ${cat.name.toLowerCase()}: ${cat.skills.join(", ")}.`,
+              tags: cat.skills,
+            },
+          }))}
           selected={selectedPaper}
           onSelect={setSelectedPaper}
           onOpen={(payload) => openModal(payload)}

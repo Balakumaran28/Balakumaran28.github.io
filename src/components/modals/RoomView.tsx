@@ -18,10 +18,8 @@ const asset = (path: string) => `/${path.replace(/^\//, "")}`;
 
 export function RoomView({ view, onBack, onOpen }: RoomViewProps) {
   const heading =
-    view === "core"
-      ? "Core & languages"
-      : view === "ai"
-      ? "AI/ML, security & tools"
+    view === "skills"
+      ? "Skills & Tech Stack"
       : view === "ieee"
       ? "IEEE Education Society"
       : view[0].toUpperCase() + view.slice(1);
@@ -29,7 +27,7 @@ export function RoomView({ view, onBack, onOpen }: RoomViewProps) {
   const floorEyebrow =
     view === "education" || view === "certifications"
       ? "FLOOR 01 / ARCHIVE"
-      : view === "core" || view === "ai"
+      : view === "skills"
       ? "FLOOR 05 / WORKSHOP"
       : "FLOOR 06 / CHAPTER ROOM";
 
@@ -66,41 +64,13 @@ export function RoomView({ view, onBack, onOpen }: RoomViewProps) {
     }));
   }
 
-  if (view === "core") {
-    entries = skills.categories
-      .filter((category) =>
-        [
-          "programming-languages",
-          "java-backend",
-          "backend-technologies",
-          "core-cs",
-        ].includes(category.id)
-      )
-      .map((category) => ({
-        title: category.name,
-        meta: "SKILLS CATEGORY",
-        description: category.skills.join(" · "),
-        tags: category.skills,
-      }));
-  }
-
-  if (view === "ai") {
-    entries = skills.categories
-      .filter((category) =>
-        [
-          "frontend",
-          "ai-ml",
-          "databases",
-          "cybersecurity-networking",
-          "tools-platforms",
-        ].includes(category.id)
-      )
-      .map((category) => ({
-        title: category.name,
-        meta: "SKILLS CATEGORY",
-        description: category.skills.join(" · "),
-        tags: category.skills,
-      }));
+  if (view === "skills") {
+    entries = skills.categories.map((category) => ({
+      title: category.name,
+      meta: "SKILLS CATEGORY",
+      description: category.skills.join(" · "),
+      tags: category.skills,
+    }));
   }
 
   if (view === "ieee") {

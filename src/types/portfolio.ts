@@ -15,8 +15,7 @@ export type ViewId =
   | "certifications"
   | "projects"
   | "internships"
-  | "core"
-  | "ai"
+  | "skills"
   | "ieee"
   | null;
 

@@ -5147,6 +5147,9 @@ a {
 
 .door__paper-note--pinned {
   position: relative !important;
+  right: auto !important;
+  bottom: auto !important;
+  max-width: none !important;
   display: inline-block !important;
   padding: 6px 12px !important;
   border: 1px solid var(--ink) !important;
