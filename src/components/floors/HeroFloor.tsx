@@ -1,130 +1,274 @@
 "use client";
 
-import React from "react";
-import { ArrowDown, ArrowRight, Code2, FileText, Mail, Network } from "lucide-react";
+import React, { useState } from "react";
+import { ArrowDown, X } from "lucide-react";
 import profile from "../../data/profile.json";
-import contact from "../../data/contact.json";
-import { Portrait } from "../common/Portrait";
 
 export interface HeroFloorProps {
   onExplore: () => void;
 }
 
 export function HeroFloor({ onExplore }: HeroFloorProps) {
+  const [photoOpen, setPhotoOpen] = useState(false);
+  const photoSrc = "/assets/profile/balakumaran-profile-thumb.webp";
+
   return (
     <section
-      className="floor floor--hero"
+      className="floor floor--hero floor--hero-gallery"
       id="about-floor"
       aria-label="Landing Room — About Balakumaran S S"
     >
-      {/* 3-Column Hero Stage Layout */}
-      <div className="hero-stage">
-        {/* 1. Left: Reserved Mascot Space */}
-        <aside
-          className="mascot-reserve"
-          aria-label="Reserved mascot space"
-          title="Mascot Space reserved for future implementation (Option A)"
-        >
-          <span className="mascot-reserve__tape mascot-reserve__tape--one" />
-          <span className="mascot-reserve__tape mascot-reserve__tape--two" />
-          <div className="mascot-reserve__content">
-            <strong>
-              mascot
-              <br />
-              space
-            </strong>
-            <small>(reserved)</small>
-          </div>
-        </aside>
+      <div className="hero-room-stage">
+        {/* LEFT SIDE: Framed "ABOUT ME SUMMARY" hanging on the sunlit plaster wall */}
+        <div className="hero-frame-col">
+          <div className="hero-wall-frame-assembly">
+            {/* Wall Nail Pin & Triangular Hanging Wire (/\) */}
+            <div className="hero-frame-hanger" aria-hidden="true">
+              <svg
+                className="hero-frame-wire-svg"
+                viewBox="0 0 260 52"
+                preserveAspectRatio="none"
+              >
+                <line
+                  x1="130"
+                  y1="8"
+                  x2="24"
+                  y2="50"
+                  stroke="#3b342c"
+                  strokeWidth="2.2"
+                  strokeLinecap="round"
+                />
+                <line
+                  x1="130"
+                  y1="8"
+                  x2="236"
+                  y2="50"
+                  stroke="#3b342c"
+                  strokeWidth="2.2"
+                  strokeLinecap="round"
+                />
+                <circle
+                  cx="130"
+                  cy="8"
+                  r="4.5"
+                  fill="#4a433b"
+                  stroke="#1f1a14"
+                  strokeWidth="1.5"
+                />
+                <circle cx="128.5" cy="6.5" r="1.4" fill="#ffffff" opacity="0.55" />
+              </svg>
+            </div>
 
-        {/* 2. Center: Pinned About Me Parchment Card */}
-        <div className="hero-copy hero-copy--paper">
-          {/* Blue Tape Strips */}
-          <span className="paper-tape paper-tape--top-left" />
-          <span className="paper-tape paper-tape--bottom-right" />
+            {/* Wooden Frame Moulding */}
+            <article className="hero-wood-frame" aria-label="About Me Summary">
+              <div className="hero-frame-matting">
+                <div className="hero-poster-card">
+                  {/* Fine ornamental double border with concave corner brackets */}
+                  <svg
+                    className="hero-poster-border-svg"
+                    viewBox="0 0 300 380"
+                    preserveAspectRatio="none"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M16 8 H284 Q284 16 292 16 V364 Q284 364 284 372 H16 Q16 364 8 364 V16 Q16 16 16 8 Z"
+                      fill="none"
+                      stroke="#6d6458"
+                      strokeWidth="1"
+                      opacity="0.7"
+                    />
+                    <path
+                      d="M20 12 H280 Q280 20 288 20 V360 Q280 360 280 368 H20 Q20 360 12 360 V20 Q20 20 20 12 Z"
+                      fill="none"
+                      stroke="#8a7f70"
+                      strokeWidth="0.7"
+                      opacity="0.55"
+                    />
+                  </svg>
 
-          {/* Academic Eyebrow / Kicker */}
-          <p className="hero-copy__kicker">Computer Science / KPRIET / 2026</p>
+                  <h2 className="hero-poster__title">
+                    ABOUT ME
+                    <br />
+                    SUMMARY
+                  </h2>
 
-          {/* Main Title Heading */}
-          <h1>Balakumaran S S</h1>
+                  {/* Top Ornamental Divider */}
+                  <svg
+                    className="hero-poster__flourish"
+                    viewBox="0 0 180 18"
+                    aria-hidden="true"
+                  >
+                    <line x1="6" y1="9" x2="66" y2="9" stroke="#786e61" strokeWidth="1" />
+                    <path
+                      d="M72 9 C76 4, 82 4, 86 9 C88 12, 92 12, 94 9 C98 4, 104 4, 108 9"
+                      fill="none"
+                      stroke="#595147"
+                      strokeWidth="1.2"
+                      strokeLinecap="round"
+                    />
+                    <circle cx="90" cy="9" r="1.8" fill="#595147" />
+                    <line x1="114" y1="9" x2="174" y2="9" stroke="#786e61" strokeWidth="1" />
+                  </svg>
 
-          {/* Creative Role with Sketch Marks */}
-          <p className="hero-copy__role">
-            <span className="sketch-mark">⁓</span> creative developer{" "}
-            <span className="sketch-mark">⁓</span>
-          </p>
+                  <p className="hero-poster__summary">{profile.summary}</p>
 
-          {/* Hand-lettered Section Badge */}
-          <span className="paper-rule">about me</span>
-
-          {/* Professional Bio Summary */}
-          <p className="hero-copy__summary">
-            Building digital experiences with code, AI and security, that solve real-world problems. {profile.summary}
-          </p>
-
-          {/* Action Links Section */}
-          <span className="paper-rule">action links</span>
-
-          <div className="hero-links" aria-label="Profile links">
-            <a
-              href={profile.socialLinks[0].url}
-              target="_blank"
-              rel="noreferrer"
-              className="hero-link"
-              title="Connect on LinkedIn"
-            >
-              <Network size={18} /> LinkedIn
-            </a>
-            <a
-              href={profile.socialLinks[1].url}
-              target="_blank"
-              rel="noreferrer"
-              className="hero-link"
-              title="Explore GitHub Repositories"
-            >
-              <Code2 size={18} /> GitHub
-            </a>
-            <a
-              href={`mailto:${contact.email}`}
-              className="hero-link"
-              title="Send an email"
-            >
-              <Mail size={18} /> Email
-            </a>
-            <a
-              href="#contact-floor"
-              className="hero-link"
-              title="Jump to Contact & Resume Floor"
-            >
-              <FileText size={18} /> Resume
-            </a>
-          </div>
-
-          {/* Paper CTA Button */}
-          <div className="hero-actions">
-            <button
-              className="wood-cta"
-              type="button"
-              onClick={onExplore}
-              aria-label="Scroll down to explore"
-            >
-              Scroll down to explore <ArrowRight size={17} />
-            </button>
+                  {/* Bottom Ornamental Divider */}
+                  <svg
+                    className="hero-poster__flourish"
+                    viewBox="0 0 180 18"
+                    aria-hidden="true"
+                  >
+                    <line x1="6" y1="9" x2="66" y2="9" stroke="#786e61" strokeWidth="1" />
+                    <path
+                      d="M72 9 C76 14, 82 14, 86 9 C88 6, 92 6, 94 9 C98 14, 104 14, 108 9"
+                      fill="none"
+                      stroke="#595147"
+                      strokeWidth="1.2"
+                      strokeLinecap="round"
+                    />
+                    <circle cx="90" cy="9" r="1.8" fill="#595147" />
+                    <line x1="114" y1="9" x2="174" y2="9" stroke="#786e61" strokeWidth="1" />
+                  </svg>
+                </div>
+              </div>
+            </article>
           </div>
         </div>
 
-        {/* 3. Right: Framed Portrait in Sketchbook Paper */}
-        <Portrait
-          sketchSrc="/assets/profile/balakumaran-sketch-portrait.webp"
-          thumbSrc="/assets/profile/balakumaran-profile-thumb.webp"
-          altText="Balakumaran S S — Creative Developer Portrait"
-        />
+        {/* RIGHT SIDE: Lanyard & Hanging Photo ID Card (Photo + Name Alone) */}
+        <div className="hero-lanyard-col">
+          <div className="hero-lanyard-assembly">
+            {/* Illustrated Lanyard Strap, Secondary Loop & Metal Swivel Clasp */}
+            <svg
+              className="hero-lanyard-svg"
+              viewBox="0 0 150 175"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              {/* Back hanging U-loop of lanyard ribbon */}
+              <path
+                d="M105 0 C107 48, 137 104, 119 128 C107 143, 89 122, 83 92"
+                stroke="#2c2925"
+                strokeWidth="13"
+                strokeLinecap="round"
+              />
+              <path
+                d="M105 0 C107 48, 137 104, 119 128 C107 143, 89 122, 83 92"
+                stroke="#9d978f"
+                strokeWidth="9.5"
+                strokeLinecap="round"
+              />
+              <path
+                d="M108 2 C110 48, 140 104, 122 128"
+                stroke="#c7c2ba"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+                opacity="0.7"
+              />
+
+              {/* Main Lanyard Strap dropping from top edge (centered at x=75) */}
+              <path
+                d="M67 0 L67 84 L83 84 L83 0 Z"
+                fill="#b5afa6"
+                stroke="#2c2925"
+                strokeWidth="2"
+              />
+              <line x1="71" y1="0" x2="71" y2="83" stroke="#857f77" strokeWidth="1" />
+              <line x1="79" y1="0" x2="79" y2="83" stroke="#dcd6ce" strokeWidth="1.2" />
+
+              {/* Metallic Strap Slider / Crimp */}
+              <rect
+                x="64"
+                y="70"
+                width="22"
+                height="16"
+                rx="2"
+                fill="#c9c4bc"
+                stroke="#2c2925"
+                strokeWidth="2"
+              />
+              <line x1="67" y1="74" x2="83" y2="74" stroke="#ffffff" strokeWidth="1.4" opacity="0.7" />
+              <line x1="67" y1="81" x2="83" y2="81" stroke="#7b756d" strokeWidth="1.2" />
+
+              {/* D-Ring Loop */}
+              <path
+                d="M68 86 H82 C83 96, 80 103, 75 103 C70 103, 67 96, 68 86 Z"
+                fill="#b4aea6"
+                stroke="#2c2925"
+                strokeWidth="2"
+              />
+              <path
+                d="M71 89 H79 C79 95, 77.5 98.5, 75 98.5 C72.5 98.5, 71 95, 71 89 Z"
+                fill="#e8e2d6"
+                stroke="#2c2925"
+                strokeWidth="1.2"
+              />
+
+              {/* Swivel Collar */}
+              <rect
+                x="70"
+                y="102"
+                width="10"
+                height="9"
+                rx="3"
+                fill="#d2cdc5"
+                stroke="#2c2925"
+                strokeWidth="1.8"
+              />
+
+              {/* Lobster Claw Clasp Hook passing dead-center into Badge Slot */}
+              <path
+                d="M75 110 C82 112, 85 120, 83 131 C82 142, 84 152, 81 161 C78 167, 71 167, 68 161 C65 155, 67 146, 72 143 C69 148, 70 157, 74 159 C77 160, 79 153, 78 142 C77 132, 72 125, 69 119 C67 115, 70 110, 75 110 Z"
+                fill="#c9c4bc"
+                stroke="#2c2925"
+                strokeWidth="1.9"
+                strokeLinejoin="round"
+              />
+              {/* Thumb Trigger Lever */}
+              <path
+                d="M69 121 L62 128 L66 131 L71 125 Z"
+                fill="#a6a098"
+                stroke="#2c2925"
+                strokeWidth="1.6"
+                strokeLinejoin="round"
+              />
+            </svg>
+
+            {/* Clear Plastic ID Badge Holder */}
+            <button
+              type="button"
+              className="hero-id-holder"
+              onClick={() => setPhotoOpen(true)}
+              aria-label={`Inspect ID card photo of ${profile.fullName}`}
+              title="Click to inspect ID photo"
+            >
+              {/* Top Clear PVC Strip with Punch Holes & Center Slot */}
+              <div className="hero-id-holder__header" aria-hidden="true">
+                <span className="hero-id-holder__hole" />
+                <span className="hero-id-holder__slot" />
+                <span className="hero-id-holder__hole" />
+              </div>
+
+              {/* Inner Printed ID Card — Photo & Name Alone */}
+              <div className="hero-id-card">
+                <div className="hero-id-card__photo-box">
+                  <img
+                    src={photoSrc}
+                    alt={profile.fullName}
+                    className="hero-id-card__photo"
+                  />
+                </div>
+                <h1 className="hero-id-card__name">{profile.fullName}</h1>
+              </div>
+            </button>
+          </div>
+        </div>
       </div>
 
-      {/* 4. Bottom Center: Carved Wooden Scroll Down Sign (Anchored on Floorboards) */}
+      {/* Bottom Center: Carved Wooden Scroll Down Sign on Floorboards */}
       <button
-        className="scroll-sign"
+        className="scroll-sign hero-scroll-sign"
         type="button"
         onClick={onExplore}
         aria-label="Scroll down to explore"
@@ -133,10 +277,38 @@ export function HeroFloor({ onExplore }: HeroFloorProps) {
         <ArrowDown size={18} className="scroll-sign__arrow" />
       </button>
 
-      {/* 5. Floor Number Etching */}
-      <span className="floor__number" aria-hidden="true">
-        00
-      </span>
+      {/* Lightbox Modal when clicking the ID Card Photo */}
+      {photoOpen && (
+        <div
+          className="modal-backdrop"
+          onClick={() => setPhotoOpen(false)}
+          role="dialog"
+          aria-modal="true"
+          aria-label={`Portrait of ${profile.fullName}`}
+        >
+          <div className="detail-modal hero-photo-modal" onClick={(e) => e.stopPropagation()}>
+            <button
+              type="button"
+              className="detail-modal__close"
+              onClick={() => setPhotoOpen(false)}
+              aria-label="Close portrait preview"
+            >
+              <X size={20} />
+            </button>
+            <p className="detail-modal__eyebrow">Identity Badge</p>
+            <h2 style={{ fontSize: "clamp(28px, 4vw, 44px)", marginBottom: "18px" }}>
+              {profile.fullName}
+            </h2>
+            <div className="detail-modal__media-container">
+              <img
+                src={photoSrc}
+                alt={profile.fullName}
+                className="hero-photo-modal__img"
+              />
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }
