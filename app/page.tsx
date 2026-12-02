@@ -368,10 +368,7 @@ export default function HomePage() {
       </a>
 
       {/* Top Floating HUD Controls */}
-      <HUD
-        soundOn={soundOn}
-        setSoundOn={handleToggleSound}
-      />
+      <HUD soundOn={soundOn} setSoundOn={handleToggleSound} />
 
       {/* Main Landing Room View */}
       <div className="hallway">

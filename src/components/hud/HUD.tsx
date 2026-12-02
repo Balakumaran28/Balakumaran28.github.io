@@ -8,10 +8,7 @@ export interface HUDProps {
   setSoundOn: (value: boolean) => void;
 }
 
-export function HUD({
-  soundOn,
-  setSoundOn,
-}: HUDProps) {
+export function HUD({ soundOn, setSoundOn }: HUDProps) {
   return (
     <header className="hud" aria-label="Portfolio controls">
       <div aria-hidden="true" />
