@@ -12,7 +12,7 @@
     {"label": "GeeksforGeeks", "url": "https://www.geeksforgeeks.org/profile/balakumarv5m3"},
     {"label": "CodeChef", "url": "https://www.codechef.com/users/kpr24cs025"}
   ],
-  "resume": null,
+  "resume": "https://drive.google.com/file/d/1RHY17NqrRzB0OEfmBUaQen9CJtPJ7EMo/view?usp=sharing",
   "areasOfInterest": ["Backend development", "Artificial intelligence", "Machine learning", "Computer vision", "Cybersecurity", "Linux administration"],
   "publicationStatus": "owner-confirmed",
   "sourceReference": "01_Profile/Profile.txt"

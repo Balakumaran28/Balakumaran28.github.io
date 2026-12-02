@@ -659,9 +659,11 @@ export function HeroFloor({
                     </a>
 
                     <a
-                      href={`mailto:${contact.email}?subject=Balakumaran%20SS%20-%20Resume%20Request`}
+                      href={contact.resume || "https://drive.google.com/file/d/1RHY17NqrRzB0OEfmBUaQen9CJtPJ7EMo/view?usp=sharing"}
+                      target="_blank"
+                      rel="noopener noreferrer"
                       className="hero-contact-link-row"
-                      aria-label="Request Resume Link via Email"
+                      aria-label="Open Resume on Google Drive"
                     >
                       <ResumeSketchIcon />
                       <span className="hero-contact-link-row__label">RESUME LINK</span>
@@ -669,9 +671,11 @@ export function HeroFloor({
                     </a>
 
                     <a
-                      href={`mailto:${contact.email}`}
+                      href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(contact.email || "balakumaranss28@gmail.com")}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
                       className="hero-contact-link-row"
-                      aria-label={`Email ${contact.email}`}
+                      aria-label={`Open Gmail to email ${contact.email || "balakumaranss28@gmail.com"}`}
                     >
                       <EmailSketchIcon />
                       <span className="hero-contact-link-row__label">EMAIL</span>

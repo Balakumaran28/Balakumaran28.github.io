@@ -55,7 +55,9 @@ export function ContactFloor() {
         <div className="contact-cards-grid">
           {/* Card 1: Email */}
           <a
-            href={`mailto:${contact.email}`}
+            href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(contact.email || "balakumaranss28@gmail.com")}`}
+            target="_blank"
+            rel="noopener noreferrer"
             className="contact-card contact-card--email contact-card--tilt-1"
             aria-label={`Send email to ${contact.email}`}
           >
@@ -173,9 +175,11 @@ export function ContactFloor() {
 
           {/* Card 5: Resume / CV Request */}
           <a
-            href={`mailto:${contact.email}?subject=Balakumaran%20SS%20-%20Resume%20Request`}
+            href={contact.resume || "https://drive.google.com/file/d/1RHY17NqrRzB0OEfmBUaQen9CJtPJ7EMo/view?usp=sharing"}
+            target="_blank"
+            rel="noopener noreferrer"
             className="contact-card contact-card--resume contact-card--tilt-5"
-            aria-label="Request Resume/CV via email"
+            aria-label="Open Resume/CV on Google Drive"
           >
             <div className="contact-clothespin" aria-hidden="true">
               <span className="clothespin-spring" />
