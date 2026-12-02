@@ -46,7 +46,6 @@ export default function HomePage() {
   const [repoStatus, setRepoStatus] = useState<RepoFetchStatus>("idle");
   const [repoError, setRepoError] = useState("");
   const [projectCategory, setProjectCategory] = useState<string>("all");
-  const [projectPage, setProjectPage] = useState<number>(1);
 
   // Sound toggle handler
   const handleToggleSound = (enabled: boolean) => {
@@ -137,13 +136,6 @@ export default function HomePage() {
     if (projectCategory === "all") return repos;
     return repos.filter((r) => getRepoCategory(r) === projectCategory);
   }, [repos, projectCategory]);
-
-  const PAGE_SIZE = 6;
-  const totalPages = Math.max(1, Math.ceil(filteredRepos.length / PAGE_SIZE));
-  const paginatedRepos = useMemo(() => {
-    const start = (projectPage - 1) * PAGE_SIZE;
-    return filteredRepos.slice(start, start + PAGE_SIZE);
-  }, [filteredRepos, projectPage]);
 
   const openView = (next: Exclude<ViewId, null>) => {
     sound.playDoorKnock();
@@ -433,7 +425,7 @@ export default function HomePage() {
         <Balcony
           title="Projects"
           subtitle="public repositories / fetched from GitHub"
-          papers={paginatedRepos.map((repo) => ({
+          papers={filteredRepos.map((repo) => ({
             id: String(repo.id),
             title: repo.name,
             subtitle: repo.language ?? "repository",
@@ -451,14 +443,8 @@ export default function HomePage() {
           onRetry={refreshRepos}
           categories={projectCategories}
           activeCategory={projectCategory}
-          onSelectCategory={(cat) => {
-            setProjectCategory(cat);
-            setProjectPage(1);
-          }}
+          onSelectCategory={(cat) => setProjectCategory(cat)}
           onRefresh={refreshRepos}
-          page={projectPage}
-          totalPages={totalPages}
-          onPageChange={setProjectPage}
         />
       )}
 
