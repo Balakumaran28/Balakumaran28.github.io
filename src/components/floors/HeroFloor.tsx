@@ -83,10 +83,10 @@ const STUDIO_OBJECTS: StudioObjectConfig[] = [
     placement: "wall",
   },
   {
-    id: "headphones",
-    src: "/assets/studio-objects/headphones.png",
-    alt: "Vintage cognac leather and antique brass headphones on desk",
-    ariaLabel: "Toggle interactive portfolio sound",
+    id: "laptop",
+    src: "/assets/studio-objects/laptop.png",
+    alt: "Lenovo LOQ gaming and coding laptop on desk",
+    ariaLabel: "Interact with coding laptop workspace",
     placement: "desk",
   },
   {
@@ -97,10 +97,10 @@ const STUDIO_OBJECTS: StudioObjectConfig[] = [
     placement: "desk",
   },
   {
-    id: "laptop",
-    src: "/assets/studio-objects/laptop.png",
-    alt: "Dark bronze and antique brass coding laptop on desk",
-    ariaLabel: "Interact with coding laptop workspace",
+    id: "headphones",
+    src: "/assets/studio-objects/headphones.png",
+    alt: "Vintage cognac leather and antique brass headphones on desk",
+    ariaLabel: "Toggle interactive portfolio sound",
     placement: "desk",
   },
 ];
