@@ -250,28 +250,28 @@ export function HeroFloor({
     };
   }, []);
 
-  const triggerFeedback = (key: string, notice: StudioNotice) => {
+  const triggerFeedback = (key: string, notice?: StudioNotice) => {
     setLastClicked(null);
     window.requestAnimationFrame(() => setLastClicked(key));
     if (pulseTimerRef.current) window.clearTimeout(pulseTimerRef.current);
     pulseTimerRef.current = window.setTimeout(() => setLastClicked(null), 900);
 
-    setStudioNotice(notice);
-    if (noticeTimerRef.current) window.clearTimeout(noticeTimerRef.current);
-    noticeTimerRef.current = window.setTimeout(() => setStudioNotice(null), 4600);
+    if (notice) {
+      setStudioNotice(notice);
+      if (noticeTimerRef.current) window.clearTimeout(noticeTimerRef.current);
+      noticeTimerRef.current = window.setTimeout(() => setStudioNotice(null), 4600);
+    } else {
+      setStudioNotice(null);
+      if (noticeTimerRef.current) window.clearTimeout(noticeTimerRef.current);
+    }
   };
 
   const handleStudioObjectClick = (id: StudioObjectId | "about-frame" | "contact-frame") => {
     switch (id) {
       case "lamp": {
-        const nextDark = !darkTheme;
         onToggleTheme?.();
         sound.playClick();
-        triggerFeedback("lamp", {
-          id,
-          label: "Pendant Lamp",
-          detail: nextDark ? "Switched website to Candlelit Dark Theme" : "Switched website to Sunlit Light Theme",
-        });
+        triggerFeedback("lamp");
         break;
       }
       case "window": {

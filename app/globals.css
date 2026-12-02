@@ -9321,18 +9321,44 @@ html[data-theme="dark"] .hero-sunbeam-overlay {
 }
 
 html[data-theme="dark"] .floor--hero-gallery.is-lamp-on .hero-lamp-cone {
+  top: clamp(46px, 8.2vh, 78px);
+  left: 0;
+  right: 0;
+  bottom: 0;
   opacity: 1;
-  background: radial-gradient(
-    ellipse 52% 68% at 50% 6%,
-    rgba(255, 205, 110, 0.42) 0%,
-    rgba(255, 178, 72, 0.2) 38%,
-    rgba(255, 145, 45, 0.06) 66%,
-    transparent 84%
+  background:
+    radial-gradient(ellipse 110px 36px at 50% 0%, rgba(255, 228, 165, 0.45) 0%, transparent 100%),
+    conic-gradient(
+      from 144deg at 50% 0%,
+      transparent 0deg,
+      rgba(255, 198, 96, 0.14) 12deg,
+      rgba(255, 218, 138, 0.32) 36deg,
+      rgba(255, 198, 96, 0.14) 60deg,
+      transparent 72deg
+    );
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 0.78) 38%,
+    rgba(0, 0, 0, 0.25) 76%,
+    transparent 100%
   );
+  mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 0.78) 38%,
+    rgba(0, 0, 0, 0.25) 76%,
+    transparent 100%
+  );
+  filter: blur(10px);
+}
+
+html[data-theme="dark"] .hero-studio-obj--lamp.is-lit {
+  filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.5));
 }
 
 html[data-theme="dark"] .hero-studio-obj--lamp.is-lit .hero-studio-obj__img {
-  filter: drop-shadow(0 0 18px rgba(255, 198, 92, 0.85)) brightness(1.08);
+  filter: none;
 }
 
 /* Window Night Sprite Cropping Adjustment (606x1135 starry night casement) */
@@ -9519,6 +9545,21 @@ html[data-theme="dark"] .hero-scroll-sign__icon {
 html[data-theme="dark"] .balcony {
   background-color: #0e1422 !important;
   background-image: url('/assets/background-demo/balcony-dark.jpg') !important;
+}
+
+/* Guarantee Moon in top-right sky and balcony railing stay visible across all desktop screen sizes */
+@media (min-width: 861px) and (min-aspect-ratio: 3/2) {
+  html[data-theme="dark"] .balcony {
+    background-size: 100% 100% !important;
+    background-position: center center !important;
+  }
+}
+
+@media (min-width: 861px) and (max-aspect-ratio: 149/100) {
+  html[data-theme="dark"] .balcony {
+    background-size: cover !important;
+    background-position: 86% bottom !important;
+  }
 }
 
 html[data-theme="dark"] .balcony-back-btn {
