@@ -47,7 +47,7 @@ export default function HomePage() {
     setSoundOn(enabled);
     sound.setEnabled(enabled);
     if (enabled) {
-      sound.playTrophyChime();
+      sound.playClick();
     }
   };
 

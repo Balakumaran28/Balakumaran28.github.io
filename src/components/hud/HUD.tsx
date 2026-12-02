@@ -25,7 +25,7 @@ export function HUD({ soundOn, setSoundOn }: HUDProps) {
       </div>
       {soundOn && (
         <div className="hud__status">
-          Sound is on. Procedural sketchbook audio enabled.
+          Sound is on. Positive ambient music &amp; sketchbook audio enabled.
         </div>
       )}
     </header>
