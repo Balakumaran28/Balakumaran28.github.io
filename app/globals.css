@@ -4695,9 +4695,9 @@ a {
 }
 
 .hero-studio-obj--laptop {
-  left: clamp(48px, 7.2vw, 140px);
-  bottom: clamp(14px, 2.5vh, 32px);
-  width: clamp(142px, 14.8vw, 220px);
+  left: clamp(32px, 5vw, 120px);
+  bottom: clamp(10px, 1.8vh, 24px);
+  width: clamp(176px, 18.5vw, 278px);
   z-index: 5;
   filter: drop-shadow(0 8px 10px rgba(42, 22, 6, 0.38));
 }
@@ -5470,10 +5470,10 @@ a {
   }
 
   .hero-studio-obj--laptop {
-    left: clamp(48px, 7.2vw, 240px);
+    left: clamp(32px, 5vw, 180px);
     right: auto;
-    bottom: calc(1.5 * var(--hero-u));
-    width: calc(15.6 * var(--hero-u));
+    bottom: calc(0.85 * var(--hero-u));
+    width: calc(19.6 * var(--hero-u));
   }
 
   .hero-studio-obj--notebook {
@@ -5699,8 +5699,8 @@ a {
   }
 
   .hero-studio-obj--laptop {
-    width: 68px;
-    height: 48px;
+    width: 92px;
+    height: 66px;
   }
 
   .hero-room-stage.hero-room-stage--trio {
