@@ -7183,8 +7183,9 @@ a {
 .balcony-clothesline-svg-wrap {
   position: absolute;
   top: 14px;
-  left: 10px;
-  right: 10px;
+  left: 50%;
+  width: 100vw;
+  transform: translateX(-50%);
   height: 48px;
   pointer-events: none;
   z-index: 6;
@@ -9338,15 +9339,17 @@ html[data-theme="dark"] .floor--hero-gallery.is-lamp-on .hero-lamp-cone {
     );
   -webkit-mask-image: linear-gradient(
     to bottom,
-    rgba(0, 0, 0, 1) 0%,
-    rgba(0, 0, 0, 0.78) 38%,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 1) 8%,
+    rgba(0, 0, 0, 0.78) 40%,
     rgba(0, 0, 0, 0.25) 76%,
     transparent 100%
   );
   mask-image: linear-gradient(
     to bottom,
-    rgba(0, 0, 0, 1) 0%,
-    rgba(0, 0, 0, 0.78) 38%,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 1) 8%,
+    rgba(0, 0, 0, 0.78) 40%,
     rgba(0, 0, 0, 0.25) 76%,
     transparent 100%
   );
@@ -9359,17 +9362,6 @@ html[data-theme="dark"] .hero-studio-obj--lamp.is-lit {
 
 html[data-theme="dark"] .hero-studio-obj--lamp.is-lit .hero-studio-obj__img {
   filter: none;
-}
-
-/* Window Night Sprite Cropping Adjustment (606x1135 starry night casement) */
-@media (min-width: 861px) {
-  html[data-theme="dark"] .hero-studio-obj--window {
-    width: calc(12.2 * var(--hero-u));
-  }
-
-  html[data-theme="dark"] .hero-studio-obj--window .hero-studio-obj__img {
-    object-position: 80% top;
-  }
 }
 
 /* ID Badge (Dark Obsidian & Gold Foil Lanyard Card) */
@@ -9547,8 +9539,9 @@ html[data-theme="dark"] .balcony {
   background-image: url('/assets/background-demo/balcony-dark.jpg') !important;
 }
 
-/* Guarantee Moon in top-right sky and balcony railing stay visible across all desktop screen sizes */
+/* Guarantee full sky, Moon in top-right sky, and balcony railing stay visible across all desktop screen sizes (Light & Dark) */
 @media (min-width: 861px) and (min-aspect-ratio: 3/2) {
+  .balcony,
   html[data-theme="dark"] .balcony {
     background-size: 100% 100% !important;
     background-position: center center !important;
@@ -9556,6 +9549,7 @@ html[data-theme="dark"] .balcony {
 }
 
 @media (min-width: 861px) and (max-aspect-ratio: 149/100) {
+  .balcony,
   html[data-theme="dark"] .balcony {
     background-size: cover !important;
     background-position: 86% bottom !important;

@@ -3,7 +3,6 @@
 import React from "react";
 import { ArrowLeft, RefreshCw, ZoomIn } from "lucide-react";
 import type { ModalPayload, PaperItem, RepoFetchStatus } from "../../types/portfolio";
-import { Clothespin } from "../common/Clothespin";
 
 export interface CategoryTab {
   id: string;
@@ -102,9 +101,8 @@ export function Balcony({
               <button
                 key={cat.id}
                 type="button"
-                className={`filter-tab ${
-                  activeCategory === cat.id ? "filter-tab--active" : ""
-                }`}
+                className={`filter-tab ${activeCategory === cat.id ? "filter-tab--active" : ""
+                  }`}
                 onClick={() => onSelectCategory && onSelectCategory(cat.id)}
               >
                 <span>{cat.label}</span>
@@ -159,7 +157,7 @@ export function Balcony({
           <div className="balcony-clothesline-svg-wrap" aria-hidden="true">
             <svg
               className="balcony-svg-clothesline"
-              viewBox="0 0 1200 176.8"
+              viewBox="0 0 1200 120"
               preserveAspectRatio="none"
             >
               <path
@@ -168,7 +166,7 @@ export function Balcony({
                 stroke="#4d4d4d"
                 strokeWidth="4"
                 strokeMiterlimit="10"
-                d="M0.8,1.9c0,0,583.5,238.9,1280,0"
+                d="M0,10 Q600,66 1200,10"
               />
             </svg>
           </div>
@@ -181,14 +179,15 @@ export function Balcony({
               return (
                 <div
                   key={paper.id}
-                  className={`paper-peg-assembly ${
-                    isSelected ? "is-selected" : ""
-                  }`}
+                  className={`paper-peg-assembly ${isSelected ? "is-selected" : ""
+                    }`}
                   style={{ "--tilt": tilt } as React.CSSProperties}
                 >
-                  {/* Realistic Spring Wooden Clothespin Peg (From Reference Photo) */}
+                  {/* Two-Pronged Wooden Clothespin Peg */}
                   <div className="paper-clothespin" aria-hidden="true">
-                    <Clothespin />
+                    <span className="pin-prong pin-prong--left" />
+                    <span className="pin-spring" />
+                    <span className="pin-prong pin-prong--right" />
                   </div>
 
                   {/* Interactive Hanging Paper Sheet Button */}
@@ -197,11 +196,10 @@ export function Balcony({
                     aria-pressed={isSelected}
                     type="button"
                     onClick={() => handlePaper(paper)}
-                    aria-label={`${paper.title}: ${paper.subtitle}. ${
-                      isSelected
-                        ? "Click again to inspect full details"
-                        : "Click to preview in color"
-                    }`}
+                    aria-label={`${paper.title}: ${paper.subtitle}. ${isSelected
+                      ? "Click again to inspect full details"
+                      : "Click to preview in color"
+                      }`}
                   >
                     {/* Paper Thumbnail / Sketch Illustration */}
                     <div className="paper__thumb">
@@ -209,15 +207,13 @@ export function Balcony({
                         <img
                           src={asset(paper.image)}
                           alt={paper.title}
-                          className={`paper-img ${
-                            isSelected ? "paper-img--color" : "paper-img--sketch"
-                          }`}
+                          className={`paper-img ${isSelected ? "paper-img--color" : "paper-img--sketch"
+                            }`}
                         />
                       ) : (
                         <div
-                          className={`paper-diagram ${
-                            isSelected ? "paper-diagram--active" : ""
-                          }`}
+                          className={`paper-diagram ${isSelected ? "paper-diagram--active" : ""
+                            }`}
                         >
                           <div className="diagram-sketch-lines">
                             <span className="line line--1" />
