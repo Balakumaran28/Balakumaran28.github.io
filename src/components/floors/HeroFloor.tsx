@@ -400,11 +400,6 @@ export function HeroFloor({
                 className="hero-studio-obj__img"
                 draggable={false}
               />
-              {isClicked && (
-                <span className="hero-studio-obj__ping" aria-hidden="true">
-                  Clicked
-                </span>
-              )}
             </button>
           );
         })}
