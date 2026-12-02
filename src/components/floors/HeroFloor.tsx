@@ -339,7 +339,7 @@ export function HeroFloor({
         sound.playPaperRustle();
         triggerFeedback("about-frame", {
           id,
-          label: "About Me Frame",
+          label: "Who's This Guy?",
           detail: "Select any illustrated icon below to open its balcony",
         });
         break;
@@ -348,7 +348,7 @@ export function HeroFloor({
         sound.playPaperRustle();
         triggerFeedback("contact-frame", {
           id,
-          label: "Contact Links Frame",
+          label: "Let's connect.exe",
           detail: "Click LinkedIn, GitHub, Resume Link, or Email to connect",
         });
         break;
@@ -561,9 +561,8 @@ export function HeroFloor({
                   <PosterBorderSvg height={460} />
 
                   <h2 className="hero-poster__title">
-                    ABOUT ME
-                    <br />
-                    <span className="hero-poster__title-accent">SUMMARY</span>
+                    WHO&apos;S THIS{" "}
+                    <span className="hero-poster__title-accent">GUY?</span>
                   </h2>
 
                   <PosterFlourish />
@@ -603,7 +602,7 @@ export function HeroFloor({
               className={`hero-wood-frame hero-wood-frame--contact ${
                 lastClicked === "contact-frame" ? "is-frame-pinged" : ""
               }`}
-              aria-label="Contact Links"
+              aria-label="Let's connect.exe"
               onClick={(e) => {
                 if ((e.target as HTMLElement).closest("button, a")) return;
                 handleStudioObjectClick("contact-frame");
@@ -613,11 +612,14 @@ export function HeroFloor({
                 <div className="hero-poster-card hero-poster-card--contact">
                   <PosterBorderSvg height={420} />
 
-                  <h2 className="hero-poster__title">
-                    CONTACT
-                    <br />
-                    <span className="hero-poster__title-accent">LINKS</span>
-                  </h2>
+                  <div className="hero-poster__heading-group">
+                    <h2 className="hero-poster__title hero-poster__title--mixed">
+                      Let&apos;s
+                      <br />
+                      <span className="hero-poster__title-accent">connect.exe</span>
+                    </h2>
+                    <p className="hero-poster__subtitle">Say hello, maybe?</p>
+                  </div>
 
                   <PosterFlourish />
 
@@ -668,6 +670,7 @@ export function HeroFloor({
                   </div>
 
                   <PosterFlourish flipped />
+                  <p className="hero-poster__footer">A few clicks away.</p>
                 </div>
               </div>
             </article>
