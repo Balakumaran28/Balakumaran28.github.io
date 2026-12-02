@@ -24,6 +24,8 @@ export interface HeroFloorProps {
   onOpenView: (view: Exclude<ViewId, null>) => void;
   soundOn?: boolean;
   onToggleSound?: (enabled: boolean) => void;
+  darkTheme?: boolean;
+  onToggleTheme?: () => void;
 }
 
 type StudioObjectId =
@@ -229,9 +231,10 @@ export function HeroFloor({
   onOpenView,
   soundOn = false,
   onToggleSound,
+  darkTheme = false,
+  onToggleTheme,
 }: HeroFloorProps) {
   const [photoOpen, setPhotoOpen] = useState(false);
-  const [lampOn, setLampOn] = useState(true);
   const [sunbeamBright, setSunbeamBright] = useState(false);
   const [lanternOn, setLanternOn] = useState(true);
   const [lastClicked, setLastClicked] = useState<string | null>(null);
@@ -261,13 +264,13 @@ export function HeroFloor({
   const handleStudioObjectClick = (id: StudioObjectId | "about-frame" | "contact-frame") => {
     switch (id) {
       case "lamp": {
-        const next = !lampOn;
-        setLampOn(next);
+        const nextDark = !darkTheme;
+        onToggleTheme?.();
         sound.playClick();
         triggerFeedback("lamp", {
           id,
           label: "Pendant Lamp",
-          detail: next ? "Overhead warm spotlight switched ON" : "Overhead warm spotlight switched OFF",
+          detail: nextDark ? "Switched website to Candlelit Dark Theme" : "Switched website to Sunlit Light Theme",
         });
         break;
       }
@@ -358,7 +361,7 @@ export function HeroFloor({
 
   return (
     <section
-      className={`floor floor--hero floor--hero-gallery ${lampOn ? "is-lamp-on" : ""} ${
+      className={`floor floor--hero floor--hero-gallery ${darkTheme ? "is-lamp-on is-dark-room" : ""} ${
         sunbeamBright ? "is-sunbeam-boost" : ""
       } ${lanternOn ? "is-lantern-on" : ""}`}
       id="about-floor"
@@ -377,10 +380,16 @@ export function HeroFloor({
         {STUDIO_OBJECTS.map((obj) => {
           const isClicked = lastClicked === obj.id;
           const isLit =
-            (obj.id === "lamp" && lampOn) ||
+            (obj.id === "lamp" && darkTheme) ||
             (obj.id === "window" && sunbeamBright) ||
             (obj.id === "lantern" && lanternOn) ||
             (obj.id === "headphones" && soundOn);
+          const resolvedSrc =
+            darkTheme && obj.id === "window"
+              ? "/assets/studio-objects/window-dark.png"
+              : darkTheme && obj.id === "lamp"
+              ? "/assets/studio-objects/lamp-dark.png"
+              : obj.src;
 
           return (
             <button
@@ -391,11 +400,12 @@ export function HeroFloor({
                 isLit ? "is-lit" : ""
               } ${isClicked ? "is-clicked" : ""}`}
               onClick={() => handleStudioObjectClick(obj.id)}
-              aria-label={obj.ariaLabel}
-              title={obj.alt}
+              aria-label={obj.id === "lamp" ? (darkTheme ? "Switch to Light Theme" : "Switch to Dark Theme") : obj.ariaLabel}
+              aria-pressed={obj.id === "lamp" ? darkTheme : undefined}
+              title={obj.id === "lamp" ? "Click to toggle Light / Dark Theme" : obj.alt}
             >
               <img
-                src={obj.src}
+                src={resolvedSrc}
                 alt={obj.alt}
                 className="hero-studio-obj__img"
                 draggable={false}

@@ -46,6 +46,7 @@ export default function HomePage() {
   const [repoStatus, setRepoStatus] = useState<RepoFetchStatus>("idle");
   const [repoError, setRepoError] = useState("");
   const [projectCategory, setProjectCategory] = useState<string>("all");
+  const [darkTheme, setDarkTheme] = useState<boolean>(false);
   const [hofPage, setHofPage] = useState<0 | 1>(0);
   const [hofDir, setHofDir] = useState<"next" | "prev">("next");
 
@@ -57,6 +58,11 @@ export default function HomePage() {
       sound.playTrophyChime();
     }
   };
+
+  // Sync active theme attribute to <html> so landing, balconies, modals, and Hall of Fame share it
+  useEffect(() => {
+    document.documentElement.dataset.theme = darkTheme ? "dark" : "light";
+  }, [darkTheme]);
 
   // Lock body scroll when a modal, trophy drawer, or room overlay is active
   useEffect(() => {
@@ -412,6 +418,8 @@ export default function HomePage() {
           onOpenView={openView}
           soundOn={soundOn}
           onToggleSound={handleToggleSound}
+          darkTheme={darkTheme}
+          onToggleTheme={() => setDarkTheme((prev) => !prev)}
         />
       </div>
 

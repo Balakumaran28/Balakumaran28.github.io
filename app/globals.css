@@ -9206,3 +9206,743 @@ a {
     font-size: 26px;
   }
 }
+
+/* =============================================================================
+   DARK THEME — TOGGLED BY TOP PENDANT LAMP (html[data-theme="dark"])
+   Phase 1: Candlelit Dark Study (Landing Page + HUD + Menu)
+   Phase 2: Starry Night Balconies + Obsidian & Gold Archive / Trophy Modals
+   Phase 3: Midnight Navy & Gold Museum Hall of Fame Gallery
+   ============================================================================= */
+
+/* Global Document Backdrop in Dark Mode */
+html[data-theme="dark"],
+html[data-theme="dark"] body {
+  background-color: #0d1016;
+  color: #f3ead8;
+}
+
+/* --- Phase 1: HUD, Menu Panel & Studio Toast --- */
+html[data-theme="dark"] .hud__button,
+html[data-theme="dark"] .back-button {
+  border-color: #d8a349;
+  background: linear-gradient(180deg, #1b2029 0%, #11151d 100%);
+  color: #f4d28b;
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.55),
+    inset 0 0 0 1px rgba(244, 210, 139, 0.25);
+}
+
+html[data-theme="dark"] .hud__button:hover,
+html[data-theme="dark"] .hud__button:focus-visible,
+html[data-theme="dark"] .back-button:hover,
+html[data-theme="dark"] .back-button:focus-visible {
+  background: linear-gradient(180deg, #272d38 0%, #171c26 100%);
+  color: #fff2cf;
+  border-color: #f2c977;
+  outline-color: #e4b45a;
+}
+
+html[data-theme="dark"] .hud__button[aria-pressed="true"] {
+  background: linear-gradient(180deg, #3a2d18 0%, #241b0e 100%);
+  border-color: #f2c977;
+  color: #ffe7ac;
+}
+
+html[data-theme="dark"] .hud__status,
+html[data-theme="dark"] .menu-panel {
+  border-color: #d8a349;
+  background: linear-gradient(180deg, #171c25 0%, #0f131a 100%);
+  color: #f3ead8;
+  box-shadow:
+    inset 0 0 0 1px rgba(240, 196, 108, 0.25),
+    0 12px 28px rgba(0, 0, 0, 0.65);
+}
+
+html[data-theme="dark"] .menu-panel__caption {
+  color: #d8b46e;
+}
+
+html[data-theme="dark"] .menu-panel button {
+  color: #f5ecdc;
+  border-bottom-color: rgba(216, 163, 73, 0.32);
+}
+
+html[data-theme="dark"] .menu-panel button:hover,
+html[data-theme="dark"] .menu-panel button:focus-visible {
+  color: #ffd37a;
+}
+
+html[data-theme="dark"] .hero-studio-toast {
+  background: linear-gradient(180deg, #191f2a 0%, #10141c 100%);
+  border-color: #d8a349;
+  color: #f3ead8;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.6);
+}
+
+html[data-theme="dark"] .hero-studio-toast__title {
+  color: #f4cb77;
+}
+
+html[data-theme="dark"] .hero-studio-toast__detail {
+  color: #d4cbb9;
+}
+
+html[data-theme="dark"] .hero-studio-toast__action {
+  background: linear-gradient(180deg, #3c2c16 0%, #261b0c 100%);
+  border-color: #d8a349;
+  color: #ffe8b2;
+}
+
+html[data-theme="dark"] .hero-studio-toast__action:hover {
+  background: linear-gradient(180deg, #4f3a1c 0%, #342510 100%);
+}
+
+html[data-theme="dark"] .hero-studio-toast__close {
+  border-color: rgba(216, 163, 73, 0.5);
+  background: rgba(25, 30, 40, 0.85);
+  color: #f4d28b;
+}
+
+/* --- Phase 1: Landing Room Scene & Lighting --- */
+html[data-theme="dark"] .floor--hero.floor--hero-gallery {
+  background-color: #12161d !important;
+  background-image: url('/assets/studio-objects/wall-dark-bg.jpg') !important;
+  border-bottom-color: rgba(216, 163, 73, 0.35);
+}
+
+html[data-theme="dark"] .hero-studio-desk {
+  background-image: url('/assets/studio-objects/desk-dark-bg.jpg') !important;
+  box-shadow: inset 0 6px 20px rgba(0, 0, 0, 0.65);
+}
+
+html[data-theme="dark"] .hero-sunbeam-overlay {
+  opacity: 0.25;
+  filter: hue-rotate(190deg) brightness(0.75);
+}
+
+html[data-theme="dark"] .floor--hero-gallery.is-lamp-on .hero-lamp-cone {
+  opacity: 1;
+  background: radial-gradient(
+    ellipse 52% 68% at 50% 6%,
+    rgba(255, 205, 110, 0.42) 0%,
+    rgba(255, 178, 72, 0.2) 38%,
+    rgba(255, 145, 45, 0.06) 66%,
+    transparent 84%
+  );
+}
+
+html[data-theme="dark"] .hero-studio-obj--lamp.is-lit .hero-studio-obj__img {
+  filter: drop-shadow(0 0 18px rgba(255, 198, 92, 0.85)) brightness(1.08);
+}
+
+/* Window Night Sprite Cropping Adjustment (606x1135 starry night casement) */
+@media (min-width: 861px) {
+  html[data-theme="dark"] .hero-studio-obj--window {
+    width: calc(12.2 * var(--hero-u));
+  }
+
+  html[data-theme="dark"] .hero-studio-obj--window .hero-studio-obj__img {
+    object-position: 80% top;
+  }
+}
+
+/* ID Badge (Dark Obsidian & Gold Foil Lanyard Card) */
+html[data-theme="dark"] .hero-id-holder {
+  background: linear-gradient(180deg, #1b2028 0%, #11151b 100%);
+  border-color: #d8a349;
+  box-shadow:
+    inset 0 0 0 1px rgba(242, 200, 116, 0.35),
+    0 18px 34px rgba(0, 0, 0, 0.65);
+}
+
+html[data-theme="dark"] .hero-id-holder__header {
+  border-bottom-color: rgba(216, 163, 73, 0.28);
+}
+
+html[data-theme="dark"] .hero-id-holder__hole {
+  border-color: #d8a349;
+  background: #272d38;
+}
+
+html[data-theme="dark"] .hero-id-holder__slot {
+  background: #0b0e13;
+  border-color: rgba(216, 163, 73, 0.45);
+}
+
+html[data-theme="dark"] .hero-id-card {
+  background: linear-gradient(180deg, #161b23 0%, #0f1319 100%);
+  border-color: #d8a349;
+}
+
+html[data-theme="dark"] .hero-id-card__photo-box {
+  border-color: #d8a349;
+  background: #101620;
+}
+
+html[data-theme="dark"] .hero-id-card__name {
+  color: #f6eedc;
+}
+
+html[data-theme="dark"] .hero-id-card__role {
+  color: #d7be8e;
+}
+
+html[data-theme="dark"] .hero-id-card__barcode {
+  filter: invert(0.92) sepia(0.18) brightness(1.05);
+}
+
+/* Framed Wall Posters ("WHO'S THIS GUY?" & "Let's connect.exe") */
+html[data-theme="dark"] .hero-frame-hanger {
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.7));
+}
+
+html[data-theme="dark"] .hero-frame-wire-svg line,
+html[data-theme="dark"] .hero-frame-wire-svg polyline,
+html[data-theme="dark"] .hero-frame-wire-svg path {
+  stroke: #c99746;
+}
+
+html[data-theme="dark"] .hero-frame-wire-svg circle {
+  fill: #e0ad56;
+  stroke: #2a1808;
+}
+
+html[data-theme="dark"] .hero-wood-frame {
+  background: linear-gradient(145deg, #6d411c 0%, #4d2c10 48%, #341d0a 100%);
+  border-color: #211206;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 210, 145, 0.28),
+    0 18px 36px rgba(0, 0, 0, 0.65);
+}
+
+html[data-theme="dark"] .hero-frame-matting {
+  background: #1d140c;
+  border-color: rgba(216, 163, 73, 0.3);
+}
+
+html[data-theme="dark"] .hero-poster-card {
+  background: linear-gradient(180deg, #151922 0%, #0e1218 100%);
+  color: #f3ead8;
+  border-color: #d8a349;
+}
+
+html[data-theme="dark"] .hero-poster-border-svg {
+  color: #d8a349;
+}
+
+html[data-theme="dark"] .hero-poster__title {
+  color: #f6eedc;
+}
+
+html[data-theme="dark"] .hero-poster__title-accent {
+  color: #eab95b;
+}
+
+html[data-theme="dark"] .hero-poster__subtitle {
+  color: #d4cbb9;
+}
+
+html[data-theme="dark"] .hero-poster__footer {
+  color: #b7ab94;
+}
+
+html[data-theme="dark"] .hero-poster__flourish {
+  color: #d8a349;
+}
+
+html[data-theme="dark"] .hero-poster__summary {
+  color: #e6dcc8;
+}
+
+html[data-theme="dark"] .hero-portal-btn {
+  background: rgba(28, 34, 45, 0.65);
+  border-color: rgba(216, 163, 73, 0.25);
+}
+
+html[data-theme="dark"] .hero-portal-btn:hover,
+html[data-theme="dark"] .hero-portal-btn:focus-visible {
+  background: rgba(54, 42, 22, 0.85);
+  border-color: #f0c46c;
+}
+
+html[data-theme="dark"] .hero-portal-btn__label {
+  color: #f4d799;
+}
+
+html[data-theme="dark"] .hero-contact-link-row {
+  background: linear-gradient(180deg, #1a202b 0%, #12161e 100%);
+  border-color: #b88735;
+  color: #f6eedc;
+  box-shadow: inset 0 0 0 1px rgba(242, 200, 116, 0.14);
+}
+
+html[data-theme="dark"] .hero-contact-link-row:hover,
+html[data-theme="dark"] .hero-contact-link-row:focus-visible {
+  background: linear-gradient(180deg, #272219 0%, #1a1610 100%);
+  border-color: #f2c977;
+}
+
+html[data-theme="dark"] .hero-contact-link-row__label {
+  color: #f6eedc;
+}
+
+html[data-theme="dark"] .hero-contact-link-row__ext {
+  color: #e7bc69;
+}
+
+/* Desk Pill Plaque CTA ("HALL OF FAME ->") */
+html[data-theme="dark"] .hero-scroll-sign.scroll-sign {
+  background: linear-gradient(180deg, #211d17 0%, #12100d 100%);
+  border-color: #d8a349;
+  color: #f7deb0;
+  box-shadow:
+    inset 0 0 0 1px rgba(242, 200, 116, 0.32),
+    0 8px 22px rgba(0, 0, 0, 0.72),
+    0 0 18px rgba(216, 163, 73, 0.22);
+}
+
+html[data-theme="dark"] .hero-scroll-sign.scroll-sign:hover,
+html[data-theme="dark"] .hero-scroll-sign.scroll-sign:focus-visible {
+  background: linear-gradient(180deg, #332918 0%, #1d170d 100%);
+  border-color: #f6d388;
+  color: #fff3d2;
+}
+
+html[data-theme="dark"] .hero-scroll-sign__icon {
+  color: #f0c46c;
+}
+
+/* =============================================================================
+   Phase 2: Starry Night Balconies & Archive / Trophy Modals
+   ============================================================================= */
+
+html[data-theme="dark"] .balcony {
+  background-color: #0e1422 !important;
+  background-image: url('/assets/background-demo/balcony-dark.jpg') !important;
+}
+
+html[data-theme="dark"] .balcony-back-btn {
+  border-color: #d8a349;
+  background: linear-gradient(180deg, #222631 0%, #131720 100%);
+  color: #f6e0b3;
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.55),
+    inset 0 0 0 1px rgba(242, 200, 116, 0.25);
+}
+
+html[data-theme="dark"] .balcony-back-btn:hover {
+  background: linear-gradient(180deg, #31291c 0%, #1c1710 100%);
+  color: #fff2cf;
+  box-shadow: 0 4px 14px rgba(216, 163, 73, 0.28);
+}
+
+html[data-theme="dark"] .balcony__sign {
+  border-color: #d8a349;
+  background: linear-gradient(180deg, #2c241b 0%, #181410 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(242, 200, 116, 0.35),
+    0 10px 24px rgba(0, 0, 0, 0.65);
+}
+
+html[data-theme="dark"] .balcony__sign::before,
+html[data-theme="dark"] .balcony__sign::after {
+  background: #d8a349;
+}
+
+html[data-theme="dark"] .balcony-sign-sub {
+  color: #cfa968;
+}
+
+html[data-theme="dark"] .balcony-sign-title {
+  color: #f7e6c4;
+}
+
+html[data-theme="dark"] .filter-tab {
+  border-color: #b88735;
+  background: rgba(20, 25, 36, 0.9);
+  color: #f1e3c8;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.45);
+}
+
+html[data-theme="dark"] .filter-tab:hover {
+  background: rgba(45, 36, 22, 0.95);
+  border-color: #f0c46c;
+}
+
+html[data-theme="dark"] .filter-tab--active {
+  background: linear-gradient(180deg, #4a3516 0%, #2d200c 100%) !important;
+  border-color: #f3c872 !important;
+  color: #fff0c7 !important;
+  box-shadow:
+    0 0 0 2px rgba(240, 196, 108, 0.55),
+    0 6px 14px rgba(0, 0, 0, 0.55) !important;
+}
+
+html[data-theme="dark"] .balcony-refresh-btn {
+  border-color: #d8a349;
+  background: linear-gradient(180deg, #3c2b17 0%, #24190d 100%);
+  color: #f5dfb0;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.45);
+}
+
+html[data-theme="dark"] .balcony-refresh-btn:hover {
+  background: linear-gradient(180deg, #4d371e 0%, #312312 100%);
+}
+
+html[data-theme="dark"] .balcony-status-badge {
+  background: rgba(18, 23, 33, 0.92);
+  border-color: #d8a349;
+  color: #f4e6ca;
+}
+
+html[data-theme="dark"] .balcony-status-badge--error {
+  border-color: #e57373;
+  color: #ffcdd2;
+}
+
+html[data-theme="dark"] .balcony-retry-btn {
+  border-color: #d8a349;
+  background: #222631;
+  color: #f7e6c4;
+}
+
+html[data-theme="dark"] .svg--clothesline {
+  stroke: #cfa255;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.65));
+}
+
+html[data-theme="dark"] .paper-clothespin,
+html[data-theme="dark"] .pin-prong {
+  background: #b67a3e;
+  border-color: #36200b;
+}
+
+html[data-theme="dark"] .paper {
+  background: linear-gradient(180deg, #f5e5c6 0%, #e7cf9f 100%);
+  border-color: #5b3c1b;
+  box-shadow:
+    0 12px 24px rgba(0, 0, 0, 0.55),
+    0 0 18px rgba(255, 200, 108, 0.16);
+}
+
+html[data-theme="dark"] .paper--selected {
+  background: linear-gradient(180deg, #fdf1d8 0%, #f1dab0 100%) !important;
+  box-shadow:
+    0 0 0 3px #f0be5b,
+    0 0 28px rgba(255, 198, 92, 0.55),
+    0 14px 28px rgba(0, 0, 0, 0.65) !important;
+}
+
+html[data-theme="dark"] .paper__heading,
+html[data-theme="dark"] .paper__kind-badge,
+html[data-theme="dark"] .paper__desc {
+  color: #2c1e10;
+}
+
+html[data-theme="dark"] .paper__thumb {
+  background: #ebd3a6;
+  border-color: rgba(74, 46, 16, 0.4);
+}
+
+html[data-theme="dark"] .paper-diagram {
+  background: repeating-linear-gradient(0deg, transparent 0 12px, rgba(64, 40, 14, 0.08) 13px 14px), #f2dfc0;
+}
+
+html[data-theme="dark"] .paper-diagram--active {
+  background: repeating-linear-gradient(0deg, transparent 0 12px, rgba(64, 40, 14, 0.07) 13px 14px), #faeccb;
+}
+
+html[data-theme="dark"] .diagram-sketch-lines .line {
+  background: #4b3116;
+}
+
+html[data-theme="dark"] .diagram-tag {
+  color: #2c1e10;
+  border-color: rgba(74, 46, 16, 0.45);
+  background: rgba(250, 238, 212, 0.9);
+}
+
+html[data-theme="dark"] .wire-page-btn {
+  border-color: #d8a349;
+  background: linear-gradient(180deg, #212633 0%, #141822 100%);
+  color: #f5dfb0;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+}
+
+html[data-theme="dark"] .wire-page-btn:hover:not(:disabled) {
+  background: linear-gradient(180deg, #322b1e 0%, #1d1810 100%);
+}
+
+html[data-theme="dark"] .wire-page-indicator {
+  border-color: #d8a349;
+  background: rgba(18, 22, 32, 0.88);
+  color: #f5dfb0;
+}
+
+html[data-theme="dark"] .balcony__plaque-footer {
+  border-color: #d8a349;
+  background: linear-gradient(180deg, #2a2117 0%, #16120c 100%);
+  color: #f3dfb7;
+  box-shadow:
+    inset 0 0 0 1px rgba(242, 200, 116, 0.25),
+    0 8px 20px rgba(0, 0, 0, 0.65);
+}
+
+/* Archive Document DetailModal & Hero ID Modal & Trophy Modal */
+html[data-theme="dark"] .modal-backdrop {
+  background: rgba(6, 9, 14, 0.78);
+  backdrop-filter: blur(4px);
+}
+
+html[data-theme="dark"] .detail-modal {
+  border: 5px double #d8a349 !important;
+  background: linear-gradient(180deg, #161b24 0%, #0f131b 100%) !important;
+  box-shadow:
+    inset 0 0 0 1px rgba(242, 200, 116, 0.28),
+    0 22px 48px rgba(0, 0, 0, 0.78) !important;
+  color: #f3ead8;
+}
+
+html[data-theme="dark"] .detail-modal__tape {
+  background: rgba(74, 121, 165, 0.88);
+  border-color: rgba(216, 163, 73, 0.45);
+}
+
+html[data-theme="dark"] .detail-modal__close {
+  border-color: #d8a349 !important;
+  background: linear-gradient(180deg, #2c2419 0%, #19140e 100%) !important;
+  color: #f7deb0 !important;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.5) !important;
+}
+
+html[data-theme="dark"] .detail-modal__close:hover {
+  background: linear-gradient(180deg, #423320 0%, #271e12 100%) !important;
+}
+
+html[data-theme="dark"] .detail-modal__type-badge {
+  color: #f6eedc;
+}
+
+html[data-theme="dark"] .detail-modal__eyebrow-tag {
+  border-color: #8f6b32;
+  background: #eedab2;
+  color: #24190e;
+}
+
+html[data-theme="dark"] .detail-modal__title {
+  border-color: #d8a349 !important;
+  background: linear-gradient(180deg, #56391b 0%, #31200f 100%) !important;
+  color: #fcf1d8 !important;
+  box-shadow:
+    inset 0 0 0 1px rgba(242, 200, 116, 0.28),
+    0 6px 14px rgba(0, 0, 0, 0.5) !important;
+}
+
+html[data-theme="dark"] .detail-modal__body {
+  color: #e7decb !important;
+}
+
+html[data-theme="dark"] .detail-modal__media {
+  border-color: #d8a349 !important;
+  background: #0b0e14 !important;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.65) !important;
+}
+
+html[data-theme="dark"] .detail-modal__media-link {
+  color: #f3c872;
+}
+
+html[data-theme="dark"] .detail-modal__media-link:hover {
+  color: #ffe39f;
+}
+
+html[data-theme="dark"] .detail-modal__verified-note {
+  border-color: #66bb6a;
+  background: rgba(46, 125, 50, 0.16);
+  color: #b9f6ca;
+}
+
+html[data-theme="dark"] .verified-icon {
+  color: #81c784;
+}
+
+html[data-theme="dark"] .detail-modal__section-title {
+  color: #f4d799 !important;
+}
+
+html[data-theme="dark"] .tech-pill {
+  border-color: #d8a349;
+  background: linear-gradient(180deg, #1b212d 0%, #121720 100%);
+  color: #f6e7c6;
+  box-shadow:
+    inset 0 0 0 1px rgba(242, 200, 116, 0.18),
+    0 3px 8px rgba(0, 0, 0, 0.45);
+}
+
+html[data-theme="dark"] .modal-action {
+  border-color: #d8a349 !important;
+  background: linear-gradient(180deg, #4b3519 0%, #2d1f0d 100%) !important;
+  color: #fff0c7 !important;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.55) !important;
+}
+
+html[data-theme="dark"] .modal-action:hover {
+  background: linear-gradient(180deg, #624621 0%, #3d2a12 100%) !important;
+}
+
+/* Trophy Modal Dark Styling */
+html[data-theme="dark"] .trophy-icon-wrapper {
+  border-color: #d8a349;
+  background: radial-gradient(circle, #5e4219 0%, #2b1d0a 100%);
+  box-shadow:
+    0 0 0 5px rgba(216, 163, 73, 0.25),
+    0 8px 18px rgba(0, 0, 0, 0.6);
+}
+
+html[data-theme="dark"] .trophy-gold-icon {
+  color: #f7cf73;
+}
+
+html[data-theme="dark"] .trophy-modal__eyebrow {
+  color: #cfa968;
+}
+
+html[data-theme="dark"] .trophy-modal__title,
+html[data-theme="dark"] .detail-modal h2 {
+  border: 2px solid #d8a349 !important;
+  background: linear-gradient(180deg, #56391b 0%, #31200f 100%) !important;
+  color: #fcf1d8 !important;
+  box-shadow:
+    inset 0 0 0 1px rgba(242, 200, 116, 0.28),
+    0 6px 14px rgba(0, 0, 0, 0.5) !important;
+}
+
+html[data-theme="dark"] .trophy-modal__subtitle {
+  color: #d4cbb9;
+}
+
+html[data-theme="dark"] .trophy-card {
+  background: linear-gradient(180deg, #1a202b 0%, #12161f 100%);
+  border-color: #b88735;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.5);
+}
+
+html[data-theme="dark"] .trophy-card__title {
+  color: #f6eedc;
+}
+
+html[data-theme="dark"] .trophy-card__badge {
+  color: #81c784;
+}
+
+html[data-theme="dark"] .trophy-card__desc {
+  color: #cec5b3;
+}
+
+/* =============================================================================
+   Phase 3: Midnight Navy & Gold Museum Hall of Fame Gallery
+   ============================================================================= */
+
+html[data-theme="dark"] .hof-overlay,
+html[data-theme="dark"] .floor--hall-of-fame {
+  background-color: #0e1726 !important;
+  background-image: url('/assets/background-demo/hall-of-fame-gallery-dark.jpg') !important;
+  border-bottom-color: rgba(216, 163, 73, 0.35);
+}
+
+html[data-theme="dark"] .hof-overlay .hof-overlay__back {
+  border-color: #d8a349;
+  background: linear-gradient(180deg, #212633 0%, #121620 100%);
+  color: #f5dfb0;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.65);
+}
+
+html[data-theme="dark"] .hof-overlay .hof-overlay__back:hover {
+  background: linear-gradient(180deg, #322a1b 0%, #1d170e 100%);
+  color: #fff2cf;
+}
+
+html[data-theme="dark"] .hof-plaque-board {
+  background: linear-gradient(180deg, #19212f 0%, #0f1520 100%);
+  border-color: #d8a349;
+  box-shadow:
+    inset 0 0 0 2px rgba(242, 200, 116, 0.4),
+    0 10px 26px rgba(0, 0, 0, 0.65);
+}
+
+html[data-theme="dark"] .hof-plaque-eyebrow {
+  color: #d8b571;
+}
+
+html[data-theme="dark"] .floor--hall-of-fame .floor__label--museum h2 {
+  color: #f5cd79;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
+}
+
+html[data-theme="dark"] .hof-plaque-subtitle {
+  color: #efe4cf;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+}
+
+html[data-theme="dark"] .hof-sub-dash {
+  background: #d8a349;
+}
+
+html[data-theme="dark"] .frame-wood-outer {
+  border-color: #9e6b2d;
+  box-shadow:
+    inset 0 0 0 1px rgba(242, 200, 116, 0.25),
+    0 12px 26px rgba(0, 0, 0, 0.65);
+}
+
+html[data-theme="dark"] .frame-ribbon {
+  border-color: #8c6025;
+  background: linear-gradient(180deg, #f3e0b5 0%, #dfc084 100%);
+  color: #2a1806;
+}
+
+html[data-theme="dark"] .frame__label {
+  color: #f7efe0;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+}
+
+html[data-theme="dark"] .frame__sub {
+  color: #d4c6ae;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+}
+
+html[data-theme="dark"] .hof-side-arrow {
+  border-color: #d8a349;
+  background: linear-gradient(180deg, #1f2533 0%, #121620 100%);
+  color: #f4cb77;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.65);
+}
+
+html[data-theme="dark"] .hof-side-arrow:hover:not(:disabled),
+html[data-theme="dark"] .hof-side-arrow:focus-visible:not(:disabled) {
+  background: linear-gradient(180deg, #352b1b 0%, #20190f 100%);
+  color: #fff2cf;
+  border-color: #f6d388;
+}
+
+html[data-theme="dark"] .hof-page-pill {
+  border-color: #d8a349;
+  background: rgba(16, 21, 32, 0.94);
+  color: #f5dfb0;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.65);
+}
+
+html[data-theme="dark"] .hof-page-pill__btn {
+  border-color: #b88735;
+  background: #1b2230;
+  color: #f6e7c6;
+}
+
+html[data-theme="dark"] .hof-page-pill__btn:hover:not(:disabled) {
+  background: #332919;
+  border-color: #f2c977;
+}
+
+html[data-theme="dark"] .hof-page-pill__status {
+  color: #f4cb77;
+}
