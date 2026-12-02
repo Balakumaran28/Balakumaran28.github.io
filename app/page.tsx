@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useMemo, useState } from "react";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, ChevronLeft, ChevronRight } from "lucide-react";
 import type {
   FrameEntry,
   ModalPayload,
@@ -46,6 +46,8 @@ export default function HomePage() {
   const [repoStatus, setRepoStatus] = useState<RepoFetchStatus>("idle");
   const [repoError, setRepoError] = useState("");
   const [projectCategory, setProjectCategory] = useState<string>("all");
+  const [hofPage, setHofPage] = useState<0 | 1>(0);
+  const [hofDir, setHofDir] = useState<"next" | "prev">("next");
 
   // Sound toggle handler
   const handleToggleSound = (enabled: boolean) => {
@@ -66,7 +68,7 @@ export default function HomePage() {
     };
   }, [view, modal, trophyOpen]);
 
-  // Hierarchical Escape key listener
+  // Hierarchical Escape + Hall of Fame Left/Right Arrow listener
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
@@ -83,11 +85,21 @@ export default function HomePage() {
           sound.playClick();
           setMenuOpen(false);
         }
+      } else if (view === "hall-of-fame" && !modal && !trophyOpen) {
+        if (event.key === "ArrowRight" && hofPage === 0) {
+          sound.playPaperRustle();
+          setHofDir("next");
+          setHofPage(1);
+        } else if (event.key === "ArrowLeft" && hofPage === 1) {
+          sound.playPaperRustle();
+          setHofDir("prev");
+          setHofPage(0);
+        }
       }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [view, modal, trophyOpen, menuOpen]);
+  }, [view, modal, trophyOpen, menuOpen, hofPage]);
 
   // Fetch GitHub repos on opening projects balcony
   useEffect(() => {
@@ -141,9 +153,20 @@ export default function HomePage() {
   const openView = (next: Exclude<ViewId, null>) => {
     sound.playDoorKnock();
     if (next === "projects" && repoStatus === "idle") setRepoStatus("loading");
+    if (next === "hall-of-fame") {
+      setHofPage(0);
+      setHofDir("next");
+    }
     setView(next);
     setSelectedPaper(null);
     setMenuOpen(false);
+  };
+
+  const switchHofPage = (target: 0 | 1) => {
+    if (target === hofPage) return;
+    sound.playPaperRustle();
+    setHofDir(target > hofPage ? "next" : "prev");
+    setHofPage(target);
   };
 
   const closeView = () => {
@@ -329,6 +352,28 @@ export default function HomePage() {
     });
   };
 
+  const hallOfFamePages = useMemo(
+    () => [
+      {
+        id: "competitions",
+        eyebrow: "01 / 02 • Hall of Fame",
+        copy: "Tournament victories, hackathon championships, and recognitions",
+        entries: hallOfFameFloor3,
+        verifiedLabel: "Verified Certificate",
+      },
+      {
+        id: "awards",
+        eyebrow: "02 / 02 • Hall of Fame",
+        copy: "Special recognitions, global programming ranks, and merit distinctions",
+        entries: hallOfFameFloor4,
+        verifiedLabel: "Verified Plaque & Certificate",
+      },
+    ],
+    [hallOfFameFloor3, hallOfFameFloor4]
+  );
+
+  const activeHof = hallOfFamePages[hofPage];
+
   return (
     <main className="sketch-page">
       {/* Accessibility: Skip to Main Content Link */}
@@ -370,7 +415,7 @@ export default function HomePage() {
         />
       </div>
 
-      {/* Hall of Fame Gallery Overlay (Opened from Desk "Hall of Fame" Button / Trophy / Menu) */}
+      {/* Single-Room Interactive Hall of Fame Gallery Overlay */}
       {view === "hall-of-fame" && (
         <div
           className="hof-overlay"
@@ -388,42 +433,73 @@ export default function HomePage() {
             <span>Return to Landing</span>
           </button>
 
-          {/* Floor 01: Hall of Fame (Part 1 - Tournaments & Hackathons) */}
-          <section className="floor floor--hall-of-fame" id="competitions-floor">
+          <section
+            className="floor floor--hall-of-fame floor--hall-of-fame-single"
+            id="competitions-floor"
+          >
             <FloorLabel
-              eyebrow="01 / Hall of Fame"
+              eyebrow={activeHof.eyebrow}
               title="Hall of Fame"
-              copy="Tournament victories, hackathon championships, and recognitions"
+              copy={activeHof.copy}
               variant="museum"
             />
-            <Frames
-              entries={hallOfFameFloor3}
-              onOpen={(entry) => openHallOfFameEntry(entry, "Verified Certificate")}
-            />
-          </section>
 
-          {/* Floor 02: Hall of Fame (Part 2 - Honors, Awards & Premier Challenges) */}
-          <section className="floor floor--hall-of-fame floor--hall-of-fame-end" id="awards-floor">
-            <FloorLabel
-              eyebrow="02 / Hall of Fame"
-              title="Hall of Fame"
-              copy="Special recognitions, global programming ranks, and merit distinctions"
-              variant="museum"
-            />
-            <Frames
-              entries={hallOfFameFloor4}
-              onOpen={(entry) => openHallOfFameEntry(entry, "Verified Plaque & Certificate")}
-            />
-            <div className="hof-return-wrap">
-              <button
-                type="button"
-                className="return-to-top-btn"
-                onClick={closeView}
-                aria-label="Return to Landing Room"
-              >
-                <ArrowLeft size={16} className="return-arrow-icon" aria-hidden="true" />
-                <span className="return-text">RETURN TO LANDING</span>
-              </button>
+            {/* Animated Content Stage — Museum Room Stays Anchored, Only Contents Slide */}
+            <div key={hofPage} className={`hof-stage-content is-${hofDir}`}>
+              <Frames
+                entries={activeHof.entries}
+                onOpen={(entry) => openHallOfFameEntry(entry, activeHof.verifiedLabel)}
+              />
+            </div>
+
+            {/* Side Pilaster Prev / Next Gallery Arrows */}
+            <button
+              type="button"
+              className="hof-side-arrow hof-side-arrow--prev"
+              onClick={() => switchHofPage(0)}
+              disabled={hofPage === 0}
+              aria-label="Previous Hall of Fame exhibits"
+              title="Previous exhibits (01 / 02)"
+            >
+              <ChevronLeft size={26} aria-hidden="true" />
+            </button>
+
+            <button
+              type="button"
+              className="hof-side-arrow hof-side-arrow--next"
+              onClick={() => switchHofPage(1)}
+              disabled={hofPage === 1}
+              aria-label="Next Hall of Fame exhibits"
+              title="Next exhibits (02 / 02)"
+            >
+              <ChevronRight size={26} aria-hidden="true" />
+            </button>
+
+            {/* Bottom Page Switcher Bar & Return to Landing */}
+            <div className="hof-controls-footer">
+              <div className="hof-page-pill" role="group" aria-label="Hall of Fame page controls">
+                <button
+                  type="button"
+                  className="hof-page-pill__btn"
+                  onClick={() => switchHofPage(0)}
+                  disabled={hofPage === 0}
+                  aria-label="Go to Hall of Fame page 1"
+                >
+                  <ChevronLeft size={16} aria-hidden="true" />
+                </button>
+                <span className="hof-page-pill__status">
+                  0{hofPage + 1} / 0{hallOfFamePages.length}
+                </span>
+                <button
+                  type="button"
+                  className="hof-page-pill__btn"
+                  onClick={() => switchHofPage(1)}
+                  disabled={hofPage === 1}
+                  aria-label="Go to Hall of Fame page 2"
+                >
+                  <ChevronRight size={16} aria-hidden="true" />
+                </button>
+              </div>
             </div>
           </section>
         </div>

@@ -5317,14 +5317,19 @@ a {
   overflow-y: auto;
   overflow-x: hidden;
   background: var(--scene);
-  animation: balconyFadeIn 0.25s ease both;
+  animation: hofFadeIn 0.25s ease;
 }
 
-.hof-overlay__back {
+@keyframes hofFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.hof-overlay .hof-overlay__back {
   position: fixed !important;
   top: 20px;
   left: 24px;
-  z-index: 70;
+  z-index: 75;
 }
 
 .scroll-sign__arrow {
@@ -6733,12 +6738,158 @@ a {
   }
 }
 
+/* Content-Only Cross-Slide Animation inside Single Hall of Fame Room */
+.hof-stage-content {
+  width: 100%;
+  position: relative;
+  z-index: 5;
+}
+
+.hof-stage-content.is-next {
+  animation: hofSlideFromRight 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hof-stage-content.is-prev {
+  animation: hofSlideFromLeft 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes hofSlideFromRight {
+  from {
+    opacity: 0;
+    transform: translateX(34px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes hofSlideFromLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-34px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Tactile Brass & Parchment Side Pilaster Navigation Arrows */
+.hof-side-arrow {
+  position: fixed;
+  top: 50%;
+  transform: translateY(-50%);
+  width: clamp(44px, 3.6vw, 56px);
+  height: clamp(44px, 3.6vw, 56px);
+  border-radius: 50%;
+  border: 2px solid #6e481a;
+  background: linear-gradient(180deg, #fcf4e1 0%, #ead3a6 100%);
+  color: #3d240f;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  z-index: 65;
+  box-shadow:
+    inset 0 0 0 2px #d8b267,
+    0 6px 16px rgba(42, 22, 8, 0.28);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, opacity 0.2s ease, filter 0.2s ease;
+}
+
+.hof-side-arrow--prev {
+  left: clamp(16px, 18.2vw, 390px);
+}
+
+.hof-side-arrow--next {
+  right: clamp(16px, 18.2vw, 390px);
+}
+
+.hof-side-arrow:hover:not(:disabled),
+.hof-side-arrow:focus-visible:not(:disabled) {
+  transform: translateY(-50%) scale(1.1);
+  filter: brightness(1.04);
+  box-shadow:
+    inset 0 0 0 2px #ebc67a,
+    0 10px 22px rgba(42, 22, 8, 0.36);
+  outline: 2px dashed var(--green);
+  outline-offset: 3px;
+}
+
+.hof-side-arrow:active:not(:disabled) {
+  transform: translateY(-50%) scale(0.95);
+}
+
+.hof-side-arrow:disabled {
+  opacity: 0.28;
+  cursor: default;
+  box-shadow: inset 0 0 0 1.5px rgba(216, 178, 103, 0.5);
+}
+
+/* Bottom Page Indicator & Fallback Switcher over Rug */
+.hof-controls-footer {
+  position: relative;
+  z-index: 12;
+  display: flex;
+  justify-content: center;
+  margin-top: clamp(14px, 2.2vh, 26px);
+}
+
+.hof-page-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 12px;
+  background: linear-gradient(180deg, #faf2df 0%, #ead5ac 100%);
+  border: 2px solid #724b1c;
+  border-radius: 999px;
+  box-shadow:
+    inset 0 0 0 1.5px #d7b268,
+    0 4px 12px rgba(42, 22, 8, 0.22);
+}
+
+.hof-page-pill__btn {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1.5px solid #8c6025;
+  background: #fdf8eb;
+  color: #3d240f;
+  cursor: pointer;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.hof-page-pill__btn:hover:not(:disabled) {
+  background: #f2dfb7;
+  transform: scale(1.08);
+}
+
+.hof-page-pill__btn:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.hof-page-pill__status {
+  font-family: 'Lora', 'Georgia', serif;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  color: #3b2310;
+  min-width: 58px;
+  text-align: center;
+}
+
 /* Responsive Frames Breakpoints */
 @media (max-width: 959px) {
+  .hof-side-arrow {
+    display: none;
+  }
+
   .floor--hall-of-fame {
-    min-height: auto !important;
+    min-height: 100svh !important;
     padding-top: 76px !important;
-    padding-bottom: 80px !important;
+    padding-bottom: 48px !important;
     background-size: cover !important;
     background-position: center top !important;
   }
