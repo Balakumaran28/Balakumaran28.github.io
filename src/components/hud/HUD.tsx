@@ -20,7 +20,7 @@ export function HUD({
 }: HUDProps) {
   return (
     <header className="hud" aria-label="Portfolio controls">
-      <div className="hud__logo">BSS / 2026</div>
+      <div aria-hidden="true" />
       <div className="hud__actions">
         <button
           className="hud__button"

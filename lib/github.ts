@@ -11,7 +11,7 @@ export interface GitHubRepo {
   homepage: string | null;
 }
 
-export type RepoCategory = "all" | "ai" | "backend" | "systems" | "tools";
+export type RepoCategory = "all" | "ai" | "backend" | "systems" | "competitive" | "tools";
 
 export interface RateLimitInfo {
   remaining: number;
@@ -21,7 +21,7 @@ export interface RateLimitInfo {
 
 const API_URL =
   "https://api.github.com/users/Balakumaran28/repos?type=public&sort=updated&direction=desc&per_page=100";
-const CACHE_KEY = "balakumaran-github-repos-v2";
+const CACHE_KEY = "balakumaran-github-repos-v4";
 const CACHE_TTL = 10 * 60 * 1000;
 
 // Configurable allowlist of featured projects to display first
@@ -33,6 +33,8 @@ export const FEATURED_REPOS = [
   "Personalized_Wellness_System",
   "Expense_Manager",
   "DSA",
+  "HackerRank",
+  "hackerank1",
   "Kone-PROJECT",
 ];
 
@@ -142,13 +144,54 @@ export const FALLBACK_REPOS: GitHubRepo[] = [
     updated_at: "2026-09-30T17:40:00Z",
     homepage: null,
   },
+  {
+    id: 109,
+    name: "DSA",
+    full_name: "Balakumaran28/DSA",
+    html_url: "https://github.com/Balakumaran28/DSA",
+    description:
+      "Data structures and algorithms problem solutions, patterns, and algorithmic implementations.",
+    language: "Java",
+    topics: ["dsa", "algorithms", "competitive-programming"],
+    stargazers_count: 2,
+    updated_at: "2026-09-20T12:00:00Z",
+    homepage: null,
+  },
+  {
+    id: 110,
+    name: "HackerRank",
+    full_name: "Balakumaran28/HackerRank",
+    html_url: "https://github.com/Balakumaran28/HackerRank",
+    description:
+      "Competitive coding and algorithmic problem-solving practice solutions from HackerRank challenges.",
+    language: "Java",
+    topics: ["hackerrank", "competitive-programming", "problem-solving"],
+    stargazers_count: 2,
+    updated_at: "2026-09-15T12:00:00Z",
+    homepage: null,
+  },
 ];
 
 /**
  * Classify repository into one of the key architectural categories
  */
 export function getRepoCategory(repo: GitHubRepo): RepoCategory {
+  const nameLower = repo.name.toLowerCase();
   const text = `${repo.name} ${repo.description || ""} ${(repo.topics || []).join(" ")} ${repo.language || ""}`.toLowerCase();
+
+  if (
+    nameLower.includes("dsa") ||
+    nameLower.includes("hackerrank") ||
+    nameLower.includes("hackerank") ||
+    nameLower.includes("hacker_rank") ||
+    nameLower.includes("hacker-rank") ||
+    nameLower.includes("leetcode") ||
+    nameLower.includes("codechef") ||
+    nameLower.includes("codeforces") ||
+    text.includes("competitive")
+  ) {
+    return "competitive";
+  }
   
   if (
     text.includes("ai") ||

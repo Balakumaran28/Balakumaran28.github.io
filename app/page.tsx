@@ -118,7 +118,7 @@ export default function HomePage() {
   };
 
   const projectCategories = useMemo(() => {
-    const counts = { all: repos.length, ai: 0, backend: 0, systems: 0, tools: 0 };
+    const counts = { all: repos.length, ai: 0, backend: 0, systems: 0, competitive: 0, tools: 0 };
     repos.forEach((r) => {
       const cat = getRepoCategory(r);
       counts[cat] = (counts[cat] || 0) + 1;
@@ -128,6 +128,7 @@ export default function HomePage() {
       { id: "ai", label: "AI & Vision", count: counts.ai },
       { id: "backend", label: "Backend", count: counts.backend },
       { id: "systems", label: "Systems & Security", count: counts.systems },
+      { id: "competitive", label: "Competitive Coding", count: counts.competitive },
       { id: "tools", label: "Tools", count: counts.tools },
     ].filter((c) => c.id === "all" || c.count > 0);
   }, [repos]);
