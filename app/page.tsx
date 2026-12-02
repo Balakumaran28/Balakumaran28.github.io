@@ -19,27 +19,19 @@ import ieee from "../src/data/ieee.json";
 // Modular Component Architecture
 import {
   HUD,
-  MenuPanel,
   FloorLabel,
   HeroFloor,
   Frames,
   Balcony,
   DetailModal,
-  TrophyModal,
 } from "../src/components";
 import { sound } from "../src/lib/audio";
 
 const asset = (path: string) => `/${path.replace(/^\//, "")}`;
 
-function scrollToId(id: string) {
-  document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
-}
-
 export default function HomePage() {
   const [view, setView] = useState<ViewId>(null);
-  const [menuOpen, setMenuOpen] = useState(false);
   const [soundOn, setSoundOn] = useState(false);
-  const [trophyOpen, setTrophyOpen] = useState(false);
   const [selectedPaper, setSelectedPaper] = useState<string | null>(null);
   const [modal, setModal] = useState<ModalPayload | null>(null);
   const [repos, setRepos] = useState<GitHubRepo[]>([]);
@@ -64,15 +56,15 @@ export default function HomePage() {
     document.documentElement.dataset.theme = darkTheme ? "dark" : "light";
   }, [darkTheme]);
 
-  // Lock body scroll when a modal, trophy drawer, or room overlay is active
+  // Lock body scroll when a modal or room overlay is active
   useEffect(() => {
-    if (!view && !modal && !trophyOpen) return;
+    if (!view && !modal) return;
     const previous = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     return () => {
       document.body.style.overflow = previous;
     };
-  }, [view, modal, trophyOpen]);
+  }, [view, modal]);
 
   // Hierarchical Escape + Hall of Fame Left/Right Arrow listener
   useEffect(() => {
@@ -81,17 +73,11 @@ export default function HomePage() {
         if (modal) {
           sound.playClick();
           setModal(null);
-        } else if (trophyOpen) {
-          sound.playClick();
-          setTrophyOpen(false);
         } else if (view) {
           sound.playClick();
           setView(null);
-        } else if (menuOpen) {
-          sound.playClick();
-          setMenuOpen(false);
         }
-      } else if (view === "hall-of-fame" && !modal && !trophyOpen) {
+      } else if (view === "hall-of-fame" && !modal) {
         if (event.key === "ArrowRight" && hofPage === 0) {
           sound.playPaperRustle();
           setHofDir("next");
@@ -105,7 +91,7 @@ export default function HomePage() {
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [view, modal, trophyOpen, menuOpen, hofPage]);
+  }, [view, modal, hofPage]);
 
   // Fetch GitHub repos on opening projects balcony
   useEffect(() => {
@@ -165,7 +151,6 @@ export default function HomePage() {
     }
     setView(next);
     setSelectedPaper(null);
-    setMenuOpen(false);
   };
 
   const switchHofPage = (target: 0 | 1) => {
@@ -189,11 +174,6 @@ export default function HomePage() {
   const closeModal = () => {
     sound.playClick();
     setModal(null);
-  };
-
-  const handleTrophyClick = () => {
-    sound.playTrophyChime();
-    setTrophyOpen(true);
   };
 
   // Floor 03: Hall of Fame (Part 1 - Tournaments & Hackathons)
@@ -389,27 +369,9 @@ export default function HomePage() {
 
       {/* Top Floating HUD Controls */}
       <HUD
-        menuOpen={menuOpen}
-        setMenuOpen={(open) => {
-          sound.playClick();
-          setMenuOpen(open);
-        }}
         soundOn={soundOn}
         setSoundOn={handleToggleSound}
-        onTrophy={handleTrophyClick}
       />
-
-      {/* Slide-out Menu Panel */}
-      {menuOpen && (
-        <MenuPanel
-          onNavigate={(id) => {
-            sound.playClick();
-            setMenuOpen(false);
-            scrollToId(id);
-          }}
-          onOpenView={(next) => openView(next)}
-        />
-      )}
 
       {/* Main Landing Room View */}
       <div className="hallway">
@@ -716,20 +678,6 @@ export default function HomePage() {
 
       {/* Parchment Detail Modal */}
       {modal && <DetailModal content={modal} onClose={closeModal} />}
-
-      {/* Portfolio Achievements & Discoveries Modal */}
-      {trophyOpen && (
-        <TrophyModal
-          onClose={() => {
-            sound.playClick();
-            setTrophyOpen(false);
-          }}
-          onJumpToAwards={() => {
-            setTrophyOpen(false);
-            openView("hall-of-fame");
-          }}
-        />
-      )}
     </main>
   );
 }
