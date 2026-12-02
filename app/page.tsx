@@ -545,8 +545,8 @@ export default function HomePage() {
             image: null,
             description: entry.performance
               ? (entry.performance.cgpa
-                  ? `CGPA: ${entry.performance.cgpa} (${entry.performance.scope})`
-                  : `Score: ${entry.performance.percentage} (${entry.performance.marks})`)
+                ? `CGPA: ${entry.performance.cgpa} (${entry.performance.scope})`
+                : `Score: ${entry.performance.percentage} (${entry.performance.marks})`)
               : (entry.department || "Academic Record"),
             payload: {
               title: entry.degree,
@@ -595,9 +595,9 @@ export default function HomePage() {
               image: entry.certificateAsset ? asset(entry.certificateAsset) : null,
               action: entry.verificationUrl
                 ? {
-                    label: "Verify credential online",
-                    href: entry.verificationUrl,
-                  }
+                  label: "Verify credential online",
+                  href: entry.verificationUrl,
+                }
                 : undefined,
             },
           }))}

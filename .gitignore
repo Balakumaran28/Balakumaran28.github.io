@@ -33,3 +33,7 @@ lerna-debug.log*
 *.sln
 *.sw?
 Thumbs.db
+
+# Local test & screenshot artifacts
+scratch/
+public/*_evidence/

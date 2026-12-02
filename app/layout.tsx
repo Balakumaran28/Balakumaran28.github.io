@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     'RHCSA Certified',
     'Software Engineer',
   ],
-  metadataBase: new URL('http://localhost:3000'),
+  metadataBase: new URL('https://balakumaranss.me'),
   icons: {
     icon: [
       { url: '/favicon.svg', type: 'image/svg+xml' },
