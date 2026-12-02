@@ -91,11 +91,13 @@ a {
   place-items: center;
   width: 44px;
   height: 44px;
-  border: 2px solid var(--ink);
-  background: var(--paper);
-  box-shadow: 3px 3px 0 rgba(34, 34, 34, .2);
+  border: 2px solid #593e25;
+  border-radius: 7px;
+  background: #f6eedc;
+  color: #2f2319;
+  box-shadow: 0 3px 8px rgba(42, 26, 12, 0.18), inset 0 0 0 1px rgba(255, 250, 240, 0.75);
   cursor: pointer;
-  transition: transform .18s ease, background .18s ease
+  transition: transform .18s ease, background .18s ease, box-shadow .18s ease
 }
 
 .hud__button:hover,
@@ -1449,11 +1451,13 @@ a {
   place-items: center;
   width: 44px;
   height: 44px;
-  border: 2px solid var(--ink);
-  background: var(--paper);
-  box-shadow: 3px 3px 0 rgba(34, 34, 34, .2);
+  border: 2px solid #593e25;
+  border-radius: 7px;
+  background: #f6eedc;
+  color: #2f2319;
+  box-shadow: 0 3px 8px rgba(42, 26, 12, 0.18), inset 0 0 0 1px rgba(255, 250, 240, 0.75);
   cursor: pointer;
-  transition: transform .18s ease, background .18s ease
+  transition: transform .18s ease, background .18s ease, box-shadow .18s ease
 }
 
 .hud__button:hover,
@@ -4421,7 +4425,7 @@ a {
    Real hand-drawn landing-room.png artwork, sketch portrait, and paper note.
    ============================================================================= */
 
-/* Floor 00 Scene Backdrop with Clean Artwork from Reference */
+/* Floor 00 Scene Backdrop with Clean Studio Desk Artwork from Reference */
 .floor--hero.floor--hero-gallery {
   position: relative !important;
   min-height: 100svh !important;
@@ -4430,13 +4434,13 @@ a {
   justify-content: center !important;
   align-items: center !important;
   padding: 0 !important;
-  background-color: #ebe4d8 !important;
-  background-image: url('/assets/background-demo/landing-room-hero.jpg') !important;
+  background-color: #f3e8d8 !important;
+  background-image: url('/assets/background-demo/landing-studio-bg.jpg') !important;
   background-size: cover !important;
   background-position: center bottom !important;
   background-repeat: no-repeat !important;
   isolation: isolate;
-  border-bottom: 3px solid rgba(34, 34, 34, 0.4);
+  border-bottom: 3px solid rgba(56, 34, 16, 0.45);
   overflow: hidden !important;
 }
 
@@ -4446,20 +4450,19 @@ a {
   display: none !important;
 }
 
-/* Two-Column Gallery Stage: Left Framed Summary & Right Lanyard ID Card */
 /* Three-Column Gallery Stage: Left Lanyard ID Card | Center About Me + Portals | Right Contact Links */
 .hero-room-stage.hero-room-stage--trio {
   position: relative;
   width: 100%;
-  max-width: 1380px;
+  max-width: 1360px;
   min-height: 100svh;
   margin: 0 auto;
-  padding: 0 clamp(24px, 4vw, 64px) clamp(76px, 9vh, 96px);
+  padding: 0 clamp(68px, 10vw, 150px) clamp(118px, 15.5vh, 155px);
   display: grid;
-  grid-template-columns: clamp(255px, 22vw, 315px) clamp(330px, 28vw, 410px) clamp(240px, 20.5vw, 295px);
+  grid-template-columns: clamp(230px, 20vw, 276px) clamp(316px, 27.5vw, 376px) clamp(232px, 20vw, 274px);
   justify-content: center;
   align-items: start;
-  gap: clamp(22px, 2.8vw, 44px);
+  gap: clamp(18px, 2.2vw, 32px);
   z-index: 2;
 }
 
@@ -4473,7 +4476,7 @@ a {
 
 .hero-frame-hanger {
   width: 100%;
-  height: clamp(30px, 4vh, 42px);
+  height: clamp(26px, 3.4vh, 36px);
   display: flex;
   justify-content: center;
   margin-bottom: -3px;
@@ -4481,54 +4484,54 @@ a {
 }
 
 .hero-frame-wire-svg {
-  width: 72%;
+  width: 68%;
   height: 100%;
   display: block;
   overflow: visible;
-  filter: drop-shadow(2px 3px 3px rgba(34, 24, 14, 0.2));
+  filter: drop-shadow(1px 3px 3px rgba(34, 24, 14, 0.2));
 }
 
-/* Wooden Frame Moulding */
+/* Warm Golden-Oak Wooden Frame Moulding */
 .hero-wood-frame {
   width: 100%;
-  padding: 12px;
+  padding: 11px;
   background: linear-gradient(135deg,
-      #b5895a 0%,
-      #92683e 28%,
-      #a87b4d 55%,
-      #7e5832 82%,
-      #9f7347 100%);
-  border: 2px solid #48331e;
-  border-radius: 2px;
+      #c67c37 0%,
+      #9e5a21 26%,
+      #ba712f 54%,
+      #844615 82%,
+      #ad6728 100%);
+  border: 2px solid #582d0f;
+  border-radius: 3px;
   box-shadow:
-    inset 0 0 0 2px #cfa678,
-    inset 3px 4px 8px rgba(30, 20, 10, 0.25),
-    10px 14px 26px rgba(38, 28, 16, 0.24),
-    3px 4px 0 rgba(56, 40, 24, 0.22);
+    inset 0 0 0 2px #dc9c57,
+    inset 3px 4px 8px rgba(42, 18, 4, 0.24),
+    8px 14px 26px rgba(46, 26, 12, 0.25),
+    2px 4px 0 rgba(70, 38, 16, 0.22);
 }
 
 /* Cream Passe-Partout Matting */
 .hero-frame-matting {
-  background: #ede6d6;
-  padding: clamp(11px, 1.25vw, 16px);
-  border: 1.5px solid #59432b;
+  background: #f5edd9;
+  padding: clamp(9px, 1vw, 13px);
+  border: 1.5px solid #754720;
   box-shadow:
-    inset 2px 3px 6px rgba(40, 30, 18, 0.16),
-    inset -1px -1px 2px rgba(255, 255, 255, 0.6);
+    inset 2px 3px 6px rgba(56, 32, 12, 0.14),
+    inset -1px -1px 2px rgba(255, 255, 255, 0.65);
 }
 
 /* Inner Framed Poster Card */
 .hero-poster-card {
   position: relative;
-  background: #fbf8f0;
-  border: 1px solid #aba08e;
-  padding: clamp(16px, 1.8vw, 24px) clamp(14px, 1.5vw, 22px);
+  background: #fcf8ee;
+  border: 1px solid #c9af83;
+  padding: clamp(14px, 1.55vw, 20px) clamp(13px, 1.35vw, 19px);
   text-align: center;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: clamp(8px, 1vh, 11px);
-  box-shadow: inset 0 0 18px rgba(170, 152, 120, 0.12);
+  gap: clamp(6px, 0.85vh, 9px);
+  box-shadow: inset 0 0 18px rgba(182, 152, 102, 0.1);
 }
 
 .hero-poster-border-svg {
@@ -4544,18 +4547,22 @@ a {
   z-index: 1;
   margin: 2px 0 0;
   font-family: 'Lora', 'Georgia', serif;
-  font-weight: 600;
-  font-size: clamp(18px, 1.75vw, 26px);
-  line-height: 1.12;
+  font-weight: 700;
+  font-size: clamp(17px, 1.55vw, 23px);
+  line-height: 1.08;
   letter-spacing: 0.04em;
-  color: #2f2a24;
+  color: #281d15;
   text-transform: uppercase;
+}
+
+.hero-poster__title-accent {
+  color: #9e6d27;
 }
 
 .hero-poster__flourish {
   position: relative;
   z-index: 1;
-  width: min(165px, 76%);
+  width: min(172px, 78%);
   height: 14px;
   display: block;
 }
@@ -4565,15 +4572,15 @@ a {
   z-index: 1;
   margin: 2px 0;
   font-family: var(--body);
-  font-size: clamp(11.5px, 0.88vw, 13.5px);
-  line-height: 1.5;
-  color: #3a342d;
+  font-size: clamp(11px, 0.84vw, 13px);
+  line-height: 1.46;
+  color: #362a20;
   text-align: center;
-  max-width: 36ch;
+  max-width: 35ch;
 }
 
 /* -----------------------------------------------------------------------------
-   LEFT COLUMN: Lanyard Strap, Swivel Clasp & Clear Photo ID Card (Name Alone)
+   LEFT COLUMN: Leather Lanyard Strap, Brass Clasp & Cream Photo ID Card
    ----------------------------------------------------------------------------- */
 .hero-lanyard-col {
   position: relative;
@@ -4592,38 +4599,37 @@ a {
 }
 
 .hero-lanyard-assembly:hover {
-  transform: rotate(-1.4deg);
+  transform: rotate(-1.2deg);
 }
 
 .hero-lanyard-svg {
-  width: clamp(128px, 10.6vw, 156px);
-  height: clamp(178px, 24.5vh, 248px);
+  width: clamp(114px, 9.5vw, 138px);
+  height: clamp(142px, 18.8vh, 192px);
   display: block;
   margin-left: 0;
   flex-shrink: 0;
   z-index: 7;
-  filter: drop-shadow(3px 5px 5px rgba(34, 24, 14, 0.22));
+  filter: drop-shadow(3px 5px 5px rgba(34, 20, 10, 0.24));
   pointer-events: none;
 }
 
-/* Translucent PVC ID Card Sleeve */
+/* Cream Translucent PVC ID Card Sleeve */
 .hero-id-holder {
   position: relative;
   width: 100%;
-  margin-top: -20px;
-  padding: 38px 13px 14px;
-  background: linear-gradient(145deg,
-      rgba(255, 255, 255, 0.64) 0%,
-      rgba(244, 241, 236, 0.48) 55%,
-      rgba(232, 227, 219, 0.56) 100%);
-  backdrop-filter: blur(2.5px);
-  border: 2px solid #35302a;
+  margin-top: -16px;
+  padding: 28px 11px 11px;
+  background: linear-gradient(155deg,
+      rgba(252, 248, 240, 0.95) 0%,
+      rgba(244, 236, 222, 0.92) 60%,
+      rgba(236, 226, 210, 0.95) 100%);
+  border: 1.8px solid #7d664a;
   border-radius: 14px;
   box-shadow:
-    inset 0 0 0 2px rgba(255, 255, 255, 0.72),
+    inset 0 0 0 2px rgba(255, 255, 255, 0.78),
     inset 0 1px 4px rgba(255, 255, 255, 0.8),
-    10px 14px 24px rgba(34, 26, 16, 0.22),
-    2px 3px 0 rgba(53, 48, 42, 0.16);
+    8px 14px 24px rgba(42, 24, 12, 0.22),
+    2px 3px 0 rgba(70, 50, 32, 0.14);
   cursor: pointer;
   z-index: 6;
   outline: none;
@@ -4634,65 +4640,61 @@ a {
 .hero-id-holder:focus-visible {
   transform: translateY(-2px);
   box-shadow:
-    inset 0 0 0 2px rgba(255, 255, 255, 0.85),
-    12px 18px 28px rgba(34, 26, 16, 0.26),
-    0 0 0 3px rgba(127, 166, 201, 0.55);
+    inset 0 0 0 2px rgba(255, 255, 255, 0.9),
+    10px 18px 28px rgba(42, 24, 12, 0.26),
+    0 0 0 3px rgba(182, 138, 72, 0.55);
 }
 
-/* Top Clear Header Bar of Plastic Sleeve with 2 Holes & Center Clasp Slot */
+/* Top Header Bar of Badge Sleeve with 2 Holes & Center Clasp Slot */
 .hero-id-holder__header {
   position: absolute;
-  top: 10px;
+  top: 8px;
   left: 14px;
   right: 14px;
-  height: 18px;
+  height: 15px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 4px;
-  border-bottom: 1px solid rgba(53, 48, 42, 0.25);
-  padding-bottom: 6px;
+  padding: 0 2px 4px;
 }
 
 .hero-id-holder__hole {
-  width: 9px;
-  height: 9px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
-  border: 1.5px solid #48423a;
-  background: rgba(235, 226, 212, 0.65);
-  box-shadow: inset 1px 1px 2px rgba(0, 0, 0, 0.14);
+  border: 1.4px solid #6b5740;
+  background: rgba(214, 198, 174, 0.65);
 }
 
 .hero-id-holder__slot {
-  width: 36px;
-  height: 10px;
+  width: 34px;
+  height: 8px;
   border-radius: 99px;
-  border: 1.5px solid #48423a;
-  background: rgba(235, 226, 212, 0.6);
-  box-shadow: inset 1px 1px 2px rgba(0, 0, 0, 0.15);
+  border: 1.5px solid #594632;
+  background: rgba(214, 198, 174, 0.6);
 }
 
-/* Inner Printed Card Insert — Photo & Name Alone */
+/* Inner Printed Card Insert with Warm Gold Border */
 .hero-id-card {
   width: 100%;
-  background: #fcfaf4;
-  border: 1.5px solid #3f3a33;
+  background: #fdfaf3;
+  border: 1.5px solid #cfa35c;
   border-radius: 8px;
-  padding: clamp(10px, 1.1vw, 14px) clamp(10px, 1.1vw, 14px) clamp(12px, 1.3vw, 16px);
+  padding: clamp(9px, 1vw, 12px) clamp(9px, 1vw, 12px) clamp(10px, 1.1vw, 13px);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
-  box-shadow: 0 1px 3px rgba(34, 24, 14, 0.08);
+  gap: 8px;
+  box-shadow: 0 1px 3px rgba(34, 24, 14, 0.07);
 }
 
 .hero-id-card__photo-box {
   width: 100%;
-  aspect-ratio: 4 / 4.45;
-  border: 1.5px solid #35302a;
+  aspect-ratio: 4 / 4.25;
+  border: 1.5px solid #c79a53;
   border-radius: 4px;
   overflow: hidden;
-  background: #e9e4da;
+  background: #ede4d4;
   box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.08);
 }
 
@@ -4709,19 +4711,54 @@ a {
   transform: scale(1.03);
 }
 
+.hero-id-card__identity {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding-top: 2px;
+}
+
 .hero-id-card__name {
   margin: 0;
-  padding-top: 8px;
   width: 100%;
-  border-top: 1px dashed rgba(53, 48, 42, 0.25);
   text-align: center;
   font-family: var(--heading);
-  font-size: clamp(19px, 1.9vw, 28px);
-  line-height: 1.1;
+  font-size: clamp(18px, 1.65vw, 24px);
+  line-height: 1.08;
   letter-spacing: 0.03em;
-  color: #24201c;
+  color: #241b14;
   text-transform: uppercase;
   white-space: nowrap;
+}
+
+.hero-id-card__role {
+  margin: 0;
+  text-align: center;
+  font-family: var(--body);
+  font-size: clamp(8.5px, 0.72vw, 10px);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: 0.075em;
+  color: #5c4b3c;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.hero-id-card__barcode-row {
+  width: 100%;
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 4px;
+  border-top: 1px dashed rgba(184, 145, 86, 0.45);
+}
+
+.hero-id-card__barcode {
+  width: 90px;
+  height: 16px;
+  display: block;
+  opacity: 0.85;
 }
 
 /* -----------------------------------------------------------------------------
@@ -4729,7 +4766,7 @@ a {
    ----------------------------------------------------------------------------- */
 .hero-about-col {
   width: 100%;
-  margin-top: clamp(78px, 11.5vh, 118px);
+  margin-top: clamp(104px, 13.8vh, 126px);
   z-index: 4;
 }
 
@@ -4737,12 +4774,12 @@ a {
   position: relative;
   z-index: 2;
   width: 100%;
-  margin-top: 6px;
-  padding-top: 10px;
-  border-top: 1px dashed rgba(109, 100, 88, 0.35);
+  margin-top: 4px;
+  padding-top: 8px;
+  border-top: 1px dashed rgba(176, 138, 76, 0.45);
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px 6px;
+  gap: 6px 5px;
 }
 
 .hero-portal-btn {
@@ -4751,7 +4788,7 @@ a {
   align-items: center;
   justify-content: flex-start;
   gap: 4px;
-  padding: 6px 4px;
+  padding: 5px 4px;
   background: transparent;
   border: 1.5px solid transparent;
   border-radius: 6px;
@@ -4762,10 +4799,10 @@ a {
 
 .hero-portal-btn:hover,
 .hero-portal-btn:focus-visible {
-  background: rgba(234, 219, 198, 0.55);
-  border-color: rgba(53, 48, 42, 0.45);
+  background: rgba(236, 219, 190, 0.55);
+  border-color: rgba(154, 112, 48, 0.55);
   transform: translateY(-3px);
-  box-shadow: 2px 3px 0 rgba(34, 34, 34, 0.14);
+  box-shadow: 2px 3px 0 rgba(56, 36, 16, 0.14);
 }
 
 .hero-portal-btn:focus-visible {
@@ -4777,8 +4814,8 @@ a {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: clamp(42px, 3.6vw, 52px);
-  height: clamp(42px, 3.6vw, 52px);
+  width: clamp(38px, 3.2vw, 46px);
+  height: clamp(38px, 3.2vw, 46px);
 }
 
 .hero-portal-svg {
@@ -4795,26 +4832,26 @@ a {
 
 .hero-portal-btn__label {
   font-family: var(--heading);
-  font-size: clamp(10.5px, 0.9vw, 12.5px);
+  font-size: clamp(10px, 0.85vw, 12px);
   line-height: 1.1;
   letter-spacing: 0.04em;
-  color: #2f2a24;
+  color: #2c2119;
   text-transform: uppercase;
   white-space: nowrap;
 }
 
 /* -----------------------------------------------------------------------------
-   RIGHT COLUMN: Framed "CONTACT LINKS" Poster
+   RIGHT COLUMN: Framed "CONTACT LINKS" Poster with Rounded Pill Cards
    ----------------------------------------------------------------------------- */
 .hero-contact-col {
   width: 100%;
-  margin-top: clamp(92px, 13.5vh, 138px);
+  margin-top: clamp(104px, 13.8vh, 126px);
   z-index: 4;
 }
 
 .hero-poster-card--contact {
-  gap: clamp(10px, 1.4vh, 16px);
-  padding: clamp(20px, 2vw, 28px) clamp(14px, 1.5vw, 22px);
+  gap: clamp(9px, 1.1vh, 13px);
+  padding: clamp(16px, 1.65vw, 22px) clamp(12px, 1.25vw, 17px);
 }
 
 .hero-contact-links-list {
@@ -4823,29 +4860,31 @@ a {
   width: 100%;
   display: flex;
   flex-direction: column;
-  gap: clamp(9px, 1.2vh, 14px);
-  margin: 4px 0;
+  gap: clamp(8px, 1vh, 11px);
+  margin: 2px 0;
 }
 
 .hero-contact-link-row {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 6px 10px;
-  border: 1.5px solid transparent;
-  border-radius: 6px;
+  gap: 10px;
+  padding: clamp(6px, 0.8vh, 9px) 11px;
+  background: #fffdf7;
+  border: 1.5px solid #cbb692;
+  border-radius: 10px;
+  box-shadow: 0 2px 5px rgba(58, 38, 16, 0.08);
   text-decoration: none;
-  color: #2f2a24;
+  color: #2b2017;
   transition: transform 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
   outline: none;
 }
 
 .hero-contact-link-row:hover,
 .hero-contact-link-row:focus-visible {
-  background: rgba(234, 219, 198, 0.6);
-  border-color: rgba(53, 48, 42, 0.45);
-  transform: translateX(3px);
-  box-shadow: 2px 3px 0 rgba(34, 34, 34, 0.14);
+  background: #f5ebd7;
+  border-color: #9e6d27;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(58, 38, 16, 0.14);
 }
 
 .hero-contact-link-row:focus-visible {
@@ -4854,21 +4893,35 @@ a {
 }
 
 .hero-contact-svg {
-  width: clamp(32px, 2.6vw, 38px);
-  height: clamp(32px, 2.6vw, 38px);
+  width: clamp(26px, 2.15vw, 31px);
+  height: clamp(26px, 2.15vw, 31px);
   flex-shrink: 0;
   display: block;
-  filter: drop-shadow(1px 2px 2px rgba(34, 24, 14, 0.15));
+  filter: drop-shadow(0 1px 2px rgba(34, 24, 14, 0.12));
 }
 
 .hero-contact-link-row__label {
+  flex: 1;
+  text-align: left;
   font-family: var(--heading);
-  font-size: clamp(15px, 1.3vw, 19px);
+  font-size: clamp(13.5px, 1.15vw, 16.5px);
   line-height: 1;
-  letter-spacing: 0.05em;
-  color: #2f2a24;
+  letter-spacing: 0.045em;
+  color: #2b2017;
   text-transform: uppercase;
   white-space: nowrap;
+}
+
+.hero-contact-link-row__ext {
+  flex-shrink: 0;
+  color: #5b4836;
+  opacity: 0.85;
+  transition: transform 0.18s ease, color 0.18s ease;
+}
+
+.hero-contact-link-row:hover .hero-contact-link-row__ext {
+  transform: translate(1px, -1px);
+  color: #2b2017;
 }
 
 .hero-photo-modal__img {
@@ -4895,34 +4948,41 @@ a {
   margin-top: 38px;
 }
 
-/* Bottom Scroll Down Sign Anchored on Wooden Floorboards */
+/* Bottom Scroll Down Plaque Seated on Wooden Desk */
 .hero-scroll-sign.scroll-sign {
   position: absolute !important;
-  bottom: clamp(16px, 3vh, 32px) !important;
+  bottom: clamp(18px, 3vh, 30px) !important;
   left: 50% !important;
-  transform: translateX(-50%) rotate(-1deg) !important;
+  transform: translateX(-50%) !important;
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
   gap: 10px !important;
   width: max-content !important;
   margin: 0 !important;
-  padding: 9px 24px !important;
-  border: 2px solid var(--ink) !important;
-  background: var(--wood-light) !important;
-  box-shadow: 4px 5px 0 var(--wood-dark) !important;
-  font: 19px var(--heading) !important;
-  letter-spacing: 0.04em !important;
+  padding: 10px 26px !important;
+  border: 2px solid #2b170b !important;
+  border-radius: 12px !important;
+  background: linear-gradient(180deg, #623e24 0%, #3d2313 100%) !important;
+  color: #fcf5e6 !important;
+  box-shadow:
+    inset 0 0 0 1.5px rgba(216, 175, 112, 0.72),
+    0 6px 14px rgba(28, 16, 6, 0.36) !important;
+  font: 17px var(--heading) !important;
+  letter-spacing: 0.06em !important;
   text-transform: uppercase !important;
   cursor: pointer;
-  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
   z-index: 6;
 }
 
 .hero-scroll-sign.scroll-sign:hover,
 .hero-scroll-sign.scroll-sign:focus-visible {
-  transform: translateX(-50%) translate(2px, 2px) rotate(0deg) !important;
-  box-shadow: 2px 3px 0 var(--wood-dark) !important;
+  transform: translateX(-50%) translateY(-2px) !important;
+  filter: brightness(1.08);
+  box-shadow:
+    inset 0 0 0 1.5px rgba(235, 198, 136, 0.9),
+    0 9px 18px rgba(28, 16, 6, 0.42) !important;
   outline: 3px solid var(--green) !important;
   outline-offset: 3px;
 }
@@ -4946,17 +5006,40 @@ a {
 /* Tablet Layout Adjustments (861px – 1140px) */
 @media (max-width: 1140px) and (min-width: 861px) {
   .hero-room-stage.hero-room-stage--trio {
-    grid-template-columns: clamp(220px, 23.5vw, 275px) clamp(295px, 33vw, 365px) clamp(205px, 23vw, 260px);
-    gap: clamp(14px, 2vw, 26px);
-    padding: 0 20px 80px;
+    grid-template-columns: clamp(205px, 21.5vw, 245px) clamp(282px, 31vw, 342px) clamp(205px, 22vw, 246px);
+    gap: clamp(12px, 1.8vw, 22px);
+    padding: 0 clamp(36px, 5vw, 72px) clamp(110px, 14vh, 135px);
   }
 
   .hero-lanyard-svg {
-    height: clamp(145px, 19vh, 200px);
+    height: clamp(126px, 16.5vh, 162px);
   }
 
   .hero-id-card__name {
-    font-size: clamp(16.5px, 1.7vw, 22px);
+    font-size: clamp(15.5px, 1.55vw, 20px);
+  }
+
+  .hero-id-card__role {
+    font-size: 8px;
+  }
+
+  .hero-about-col,
+  .hero-contact-col {
+    margin-top: clamp(98px, 13.5vh, 120px);
+  }
+
+  .hero-contact-link-row {
+    gap: 7px;
+    padding: 6px 9px;
+  }
+
+  .hero-contact-svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .hero-contact-link-row__label {
+    font-size: clamp(11px, 1.15vw, 13.5px);
   }
 }
 
@@ -4984,13 +5067,17 @@ a {
   }
 
   .hero-lanyard-svg {
-    width: 126px;
-    height: 158px;
+    width: 118px;
+    height: 142px;
     margin-left: 0;
   }
 
   .hero-id-card__name {
-    font-size: 24px;
+    font-size: 22px;
+  }
+
+  .hero-id-card__role {
+    font-size: 9.5px;
   }
 
   .hero-about-col {
@@ -5004,21 +5091,21 @@ a {
   }
 
   .hero-frame-hanger {
-    height: 30px;
+    height: 28px;
   }
 
   .hero-poster__title {
-    font-size: 21px;
+    font-size: 20px;
   }
 
   .hero-poster__summary {
-    font-size: 13px;
+    font-size: 12.5px;
     line-height: 1.5;
   }
 
   .hero-portal-btn__icon {
-    width: 44px;
-    height: 44px;
+    width: 42px;
+    height: 42px;
   }
 
   .hero-portal-btn__label {
@@ -5026,27 +5113,27 @@ a {
   }
 
   .hero-contact-svg {
-    width: 34px;
-    height: 34px;
+    width: 30px;
+    height: 30px;
   }
 
   .hero-contact-link-row__label {
-    font-size: 17px;
+    font-size: 16px;
   }
 
   .hero-scroll-sign.scroll-sign {
     position: relative !important;
     bottom: auto !important;
     left: auto !important;
-    transform: rotate(-1deg) !important;
+    transform: none !important;
     margin: 4px auto 0 !important;
-    font-size: 16px !important;
-    padding: 8px 18px !important;
+    font-size: 15px !important;
+    padding: 9px 20px !important;
   }
 
   .hero-scroll-sign.scroll-sign:hover,
   .hero-scroll-sign.scroll-sign:focus-visible {
-    transform: translate(2px, 2px) rotate(0deg) !important;
+    transform: translateY(-2px) !important;
   }
 }
 

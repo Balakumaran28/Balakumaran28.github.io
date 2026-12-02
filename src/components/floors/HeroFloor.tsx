@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { ArrowDown, X } from "lucide-react";
+import { ArrowDown, ExternalLink, X } from "lucide-react";
 import profile from "../../data/profile.json";
 import contact from "../../data/contact.json";
 import type { ViewId } from "../../types/portfolio";
@@ -84,16 +84,16 @@ function PosterBorderSvg({ height = 420 }: { height?: number }) {
       <path
         d={`M16 8 H284 Q284 16 292 16 V${bottom - 8} Q284 ${bottom - 8} 284 ${bottom} H16 Q16 ${bottom - 8} 8 ${bottom - 8} V16 Q16 16 16 8 Z`}
         fill="none"
-        stroke="#6d6458"
-        strokeWidth="1"
-        opacity="0.7"
+        stroke="#b88d47"
+        strokeWidth="1.25"
+        opacity="0.85"
       />
       <path
         d={`M20 12 H280 Q280 20 288 20 V${innerBottom - 8} Q280 ${innerBottom - 8} 280 ${innerBottom} H20 Q20 ${innerBottom - 8} 12 ${innerBottom - 8} V20 Q20 20 20 12 Z`}
         fill="none"
-        stroke="#8a7f70"
-        strokeWidth="0.7"
-        opacity="0.55"
+        stroke="#cfa865"
+        strokeWidth="0.75"
+        opacity="0.65"
       />
     </svg>
   );
@@ -102,7 +102,7 @@ function PosterBorderSvg({ height = 420 }: { height?: number }) {
 function PosterFlourish({ flipped = false }: { flipped?: boolean }) {
   return (
     <svg className="hero-poster__flourish" viewBox="0 0 180 18" aria-hidden="true">
-      <line x1="6" y1="9" x2="66" y2="9" stroke="#786e61" strokeWidth="1" />
+      <line x1="6" y1="9" x2="66" y2="9" stroke="#be944f" strokeWidth="1.1" />
       <path
         d={
           flipped
@@ -110,12 +110,36 @@ function PosterFlourish({ flipped = false }: { flipped?: boolean }) {
             : "M72 9 C76 4, 82 4, 86 9 C88 12, 92 12, 94 9 C98 4, 104 4, 108 9"
         }
         fill="none"
-        stroke="#595147"
-        strokeWidth="1.2"
+        stroke="#9a7030"
+        strokeWidth="1.25"
         strokeLinecap="round"
       />
-      <circle cx="90" cy="9" r="1.8" fill="#595147" />
-      <line x1="114" y1="9" x2="174" y2="9" stroke="#786e61" strokeWidth="1" />
+      <path d="M90 5.5L93.5 9L90 12.5L86.5 9Z" fill="#a87c38" />
+      <line x1="114" y1="9" x2="174" y2="9" stroke="#be944f" strokeWidth="1.1" />
+    </svg>
+  );
+}
+
+function BarcodeMark() {
+  const bars = [2, 1, 3, 1, 2, 1, 1, 3, 2, 1, 2, 2, 1, 3, 1, 2, 1, 1, 2, 3, 1, 2, 1, 2];
+  let x = 0;
+  return (
+    <svg className="hero-id-card__barcode" viewBox="0 0 88 18" aria-hidden="true">
+      {bars.map((w, idx) => {
+        const rectX = x;
+        x += w + (idx % 3 === 0 ? 2.2 : 1.5);
+        return (
+          <rect
+            key={idx}
+            x={rectX}
+            y={1}
+            width={w}
+            height={16}
+            fill="#2b241e"
+            rx="0.3"
+          />
+        );
+      })}
     </svg>
   );
 }
@@ -142,90 +166,90 @@ export function HeroFloor({ onExplore, onOpenView }: HeroFloorProps) {
               xmlns="http://www.w3.org/2000/svg"
               aria-hidden="true"
             >
-              {/* Back hanging U-loop of lanyard ribbon */}
+              {/* Back hanging U-loop of brown leather lanyard strap */}
               <path
                 d="M105 0 C108 90, 138 188, 119 216 C107 233, 89 210, 83 178"
-                stroke="#2c2925"
+                stroke="#361e11"
                 strokeWidth="13"
                 strokeLinecap="round"
               />
               <path
                 d="M105 0 C108 90, 138 188, 119 216 C107 233, 89 210, 83 178"
-                stroke="#9d978f"
+                stroke="#6b4229"
                 strokeWidth="9.5"
                 strokeLinecap="round"
               />
               <path
                 d="M108 2 C111 90, 141 188, 122 216"
-                stroke="#c7c2ba"
-                strokeWidth="2.5"
+                stroke="#916143"
+                strokeWidth="2.4"
                 strokeLinecap="round"
-                opacity="0.7"
+                opacity="0.78"
               />
 
-              {/* Main Lanyard Strap dropping from top edge (centered at x=75) */}
+              {/* Main Leather Lanyard Strap dropping from top edge (centered at x=75) */}
               <path
-                d="M67 0 L67 172 L83 172 L83 0 Z"
-                fill="#b5afa6"
-                stroke="#2c2925"
+                d="M66 0 L66 172 L84 172 L84 0 Z"
+                fill="#754930"
+                stroke="#361e11"
                 strokeWidth="2"
               />
-              <line x1="71" y1="0" x2="71" y2="171" stroke="#857f77" strokeWidth="1" />
-              <line x1="79" y1="0" x2="79" y2="171" stroke="#dcd6ce" strokeWidth="1.2" />
+              <line x1="70" y1="0" x2="70" y2="171" stroke="#4d2c19" strokeWidth="1.2" strokeDasharray="4 3" />
+              <line x1="80" y1="0" x2="80" y2="171" stroke="#9e6d4e" strokeWidth="1.2" strokeDasharray="4 3" />
 
-              {/* Metallic Strap Slider / Crimp */}
+              {/* Brushed Brass Strap Slider / Crimp */}
               <rect
-                x="64"
-                y="158"
-                width="22"
+                x="63"
+                y="157"
+                width="24"
                 height="16"
-                rx="2"
-                fill="#c9c4bc"
-                stroke="#2c2925"
+                rx="2.5"
+                fill="#b8935c"
+                stroke="#3a2815"
                 strokeWidth="2"
               />
-              <line x1="67" y1="162" x2="83" y2="162" stroke="#ffffff" strokeWidth="1.4" opacity="0.7" />
-              <line x1="67" y1="169" x2="83" y2="169" stroke="#7b756d" strokeWidth="1.2" />
+              <line x1="66" y1="161" x2="84" y2="161" stroke="#f0dba8" strokeWidth="1.4" opacity="0.78" />
+              <line x1="66" y1="168.5" x2="84" y2="168.5" stroke="#75552c" strokeWidth="1.2" />
 
-              {/* D-Ring Loop */}
+              {/* Brass D-Ring Loop */}
               <path
-                d="M68 174 H82 C83 184, 80 191, 75 191 C70 191, 67 184, 68 174 Z"
-                fill="#b4aea6"
-                stroke="#2c2925"
+                d="M67.5 173 H82.5 C83.5 184, 80.5 191, 75 191 C69.5 191, 66.5 184, 67.5 173 Z"
+                fill="#b48f57"
+                stroke="#3a2815"
                 strokeWidth="2"
               />
               <path
-                d="M71 177 H79 C79 183, 77.5 186.5, 75 186.5 C72.5 186.5, 71 183, 71 177 Z"
-                fill="#e8e2d6"
-                stroke="#2c2925"
+                d="M71 176.5 H79 C79 182.5, 77.5 186.5, 75 186.5 C72.5 186.5, 71 182.5, 71 176.5 Z"
+                fill="#f2e6d0"
+                stroke="#3a2815"
                 strokeWidth="1.2"
               />
 
-              {/* Swivel Collar */}
+              {/* Brass Swivel Collar */}
               <rect
                 x="70"
-                y="190"
+                y="189"
                 width="10"
                 height="9"
                 rx="3"
-                fill="#d2cdc5"
-                stroke="#2c2925"
+                fill="#c29c64"
+                stroke="#3a2815"
                 strokeWidth="1.8"
               />
 
-              {/* Lobster Claw Clasp Hook passing dead-center into Badge Slot */}
+              {/* Brushed Brass Lobster Claw Clasp Hook passing dead-center into Badge Slot */}
               <path
-                d="M75 198 C82 200, 85 208, 83 219 C82 230, 84 240, 81 249 C78 255, 71 255, 68 249 C65 243, 67 234, 72 231 C69 236, 70 245, 74 247 C77 248, 79 241, 78 230 C77 220, 72 213, 69 207 C67 203, 70 198, 75 198 Z"
-                fill="#c9c4bc"
-                stroke="#2c2925"
+                d="M75 197 C82 199, 85 207, 83 218 C82 229, 84 239, 81 248 C78 254, 71 254, 68 248 C65 242, 67 233, 72 230 C69 235, 70 244, 74 246 C77 247, 79 240, 78 229 C77 219, 72 212, 69 206 C67 202, 70 197, 75 197 Z"
+                fill="#ba945c"
+                stroke="#3a2815"
                 strokeWidth="1.9"
                 strokeLinejoin="round"
               />
               {/* Thumb Trigger Lever */}
               <path
-                d="M69 209 L62 216 L66 219 L71 213 Z"
-                fill="#a6a098"
-                stroke="#2c2925"
+                d="M69 208 L62 215 L66 218 L71 212 Z"
+                fill="#96723f"
+                stroke="#3a2815"
                 strokeWidth="1.6"
                 strokeLinejoin="round"
               />
@@ -245,7 +269,7 @@ export function HeroFloor({ onExplore, onOpenView }: HeroFloorProps) {
                 <span className="hero-id-holder__hole" />
               </div>
 
-              {/* Inner Printed ID Card — Photo & Name Alone */}
+              {/* Inner Printed ID Card — Photo, Name, Role & Barcode */}
               <div className="hero-id-card">
                 <div className="hero-id-card__photo-box">
                   <img
@@ -254,7 +278,13 @@ export function HeroFloor({ onExplore, onOpenView }: HeroFloorProps) {
                     className="hero-id-card__photo"
                   />
                 </div>
-                <h1 className="hero-id-card__name">{profile.fullName}</h1>
+                <div className="hero-id-card__identity">
+                  <h1 className="hero-id-card__name">{profile.fullName}</h1>
+                  <p className="hero-id-card__role">Computer Science Undergraduate</p>
+                </div>
+                <div className="hero-id-card__barcode-row" aria-hidden="true">
+                  <BarcodeMark />
+                </div>
               </div>
             </button>
           </div>
@@ -273,7 +303,7 @@ export function HeroFloor({ onExplore, onOpenView }: HeroFloorProps) {
                   <h2 className="hero-poster__title">
                     ABOUT ME
                     <br />
-                    SUMMARY
+                    <span className="hero-poster__title-accent">SUMMARY</span>
                   </h2>
 
                   <PosterFlourish />
@@ -317,7 +347,7 @@ export function HeroFloor({ onExplore, onOpenView }: HeroFloorProps) {
                   <h2 className="hero-poster__title">
                     CONTACT
                     <br />
-                    LINKS
+                    <span className="hero-poster__title-accent">LINKS</span>
                   </h2>
 
                   <PosterFlourish />
@@ -332,6 +362,7 @@ export function HeroFloor({ onExplore, onOpenView }: HeroFloorProps) {
                     >
                       <LinkedInSketchIcon />
                       <span className="hero-contact-link-row__label">LINKEDIN</span>
+                      <ExternalLink size={15} className="hero-contact-link-row__ext" aria-hidden="true" />
                     </a>
 
                     <a
@@ -343,6 +374,7 @@ export function HeroFloor({ onExplore, onOpenView }: HeroFloorProps) {
                     >
                       <GitHubSketchIcon />
                       <span className="hero-contact-link-row__label">GITHUB</span>
+                      <ExternalLink size={15} className="hero-contact-link-row__ext" aria-hidden="true" />
                     </a>
 
                     <a
@@ -352,6 +384,7 @@ export function HeroFloor({ onExplore, onOpenView }: HeroFloorProps) {
                     >
                       <ResumeSketchIcon />
                       <span className="hero-contact-link-row__label">RESUME LINK</span>
+                      <ExternalLink size={15} className="hero-contact-link-row__ext" aria-hidden="true" />
                     </a>
 
                     <a
@@ -361,6 +394,7 @@ export function HeroFloor({ onExplore, onOpenView }: HeroFloorProps) {
                     >
                       <EmailSketchIcon />
                       <span className="hero-contact-link-row__label">EMAIL</span>
+                      <ExternalLink size={15} className="hero-contact-link-row__ext" aria-hidden="true" />
                     </a>
                   </div>
 
