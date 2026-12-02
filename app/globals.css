@@ -4456,10 +4456,10 @@ a {
   margin: 0 auto;
   padding: 0 clamp(24px, 4vw, 64px) clamp(76px, 9vh, 96px);
   display: grid;
-  grid-template-columns: clamp(220px, 19.5vw, 275px) clamp(330px, 28.5vw, 415px) clamp(245px, 21.5vw, 305px);
+  grid-template-columns: clamp(255px, 22vw, 315px) clamp(330px, 28vw, 410px) clamp(240px, 20.5vw, 295px);
   justify-content: center;
   align-items: start;
-  gap: clamp(22px, 3vw, 48px);
+  gap: clamp(22px, 2.8vw, 44px);
   z-index: 2;
 }
 
@@ -4596,8 +4596,8 @@ a {
 }
 
 .hero-lanyard-svg {
-  width: clamp(120px, 10vw, 148px);
-  height: clamp(148px, 21vh, 205px);
+  width: clamp(128px, 10.6vw, 156px);
+  height: clamp(178px, 24.5vh, 248px);
   display: block;
   margin-left: 0;
   flex-shrink: 0;
@@ -4610,8 +4610,8 @@ a {
 .hero-id-holder {
   position: relative;
   width: 100%;
-  margin-top: -18px;
-  padding: 36px 12px 13px;
+  margin-top: -20px;
+  padding: 38px 13px 14px;
   background: linear-gradient(145deg,
       rgba(255, 255, 255, 0.64) 0%,
       rgba(244, 241, 236, 0.48) 55%,
@@ -4716,7 +4716,7 @@ a {
   border-top: 1px dashed rgba(53, 48, 42, 0.25);
   text-align: center;
   font-family: var(--heading);
-  font-size: clamp(17px, 1.7vw, 25px);
+  font-size: clamp(19px, 1.9vw, 28px);
   line-height: 1.1;
   letter-spacing: 0.03em;
   color: #24201c;
@@ -4946,17 +4946,17 @@ a {
 /* Tablet Layout Adjustments (861px – 1140px) */
 @media (max-width: 1140px) and (min-width: 861px) {
   .hero-room-stage.hero-room-stage--trio {
-    grid-template-columns: clamp(195px, 21vw, 240px) clamp(295px, 34vw, 370px) clamp(210px, 24vw, 265px);
+    grid-template-columns: clamp(220px, 23.5vw, 275px) clamp(295px, 33vw, 365px) clamp(205px, 23vw, 260px);
     gap: clamp(14px, 2vw, 26px);
     padding: 0 20px 80px;
   }
 
   .hero-lanyard-svg {
-    height: clamp(120px, 16vh, 175px);
+    height: clamp(145px, 19vh, 200px);
   }
 
   .hero-id-card__name {
-    font-size: clamp(15px, 1.55vw, 20px);
+    font-size: clamp(16.5px, 1.7vw, 22px);
   }
 }
 
@@ -4979,18 +4979,18 @@ a {
   }
 
   .hero-lanyard-col {
-    width: min(260px, 76vw);
+    width: min(290px, 82vw);
     margin-top: 0;
   }
 
   .hero-lanyard-svg {
-    width: 118px;
-    height: 132px;
+    width: 126px;
+    height: 158px;
     margin-left: 0;
   }
 
   .hero-id-card__name {
-    font-size: 21px;
+    font-size: 24px;
   }
 
   .hero-about-col {

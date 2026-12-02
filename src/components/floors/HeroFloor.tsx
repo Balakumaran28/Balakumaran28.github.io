@@ -137,26 +137,26 @@ export function HeroFloor({ onExplore, onOpenView }: HeroFloorProps) {
             {/* Illustrated Lanyard Strap, Secondary Loop & Metal Swivel Clasp */}
             <svg
               className="hero-lanyard-svg"
-              viewBox="0 0 150 225"
+              viewBox="0 0 150 265"
               fill="none"
               xmlns="http://www.w3.org/2000/svg"
               aria-hidden="true"
             >
               {/* Back hanging U-loop of lanyard ribbon */}
               <path
-                d="M105 0 C108 70, 138 148, 119 176 C107 193, 89 170, 83 138"
+                d="M105 0 C108 90, 138 188, 119 216 C107 233, 89 210, 83 178"
                 stroke="#2c2925"
                 strokeWidth="13"
                 strokeLinecap="round"
               />
               <path
-                d="M105 0 C108 70, 138 148, 119 176 C107 193, 89 170, 83 138"
+                d="M105 0 C108 90, 138 188, 119 216 C107 233, 89 210, 83 178"
                 stroke="#9d978f"
                 strokeWidth="9.5"
                 strokeLinecap="round"
               />
               <path
-                d="M108 2 C111 70, 141 148, 122 176"
+                d="M108 2 C111 90, 141 188, 122 216"
                 stroke="#c7c2ba"
                 strokeWidth="2.5"
                 strokeLinecap="round"
@@ -165,18 +165,18 @@ export function HeroFloor({ onExplore, onOpenView }: HeroFloorProps) {
 
               {/* Main Lanyard Strap dropping from top edge (centered at x=75) */}
               <path
-                d="M67 0 L67 132 L83 132 L83 0 Z"
+                d="M67 0 L67 172 L83 172 L83 0 Z"
                 fill="#b5afa6"
                 stroke="#2c2925"
                 strokeWidth="2"
               />
-              <line x1="71" y1="0" x2="71" y2="131" stroke="#857f77" strokeWidth="1" />
-              <line x1="79" y1="0" x2="79" y2="131" stroke="#dcd6ce" strokeWidth="1.2" />
+              <line x1="71" y1="0" x2="71" y2="171" stroke="#857f77" strokeWidth="1" />
+              <line x1="79" y1="0" x2="79" y2="171" stroke="#dcd6ce" strokeWidth="1.2" />
 
               {/* Metallic Strap Slider / Crimp */}
               <rect
                 x="64"
-                y="118"
+                y="158"
                 width="22"
                 height="16"
                 rx="2"
@@ -184,18 +184,18 @@ export function HeroFloor({ onExplore, onOpenView }: HeroFloorProps) {
                 stroke="#2c2925"
                 strokeWidth="2"
               />
-              <line x1="67" y1="122" x2="83" y2="122" stroke="#ffffff" strokeWidth="1.4" opacity="0.7" />
-              <line x1="67" y1="129" x2="83" y2="129" stroke="#7b756d" strokeWidth="1.2" />
+              <line x1="67" y1="162" x2="83" y2="162" stroke="#ffffff" strokeWidth="1.4" opacity="0.7" />
+              <line x1="67" y1="169" x2="83" y2="169" stroke="#7b756d" strokeWidth="1.2" />
 
               {/* D-Ring Loop */}
               <path
-                d="M68 134 H82 C83 144, 80 151, 75 151 C70 151, 67 144, 68 134 Z"
+                d="M68 174 H82 C83 184, 80 191, 75 191 C70 191, 67 184, 68 174 Z"
                 fill="#b4aea6"
                 stroke="#2c2925"
                 strokeWidth="2"
               />
               <path
-                d="M71 137 H79 C79 143, 77.5 146.5, 75 146.5 C72.5 146.5, 71 143, 71 137 Z"
+                d="M71 177 H79 C79 183, 77.5 186.5, 75 186.5 C72.5 186.5, 71 183, 71 177 Z"
                 fill="#e8e2d6"
                 stroke="#2c2925"
                 strokeWidth="1.2"
@@ -204,7 +204,7 @@ export function HeroFloor({ onExplore, onOpenView }: HeroFloorProps) {
               {/* Swivel Collar */}
               <rect
                 x="70"
-                y="150"
+                y="190"
                 width="10"
                 height="9"
                 rx="3"
@@ -215,7 +215,7 @@ export function HeroFloor({ onExplore, onOpenView }: HeroFloorProps) {
 
               {/* Lobster Claw Clasp Hook passing dead-center into Badge Slot */}
               <path
-                d="M75 158 C82 160, 85 168, 83 179 C82 190, 84 200, 81 209 C78 215, 71 215, 68 209 C65 203, 67 194, 72 191 C69 196, 70 205, 74 207 C77 208, 79 201, 78 190 C77 180, 72 173, 69 167 C67 163, 70 158, 75 158 Z"
+                d="M75 198 C82 200, 85 208, 83 219 C82 230, 84 240, 81 249 C78 255, 71 255, 68 249 C65 243, 67 234, 72 231 C69 236, 70 245, 74 247 C77 248, 79 241, 78 230 C77 220, 72 213, 69 207 C67 203, 70 198, 75 198 Z"
                 fill="#c9c4bc"
                 stroke="#2c2925"
                 strokeWidth="1.9"
@@ -223,7 +223,7 @@ export function HeroFloor({ onExplore, onOpenView }: HeroFloorProps) {
               />
               {/* Thumb Trigger Lever */}
               <path
-                d="M69 169 L62 176 L66 179 L71 173 Z"
+                d="M69 209 L62 216 L66 219 L71 213 Z"
                 fill="#a6a098"
                 stroke="#2c2925"
                 strokeWidth="1.6"
