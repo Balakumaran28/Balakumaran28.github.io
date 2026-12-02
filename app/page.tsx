@@ -349,6 +349,8 @@ export default function HomePage() {
         <HeroFloor
           onExplore={() => scrollToId("competitions-floor")}
           onOpenView={openView}
+          soundOn={soundOn}
+          onToggleSound={handleToggleSound}
         />
 
         {/* Floor 01: Hall of Fame (Part 1 - Tournaments & Hackathons) */}

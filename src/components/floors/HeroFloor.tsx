@@ -1,10 +1,11 @@
 "use client";
 
-import React, { useState } from "react";
-import { ArrowDown, ExternalLink, X } from "lucide-react";
+import React, { useEffect, useRef, useState } from "react";
+import { ArrowDown, ArrowUpRight, ExternalLink, X } from "lucide-react";
 import profile from "../../data/profile.json";
 import contact from "../../data/contact.json";
 import type { ViewId } from "../../types/portfolio";
+import { sound } from "../../lib/audio";
 import {
   CertificationSketchIcon,
   EducationSketchIcon,
@@ -21,7 +22,86 @@ import {
 export interface HeroFloorProps {
   onExplore: () => void;
   onOpenView: (view: Exclude<ViewId, null>) => void;
+  soundOn?: boolean;
+  onToggleSound?: (enabled: boolean) => void;
 }
+
+type StudioObjectId =
+  | "window"
+  | "lamp"
+  | "plant"
+  | "lantern"
+  | "headphones"
+  | "notebook"
+  | "laptop";
+
+interface StudioNotice {
+  id: string;
+  label: string;
+  detail: string;
+  actionLabel?: string;
+  onAction?: () => void;
+}
+
+interface StudioObjectConfig {
+  id: StudioObjectId;
+  src: string;
+  alt: string;
+  ariaLabel: string;
+  placement: "wall" | "desk";
+}
+
+const STUDIO_OBJECTS: StudioObjectConfig[] = [
+  {
+    id: "window",
+    src: "/assets/studio-objects/window.png",
+    alt: "Casement window with sunset skyline and ivy",
+    ariaLabel: "Toggle golden-hour window light",
+    placement: "wall",
+  },
+  {
+    id: "lamp",
+    src: "/assets/studio-objects/lamp.png",
+    alt: "Vintage bronze hanging pendant lamp",
+    ariaLabel: "Toggle warm overhead studio lamp glow",
+    placement: "wall",
+  },
+  {
+    id: "plant",
+    src: "/assets/studio-objects/plant-shelf.png",
+    alt: "Floating shelf with potted trailing pothos plant",
+    ariaLabel: "Rustle pothos plant leaves",
+    placement: "wall",
+  },
+  {
+    id: "lantern",
+    src: "/assets/studio-objects/lantern-shelf.png",
+    alt: "Floating shelf with vintage books and brass lantern",
+    ariaLabel: "Toggle brass lantern candlelight",
+    placement: "wall",
+  },
+  {
+    id: "headphones",
+    src: "/assets/studio-objects/headphones.png",
+    alt: "Matte black over-ear headphones on desk",
+    ariaLabel: "Toggle interactive portfolio sound",
+    placement: "desk",
+  },
+  {
+    id: "notebook",
+    src: "/assets/studio-objects/notebook.png",
+    alt: "Open sketchbook notebook and fountain pen",
+    ariaLabel: "Inspect sketchbook field notes",
+    placement: "desk",
+  },
+  {
+    id: "laptop",
+    src: "/assets/studio-objects/laptop.png",
+    alt: "Open silver coding laptop",
+    ariaLabel: "Interact with coding laptop workspace",
+    placement: "desk",
+  },
+];
 
 interface BalconyPortalItem {
   id: Exclude<ViewId, null>;
@@ -144,16 +224,192 @@ function BarcodeMark() {
   );
 }
 
-export function HeroFloor({ onExplore, onOpenView }: HeroFloorProps) {
+export function HeroFloor({
+  onExplore,
+  onOpenView,
+  soundOn = false,
+  onToggleSound,
+}: HeroFloorProps) {
   const [photoOpen, setPhotoOpen] = useState(false);
+  const [lampOn, setLampOn] = useState(true);
+  const [sunbeamBright, setSunbeamBright] = useState(false);
+  const [lanternOn, setLanternOn] = useState(true);
+  const [lastClicked, setLastClicked] = useState<string | null>(null);
+  const [studioNotice, setStudioNotice] = useState<StudioNotice | null>(null);
+  const pulseTimerRef = useRef<number | null>(null);
+  const noticeTimerRef = useRef<number | null>(null);
   const photoSrc = "/assets/profile/balakumaran-profile-thumb.webp";
+
+  useEffect(() => {
+    return () => {
+      if (pulseTimerRef.current) window.clearTimeout(pulseTimerRef.current);
+      if (noticeTimerRef.current) window.clearTimeout(noticeTimerRef.current);
+    };
+  }, []);
+
+  const triggerFeedback = (key: string, notice: StudioNotice) => {
+    setLastClicked(null);
+    window.requestAnimationFrame(() => setLastClicked(key));
+    if (pulseTimerRef.current) window.clearTimeout(pulseTimerRef.current);
+    pulseTimerRef.current = window.setTimeout(() => setLastClicked(null), 900);
+
+    setStudioNotice(notice);
+    if (noticeTimerRef.current) window.clearTimeout(noticeTimerRef.current);
+    noticeTimerRef.current = window.setTimeout(() => setStudioNotice(null), 4600);
+  };
+
+  const handleStudioObjectClick = (id: StudioObjectId | "about-frame" | "contact-frame") => {
+    switch (id) {
+      case "lamp": {
+        const next = !lampOn;
+        setLampOn(next);
+        sound.playClick();
+        triggerFeedback("lamp", {
+          id,
+          label: "Pendant Lamp",
+          detail: next ? "Overhead warm spotlight switched ON" : "Overhead warm spotlight switched OFF",
+        });
+        break;
+      }
+      case "window": {
+        const next = !sunbeamBright;
+        setSunbeamBright(next);
+        sound.playClick();
+        triggerFeedback("window", {
+          id,
+          label: "Studio Window",
+          detail: next ? "Golden-hour sunbeams intensified" : "Soft twilight skyline glow active",
+        });
+        break;
+      }
+      case "plant": {
+        sound.playPaperRustle();
+        triggerFeedback("plant", {
+          id,
+          label: "Pothos Plant",
+          detail: "Fresh desk greenery rustled softly",
+        });
+        break;
+      }
+      case "lantern": {
+        const next = !lanternOn;
+        setLanternOn(next);
+        sound.playClick();
+        triggerFeedback("lantern", {
+          id,
+          label: "Books & Brass Lantern",
+          detail: next ? "Warm brass lantern ember ON" : "Brass lantern ember dimmed",
+        });
+        break;
+      }
+      case "headphones": {
+        const next = !soundOn;
+        onToggleSound?.(next);
+        if (!onToggleSound) sound.playClick();
+        triggerFeedback("headphones", {
+          id,
+          label: "Studio Headphones",
+          detail: next ? "Interactive studio sound is now ON" : "Interactive studio sound muted",
+        });
+        break;
+      }
+      case "notebook": {
+        sound.playPaperRustle();
+        triggerFeedback("notebook", {
+          id,
+          label: "Field Sketchbook",
+          detail: "Notes: AI Systems, REST APIs, Linux & Competitive Coding",
+          actionLabel: "Open Skills",
+          onAction: () => onOpenView("skills"),
+        });
+        break;
+      }
+      case "laptop": {
+        sound.playClick();
+        triggerFeedback("laptop", {
+          id,
+          label: "Coding Workspace",
+          detail: "GitHub repositories synced & ready to browse",
+          actionLabel: "Open Projects",
+          onAction: () => onOpenView("projects"),
+        });
+        break;
+      }
+      case "about-frame": {
+        sound.playPaperRustle();
+        triggerFeedback("about-frame", {
+          id,
+          label: "About Me Frame",
+          detail: "Select any illustrated icon below to open its balcony",
+        });
+        break;
+      }
+      case "contact-frame": {
+        sound.playPaperRustle();
+        triggerFeedback("contact-frame", {
+          id,
+          label: "Contact Links Frame",
+          detail: "Click LinkedIn, GitHub, Resume Link, or Email to connect",
+        });
+        break;
+      }
+    }
+  };
 
   return (
     <section
-      className="floor floor--hero floor--hero-gallery"
+      className={`floor floor--hero floor--hero-gallery ${lampOn ? "is-lamp-on" : ""} ${
+        sunbeamBright ? "is-sunbeam-boost" : ""
+      } ${lanternOn ? "is-lantern-on" : ""}`}
       id="about-floor"
       aria-label="Landing Room — About Balakumaran S S"
     >
+      {/* Dynamic Ambient Lighting Layers */}
+      <div className="hero-sunbeam-overlay" aria-hidden="true" />
+      <div className="hero-lamp-cone" aria-hidden="true" />
+      <div className="hero-lantern-aura" aria-hidden="true" />
+
+      {/* Full-Width Honey-Oak Desk Surface anchored along the bottom */}
+      <div className="hero-studio-desk" aria-hidden="true" />
+
+      {/* Separated Interactive Studio Objects (Window, Lamp, Shelves, Headphones, Notebook, Laptop) */}
+      <div className="hero-studio-objects" aria-label="Interactive studio props">
+        {STUDIO_OBJECTS.map((obj) => {
+          const isClicked = lastClicked === obj.id;
+          const isLit =
+            (obj.id === "lamp" && lampOn) ||
+            (obj.id === "window" && sunbeamBright) ||
+            (obj.id === "lantern" && lanternOn) ||
+            (obj.id === "headphones" && soundOn);
+
+          return (
+            <button
+              key={obj.id}
+              type="button"
+              data-studio-object={obj.id}
+              className={`hero-studio-obj hero-studio-obj--${obj.id} ${
+                isLit ? "is-lit" : ""
+              } ${isClicked ? "is-clicked" : ""}`}
+              onClick={() => handleStudioObjectClick(obj.id)}
+              aria-label={obj.ariaLabel}
+              title={obj.alt}
+            >
+              <img
+                src={obj.src}
+                alt={obj.alt}
+                className="hero-studio-obj__img"
+                draggable={false}
+              />
+              {isClicked && (
+                <span className="hero-studio-obj__ping" aria-hidden="true">
+                  Clicked
+                </span>
+              )}
+            </button>
+          );
+        })}
+      </div>
+
       <div className="hero-room-stage hero-room-stage--trio">
         {/* LEFT COLUMN: Hanging Lanyard & Photo ID Card (Photo + Name Alone) */}
         <div className="hero-lanyard-col">
@@ -295,7 +551,16 @@ export function HeroFloor({ onExplore, onOpenView }: HeroFloorProps) {
           <div className="hero-wall-frame-assembly">
             <FrameHanger />
 
-            <article className="hero-wood-frame hero-wood-frame--about" aria-label="About Me Summary and Sections">
+            <article
+              className={`hero-wood-frame hero-wood-frame--about ${
+                lastClicked === "about-frame" ? "is-frame-pinged" : ""
+              }`}
+              aria-label="About Me Summary and Sections"
+              onClick={(e) => {
+                if ((e.target as HTMLElement).closest("button, a")) return;
+                handleStudioObjectClick("about-frame");
+              }}
+            >
               <div className="hero-frame-matting">
                 <div className="hero-poster-card hero-poster-card--about">
                   <PosterBorderSvg height={460} />
@@ -339,7 +604,16 @@ export function HeroFloor({ onExplore, onOpenView }: HeroFloorProps) {
           <div className="hero-wall-frame-assembly">
             <FrameHanger />
 
-            <article className="hero-wood-frame hero-wood-frame--contact" aria-label="Contact Links">
+            <article
+              className={`hero-wood-frame hero-wood-frame--contact ${
+                lastClicked === "contact-frame" ? "is-frame-pinged" : ""
+              }`}
+              aria-label="Contact Links"
+              onClick={(e) => {
+                if ((e.target as HTMLElement).closest("button, a")) return;
+                handleStudioObjectClick("contact-frame");
+              }}
+            >
               <div className="hero-frame-matting">
                 <div className="hero-poster-card hero-poster-card--contact">
                   <PosterBorderSvg height={420} />
@@ -406,7 +680,39 @@ export function HeroFloor({ onExplore, onOpenView }: HeroFloorProps) {
         </div>
       </div>
 
-      {/* Bottom Center: Carved Wooden Scroll Down Sign on Floorboards */}
+      {/* Live Click Feedback Toast for Interactive Studio Props */}
+      {studioNotice && (
+        <div className="hero-studio-toast" role="status" aria-live="polite">
+          <div className="hero-studio-toast__copy">
+            <strong className="hero-studio-toast__title">{studioNotice.label}</strong>
+            <span className="hero-studio-toast__detail">{studioNotice.detail}</span>
+          </div>
+          {studioNotice.actionLabel && studioNotice.onAction && (
+            <button
+              type="button"
+              className="hero-studio-toast__action"
+              onClick={() => {
+                const action = studioNotice.onAction;
+                setStudioNotice(null);
+                action?.();
+              }}
+            >
+              <span>{studioNotice.actionLabel}</span>
+              <ArrowUpRight size={14} aria-hidden="true" />
+            </button>
+          )}
+          <button
+            type="button"
+            className="hero-studio-toast__close"
+            onClick={() => setStudioNotice(null)}
+            aria-label="Dismiss studio object notification"
+          >
+            <X size={14} />
+          </button>
+        </div>
+      )}
+
+      {/* Bottom Center: Carved Wooden Scroll Down Plaque on Desk */}
       <button
         className="scroll-sign hero-scroll-sign"
         type="button"
