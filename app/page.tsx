@@ -393,13 +393,13 @@ export default function HomePage() {
             <FloorLabel
               eyebrow="01 / Hall of Fame"
               title="Hall of Fame"
-              copy="Tournament victories, hackathon championships, and innovation awards."
+              copy="Tournament victories, hackathon championships, and recognitions"
+              variant="museum"
             />
             <Frames
               entries={hallOfFameFloor3}
               onOpen={(entry) => openHallOfFameEntry(entry, "Verified Certificate")}
             />
-            <span className="floor__number">01</span>
           </section>
 
           {/* Floor 02: Hall of Fame (Part 2 - Honors, Awards & Premier Challenges) */}
@@ -407,7 +407,8 @@ export default function HomePage() {
             <FloorLabel
               eyebrow="02 / Hall of Fame"
               title="Hall of Fame"
-              copy="Special recognitions, global programming ranks, and merit distinctions."
+              copy="Special recognitions, global programming ranks, and merit distinctions"
+              variant="museum"
             />
             <Frames
               entries={hallOfFameFloor4}
@@ -424,7 +425,6 @@ export default function HomePage() {
                 <span className="return-text">RETURN TO LANDING</span>
               </button>
             </div>
-            <span className="floor__number">02</span>
           </section>
         </div>
       )}
