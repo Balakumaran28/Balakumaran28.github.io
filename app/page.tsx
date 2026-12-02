@@ -1,18 +1,15 @@
 "use client";
 
 import React, { useEffect, useMemo, useState } from "react";
-import { Code2, Network } from "lucide-react";
+import { ArrowUp } from "lucide-react";
 import type {
   FrameEntry,
   ModalPayload,
-  PaperItem,
   RepoFetchStatus,
   ViewId,
 } from "../src/types/portfolio";
 import { fetchPublicRepos, type GitHubRepo, getRepoCategory } from "../lib/github";
 
-import competitions from "../src/data/competitions.json";
-import awards from "../src/data/awards.json";
 import internships from "../src/data/internships.json";
 import education from "../src/data/education.json";
 import certifications from "../src/data/certifications.json";
@@ -24,13 +21,9 @@ import {
   HUD,
   MenuPanel,
   FloorLabel,
-  Door,
   HeroFloor,
-  FloorWithDoors,
-  ContactFloor,
   Frames,
   Balcony,
-  RoomView,
   DetailModal,
   TrophyModal,
 } from "../src/components";
@@ -329,7 +322,7 @@ export default function HomePage() {
   return (
     <main className="sketch-page">
       {/* Accessibility: Skip to Main Content Link */}
-      <a href="#hero-floor" className="skip-link">
+      <a href="#about-floor" className="skip-link">
         Skip to main content
       </a>
 
@@ -353,44 +346,22 @@ export default function HomePage() {
             setMenuOpen(false);
             scrollToId(id);
           }}
+          onOpenView={(next) => openView(next)}
         />
       )}
 
-      {/* Main Hallway Progression */}
+      {/* Main Progression: Landing Room + 2 Hall of Fame Floors */}
       <div className="hallway">
-        {/* Floor 00: Landing Room / About Me */}
-        <HeroFloor onExplore={() => scrollToId("education-floor")} />
-
-        {/* Floor 01: Education & Certifications */}
-        <FloorWithDoors
-          id="education-floor"
-          number="01"
-          label="the first shelf"
-          title="Education & certifications"
-          doors={[
-            ["education", "Education", "the road so far"],
-            ["certifications", "Certifications", "proof of practice"],
-          ]}
-          onOpen={openView}
+        {/* Floor 00: Landing Room (Left Photo ID Card, Center About Me + 6 Balconies, Right Contact Links) */}
+        <HeroFloor
+          onExplore={() => scrollToId("competitions-floor")}
+          onOpenView={openView}
         />
 
-        {/* Floor 02: Projects & Internships */}
-        <FloorWithDoors
-          id="projects-floor"
-          number="02"
-          label="the workroom"
-          title="Projects & internships"
-          doors={[
-            ["projects", "Projects", "public work from GitHub"],
-            ["internships", "Internships", "things learned in motion"],
-          ]}
-          onOpen={openView}
-        />
-
-        {/* Floor 03: Hall of Fame (Part 1 - Tournaments & Hackathons) */}
+        {/* Floor 01: Hall of Fame (Part 1 - Tournaments & Hackathons) */}
         <section className="floor floor--hall-of-fame" id="competitions-floor">
           <FloorLabel
-            eyebrow="03 / Hall of Fame"
+            eyebrow="01 / Hall of Fame"
             title="Hall of Fame"
             copy="Tournament victories, hackathon championships, and innovation awards."
           />
@@ -413,13 +384,13 @@ export default function HomePage() {
               })
             }
           />
-          <span className="floor__number">03</span>
+          <span className="floor__number">01</span>
         </section>
 
-        {/* Floor 04: Hall of Fame (Part 2 - Honors, Awards & Premier Challenges) */}
-        <section className="floor floor--hall-of-fame" id="awards-floor">
+        {/* Floor 02: Hall of Fame (Part 2 - Honors, Awards & Premier Challenges) */}
+        <section className="floor floor--hall-of-fame floor--hall-of-fame-end" id="awards-floor">
           <FloorLabel
-            eyebrow="04 / Hall of Fame"
+            eyebrow="02 / Hall of Fame"
             title="Hall of Fame"
             copy="Special recognitions, global programming ranks, and merit distinctions."
           />
@@ -442,53 +413,19 @@ export default function HomePage() {
               })
             }
           />
-          <span className="floor__number">04</span>
-        </section>
-
-        {/* Floor 05: Skills Corridor (Single Centered Door) */}
-        <section className="floor floor--corridor floor--skills" id="skills-floor">
-          <FloorLabel
-            eyebrow="05 / tools on the table"
-            title="Skills"
-            copy="No percentage bars. Just the tools, languages and systems that appear in the archive."
-          />
-          <div className="ieee-door-slot">
-            <span className="door-arrow door-arrow--left" aria-hidden="true">↶</span>
-            <Door
-              id="skills"
-              label="Skills"
-              subtitle="languages, AI/ML & tools"
-              icon={<Code2 size={42} />}
-              onOpen={openView}
-            />
-            <span className="door-arrow door-arrow--right" aria-hidden="true">↷</span>
+          <div className="hof-return-wrap">
+            <button
+              type="button"
+              className="return-to-top-btn"
+              onClick={() => scrollToId("about-floor")}
+              aria-label="Return to landing room at top of portfolio"
+            >
+              <ArrowUp size={16} className="return-arrow-icon" aria-hidden="true" />
+              <span className="return-text">RETURN TO TOP</span>
+            </button>
           </div>
-          <span className="floor__number">05</span>
+          <span className="floor__number">02</span>
         </section>
-
-        {/* Floor 06: IEEE Centered Single Door */}
-        <section className="floor floor--corridor floor--ieee" id="ieee-floor">
-          <FloorLabel
-            eyebrow="06 / the society door"
-            title="IEEE"
-            copy="Leadership, workshops, school sessions and the people gathered around a useful idea."
-          />
-          <div className="ieee-door-slot">
-            <span className="door-arrow door-arrow--left" aria-hidden="true">↝</span>
-            <Door
-              id="ieee"
-              label="IEEE"
-              subtitle="education society / KPRIET"
-              icon={<Network size={42} />}
-              onOpen={openView}
-            />
-            <span className="door-arrow door-arrow--right" aria-hidden="true">↜</span>
-          </div>
-          <span className="floor__number">06</span>
-        </section>
-
-        {/* Floor 07: Contact Floor & Footer Plaque */}
-        <ContactFloor />
       </div>
 
       {/* Balcony Overlays for Projects & Internships */}

@@ -3,12 +3,124 @@
 import React, { useState } from "react";
 import { ArrowDown, X } from "lucide-react";
 import profile from "../../data/profile.json";
+import contact from "../../data/contact.json";
+import type { ViewId } from "../../types/portfolio";
+import {
+  CertificationSketchIcon,
+  EducationSketchIcon,
+  EmailSketchIcon,
+  GitHubSketchIcon,
+  IeeeSketchIcon,
+  InternshipsSketchIcon,
+  LinkedInSketchIcon,
+  ProjectsSketchIcon,
+  ResumeSketchIcon,
+  SkillsSketchIcon,
+} from "../common/LandingIcons";
 
 export interface HeroFloorProps {
   onExplore: () => void;
+  onOpenView: (view: Exclude<ViewId, null>) => void;
 }
 
-export function HeroFloor({ onExplore }: HeroFloorProps) {
+interface BalconyPortalItem {
+  id: Exclude<ViewId, null>;
+  label: string;
+  renderIcon: () => React.ReactNode;
+}
+
+const BALCONY_PORTALS: BalconyPortalItem[] = [
+  { id: "education", label: "EDUCATION", renderIcon: () => <EducationSketchIcon /> },
+  { id: "certifications", label: "CERTIFICATION", renderIcon: () => <CertificationSketchIcon /> },
+  { id: "projects", label: "PROJECTS", renderIcon: () => <ProjectsSketchIcon /> },
+  { id: "internships", label: "INTERNSHIPS", renderIcon: () => <InternshipsSketchIcon /> },
+  { id: "skills", label: "SKILLS", renderIcon: () => <SkillsSketchIcon /> },
+  { id: "ieee", label: "IEEE", renderIcon: () => <IeeeSketchIcon /> },
+];
+
+function FrameHanger() {
+  return (
+    <div className="hero-frame-hanger" aria-hidden="true">
+      <svg
+        className="hero-frame-wire-svg"
+        viewBox="0 0 260 52"
+        preserveAspectRatio="none"
+      >
+        <line
+          x1="130"
+          y1="8"
+          x2="24"
+          y2="50"
+          stroke="#3b342c"
+          strokeWidth="2.2"
+          strokeLinecap="round"
+        />
+        <line
+          x1="130"
+          y1="8"
+          x2="236"
+          y2="50"
+          stroke="#3b342c"
+          strokeWidth="2.2"
+          strokeLinecap="round"
+        />
+        <circle cx="130" cy="8" r="4.5" fill="#4a433b" stroke="#1f1a14" strokeWidth="1.5" />
+        <circle cx="128.5" cy="6.5" r="1.4" fill="#ffffff" opacity="0.55" />
+      </svg>
+    </div>
+  );
+}
+
+function PosterBorderSvg({ height = 420 }: { height?: number }) {
+  const bottom = height - 8;
+  const innerBottom = height - 12;
+  return (
+    <svg
+      className="hero-poster-border-svg"
+      viewBox={`0 0 300 ${height}`}
+      preserveAspectRatio="none"
+      aria-hidden="true"
+    >
+      <path
+        d={`M16 8 H284 Q284 16 292 16 V${bottom - 8} Q284 ${bottom - 8} 284 ${bottom} H16 Q16 ${bottom - 8} 8 ${bottom - 8} V16 Q16 16 16 8 Z`}
+        fill="none"
+        stroke="#6d6458"
+        strokeWidth="1"
+        opacity="0.7"
+      />
+      <path
+        d={`M20 12 H280 Q280 20 288 20 V${innerBottom - 8} Q280 ${innerBottom - 8} 280 ${innerBottom} H20 Q20 ${innerBottom - 8} 12 ${innerBottom - 8} V20 Q20 20 20 12 Z`}
+        fill="none"
+        stroke="#8a7f70"
+        strokeWidth="0.7"
+        opacity="0.55"
+      />
+    </svg>
+  );
+}
+
+function PosterFlourish({ flipped = false }: { flipped?: boolean }) {
+  return (
+    <svg className="hero-poster__flourish" viewBox="0 0 180 18" aria-hidden="true">
+      <line x1="6" y1="9" x2="66" y2="9" stroke="#786e61" strokeWidth="1" />
+      <path
+        d={
+          flipped
+            ? "M72 9 C76 14, 82 14, 86 9 C88 6, 92 6, 94 9 C98 14, 104 14, 108 9"
+            : "M72 9 C76 4, 82 4, 86 9 C88 12, 92 12, 94 9 C98 4, 104 4, 108 9"
+        }
+        fill="none"
+        stroke="#595147"
+        strokeWidth="1.2"
+        strokeLinecap="round"
+      />
+      <circle cx="90" cy="9" r="1.8" fill="#595147" />
+      <line x1="114" y1="9" x2="174" y2="9" stroke="#786e61" strokeWidth="1" />
+    </svg>
+  );
+}
+
+export function HeroFloor({ onExplore, onOpenView }: HeroFloorProps) {
   const [photoOpen, setPhotoOpen] = useState(false);
   const photoSrc = "/assets/profile/balakumaran-profile-thumb.webp";
 
@@ -18,149 +130,33 @@ export function HeroFloor({ onExplore }: HeroFloorProps) {
       id="about-floor"
       aria-label="Landing Room — About Balakumaran S S"
     >
-      <div className="hero-room-stage">
-        {/* LEFT SIDE: Framed "ABOUT ME SUMMARY" hanging on the sunlit plaster wall */}
-        <div className="hero-frame-col">
-          <div className="hero-wall-frame-assembly">
-            {/* Wall Nail Pin & Triangular Hanging Wire (/\) */}
-            <div className="hero-frame-hanger" aria-hidden="true">
-              <svg
-                className="hero-frame-wire-svg"
-                viewBox="0 0 260 52"
-                preserveAspectRatio="none"
-              >
-                <line
-                  x1="130"
-                  y1="8"
-                  x2="24"
-                  y2="50"
-                  stroke="#3b342c"
-                  strokeWidth="2.2"
-                  strokeLinecap="round"
-                />
-                <line
-                  x1="130"
-                  y1="8"
-                  x2="236"
-                  y2="50"
-                  stroke="#3b342c"
-                  strokeWidth="2.2"
-                  strokeLinecap="round"
-                />
-                <circle
-                  cx="130"
-                  cy="8"
-                  r="4.5"
-                  fill="#4a433b"
-                  stroke="#1f1a14"
-                  strokeWidth="1.5"
-                />
-                <circle cx="128.5" cy="6.5" r="1.4" fill="#ffffff" opacity="0.55" />
-              </svg>
-            </div>
-
-            {/* Wooden Frame Moulding */}
-            <article className="hero-wood-frame" aria-label="About Me Summary">
-              <div className="hero-frame-matting">
-                <div className="hero-poster-card">
-                  {/* Fine ornamental double border with concave corner brackets */}
-                  <svg
-                    className="hero-poster-border-svg"
-                    viewBox="0 0 300 380"
-                    preserveAspectRatio="none"
-                    aria-hidden="true"
-                  >
-                    <path
-                      d="M16 8 H284 Q284 16 292 16 V364 Q284 364 284 372 H16 Q16 364 8 364 V16 Q16 16 16 8 Z"
-                      fill="none"
-                      stroke="#6d6458"
-                      strokeWidth="1"
-                      opacity="0.7"
-                    />
-                    <path
-                      d="M20 12 H280 Q280 20 288 20 V360 Q280 360 280 368 H20 Q20 360 12 360 V20 Q20 20 20 12 Z"
-                      fill="none"
-                      stroke="#8a7f70"
-                      strokeWidth="0.7"
-                      opacity="0.55"
-                    />
-                  </svg>
-
-                  <h2 className="hero-poster__title">
-                    ABOUT ME
-                    <br />
-                    SUMMARY
-                  </h2>
-
-                  {/* Top Ornamental Divider */}
-                  <svg
-                    className="hero-poster__flourish"
-                    viewBox="0 0 180 18"
-                    aria-hidden="true"
-                  >
-                    <line x1="6" y1="9" x2="66" y2="9" stroke="#786e61" strokeWidth="1" />
-                    <path
-                      d="M72 9 C76 4, 82 4, 86 9 C88 12, 92 12, 94 9 C98 4, 104 4, 108 9"
-                      fill="none"
-                      stroke="#595147"
-                      strokeWidth="1.2"
-                      strokeLinecap="round"
-                    />
-                    <circle cx="90" cy="9" r="1.8" fill="#595147" />
-                    <line x1="114" y1="9" x2="174" y2="9" stroke="#786e61" strokeWidth="1" />
-                  </svg>
-
-                  <p className="hero-poster__summary">{profile.summary}</p>
-
-                  {/* Bottom Ornamental Divider */}
-                  <svg
-                    className="hero-poster__flourish"
-                    viewBox="0 0 180 18"
-                    aria-hidden="true"
-                  >
-                    <line x1="6" y1="9" x2="66" y2="9" stroke="#786e61" strokeWidth="1" />
-                    <path
-                      d="M72 9 C76 14, 82 14, 86 9 C88 6, 92 6, 94 9 C98 14, 104 14, 108 9"
-                      fill="none"
-                      stroke="#595147"
-                      strokeWidth="1.2"
-                      strokeLinecap="round"
-                    />
-                    <circle cx="90" cy="9" r="1.8" fill="#595147" />
-                    <line x1="114" y1="9" x2="174" y2="9" stroke="#786e61" strokeWidth="1" />
-                  </svg>
-                </div>
-              </div>
-            </article>
-          </div>
-        </div>
-
-        {/* RIGHT SIDE: Lanyard & Hanging Photo ID Card (Photo + Name Alone) */}
+      <div className="hero-room-stage hero-room-stage--trio">
+        {/* LEFT COLUMN: Hanging Lanyard & Photo ID Card (Photo + Name Alone) */}
         <div className="hero-lanyard-col">
           <div className="hero-lanyard-assembly">
             {/* Illustrated Lanyard Strap, Secondary Loop & Metal Swivel Clasp */}
             <svg
               className="hero-lanyard-svg"
-              viewBox="0 0 150 235"
+              viewBox="0 0 150 225"
               fill="none"
               xmlns="http://www.w3.org/2000/svg"
               aria-hidden="true"
             >
               {/* Back hanging U-loop of lanyard ribbon */}
               <path
-                d="M105 0 C108 75, 138 158, 119 186 C107 203, 89 180, 83 148"
+                d="M105 0 C108 70, 138 148, 119 176 C107 193, 89 170, 83 138"
                 stroke="#2c2925"
                 strokeWidth="13"
                 strokeLinecap="round"
               />
               <path
-                d="M105 0 C108 75, 138 158, 119 186 C107 203, 89 180, 83 148"
+                d="M105 0 C108 70, 138 148, 119 176 C107 193, 89 170, 83 138"
                 stroke="#9d978f"
                 strokeWidth="9.5"
                 strokeLinecap="round"
               />
               <path
-                d="M108 2 C111 75, 141 158, 122 186"
+                d="M108 2 C111 70, 141 148, 122 176"
                 stroke="#c7c2ba"
                 strokeWidth="2.5"
                 strokeLinecap="round"
@@ -169,18 +165,18 @@ export function HeroFloor({ onExplore }: HeroFloorProps) {
 
               {/* Main Lanyard Strap dropping from top edge (centered at x=75) */}
               <path
-                d="M67 0 L67 142 L83 142 L83 0 Z"
+                d="M67 0 L67 132 L83 132 L83 0 Z"
                 fill="#b5afa6"
                 stroke="#2c2925"
                 strokeWidth="2"
               />
-              <line x1="71" y1="0" x2="71" y2="141" stroke="#857f77" strokeWidth="1" />
-              <line x1="79" y1="0" x2="79" y2="141" stroke="#dcd6ce" strokeWidth="1.2" />
+              <line x1="71" y1="0" x2="71" y2="131" stroke="#857f77" strokeWidth="1" />
+              <line x1="79" y1="0" x2="79" y2="131" stroke="#dcd6ce" strokeWidth="1.2" />
 
               {/* Metallic Strap Slider / Crimp */}
               <rect
                 x="64"
-                y="128"
+                y="118"
                 width="22"
                 height="16"
                 rx="2"
@@ -188,18 +184,18 @@ export function HeroFloor({ onExplore }: HeroFloorProps) {
                 stroke="#2c2925"
                 strokeWidth="2"
               />
-              <line x1="67" y1="132" x2="83" y2="132" stroke="#ffffff" strokeWidth="1.4" opacity="0.7" />
-              <line x1="67" y1="139" x2="83" y2="139" stroke="#7b756d" strokeWidth="1.2" />
+              <line x1="67" y1="122" x2="83" y2="122" stroke="#ffffff" strokeWidth="1.4" opacity="0.7" />
+              <line x1="67" y1="129" x2="83" y2="129" stroke="#7b756d" strokeWidth="1.2" />
 
               {/* D-Ring Loop */}
               <path
-                d="M68 144 H82 C83 154, 80 161, 75 161 C70 161, 67 154, 68 144 Z"
+                d="M68 134 H82 C83 144, 80 151, 75 151 C70 151, 67 144, 68 134 Z"
                 fill="#b4aea6"
                 stroke="#2c2925"
                 strokeWidth="2"
               />
               <path
-                d="M71 147 H79 C79 153, 77.5 156.5, 75 156.5 C72.5 156.5, 71 153, 71 147 Z"
+                d="M71 137 H79 C79 143, 77.5 146.5, 75 146.5 C72.5 146.5, 71 143, 71 137 Z"
                 fill="#e8e2d6"
                 stroke="#2c2925"
                 strokeWidth="1.2"
@@ -208,7 +204,7 @@ export function HeroFloor({ onExplore }: HeroFloorProps) {
               {/* Swivel Collar */}
               <rect
                 x="70"
-                y="160"
+                y="150"
                 width="10"
                 height="9"
                 rx="3"
@@ -219,7 +215,7 @@ export function HeroFloor({ onExplore }: HeroFloorProps) {
 
               {/* Lobster Claw Clasp Hook passing dead-center into Badge Slot */}
               <path
-                d="M75 168 C82 170, 85 178, 83 189 C82 200, 84 210, 81 219 C78 225, 71 225, 68 219 C65 213, 67 204, 72 201 C69 206, 70 215, 74 217 C77 218, 79 211, 78 200 C77 190, 72 183, 69 177 C67 173, 70 168, 75 168 Z"
+                d="M75 158 C82 160, 85 168, 83 179 C82 190, 84 200, 81 209 C78 215, 71 215, 68 209 C65 203, 67 194, 72 191 C69 196, 70 205, 74 207 C77 208, 79 201, 78 190 C77 180, 72 173, 69 167 C67 163, 70 158, 75 158 Z"
                 fill="#c9c4bc"
                 stroke="#2c2925"
                 strokeWidth="1.9"
@@ -227,7 +223,7 @@ export function HeroFloor({ onExplore }: HeroFloorProps) {
               />
               {/* Thumb Trigger Lever */}
               <path
-                d="M69 179 L62 186 L66 189 L71 183 Z"
+                d="M69 169 L62 176 L66 179 L71 173 Z"
                 fill="#a6a098"
                 stroke="#2c2925"
                 strokeWidth="1.6"
@@ -243,7 +239,6 @@ export function HeroFloor({ onExplore }: HeroFloorProps) {
               aria-label={`Inspect ID card photo of ${profile.fullName}`}
               title="Click to inspect ID photo"
             >
-              {/* Top Clear PVC Strip with Punch Holes & Center Slot */}
               <div className="hero-id-holder__header" aria-hidden="true">
                 <span className="hero-id-holder__hole" />
                 <span className="hero-id-holder__slot" />
@@ -264,6 +259,117 @@ export function HeroFloor({ onExplore }: HeroFloorProps) {
             </button>
           </div>
         </div>
+
+        {/* CENTER COLUMN: Wooden Frame with "ABOUT ME SUMMARY" & 6 Embedded Balcony Links */}
+        <div className="hero-about-col">
+          <div className="hero-wall-frame-assembly">
+            <FrameHanger />
+
+            <article className="hero-wood-frame hero-wood-frame--about" aria-label="About Me Summary and Sections">
+              <div className="hero-frame-matting">
+                <div className="hero-poster-card hero-poster-card--about">
+                  <PosterBorderSvg height={460} />
+
+                  <h2 className="hero-poster__title">
+                    ABOUT ME
+                    <br />
+                    SUMMARY
+                  </h2>
+
+                  <PosterFlourish />
+
+                  <p className="hero-poster__summary">{profile.summary}</p>
+
+                  {/* 6 Illustrated Balcony Navigation Portals */}
+                  <nav className="hero-portals-grid" aria-label="Portfolio sections">
+                    {BALCONY_PORTALS.map((item) => (
+                      <button
+                        key={item.id}
+                        type="button"
+                        className="hero-portal-btn"
+                        data-portal-id={item.id}
+                        onClick={() => onOpenView(item.id)}
+                        aria-label={`Open ${item.label} balcony`}
+                      >
+                        <span className="hero-portal-btn__icon">
+                          {item.renderIcon()}
+                        </span>
+                        <span className="hero-portal-btn__label">{item.label}</span>
+                      </button>
+                    ))}
+                  </nav>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        {/* RIGHT COLUMN: Wooden Frame with "CONTACT LINKS" */}
+        <div className="hero-contact-col">
+          <div className="hero-wall-frame-assembly">
+            <FrameHanger />
+
+            <article className="hero-wood-frame hero-wood-frame--contact" aria-label="Contact Links">
+              <div className="hero-frame-matting">
+                <div className="hero-poster-card hero-poster-card--contact">
+                  <PosterBorderSvg height={420} />
+
+                  <h2 className="hero-poster__title">
+                    CONTACT
+                    <br />
+                    LINKS
+                  </h2>
+
+                  <PosterFlourish />
+
+                  <div className="hero-contact-links-list">
+                    <a
+                      href={contact.linkedin || profile.socialLinks[0].url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="hero-contact-link-row"
+                      aria-label="Open LinkedIn profile"
+                    >
+                      <LinkedInSketchIcon />
+                      <span className="hero-contact-link-row__label">LINKEDIN</span>
+                    </a>
+
+                    <a
+                      href={contact.github || profile.socialLinks[1].url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="hero-contact-link-row"
+                      aria-label="Open GitHub profile"
+                    >
+                      <GitHubSketchIcon />
+                      <span className="hero-contact-link-row__label">GITHUB</span>
+                    </a>
+
+                    <a
+                      href={`mailto:${contact.email}?subject=Balakumaran%20SS%20-%20Resume%20Request`}
+                      className="hero-contact-link-row"
+                      aria-label="Request Resume Link via Email"
+                    >
+                      <ResumeSketchIcon />
+                      <span className="hero-contact-link-row__label">RESUME LINK</span>
+                    </a>
+
+                    <a
+                      href={`mailto:${contact.email}`}
+                      className="hero-contact-link-row"
+                      aria-label={`Email ${contact.email}`}
+                    >
+                      <EmailSketchIcon />
+                      <span className="hero-contact-link-row__label">EMAIL</span>
+                    </a>
+                  </div>
+
+                  <PosterFlourish flipped />
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
       </div>
 
       {/* Bottom Center: Carved Wooden Scroll Down Sign on Floorboards */}
@@ -271,7 +377,7 @@ export function HeroFloor({ onExplore }: HeroFloorProps) {
         className="scroll-sign hero-scroll-sign"
         type="button"
         onClick={onExplore}
-        aria-label="Scroll down to explore"
+        aria-label="Scroll down to explore Hall of Fame"
       >
         <span>scroll down to explore</span>
         <ArrowDown size={18} className="scroll-sign__arrow" />
