@@ -7185,11 +7185,11 @@ a {
 
 .balcony-clothesline-svg-wrap {
   position: absolute;
-  top: 14px;
+  top: 2px;
   left: 50%;
   width: 100vw;
   transform: translateX(-50%);
-  height: 48px;
+  height: 66px;
   pointer-events: none;
   z-index: 6;
   overflow: visible;

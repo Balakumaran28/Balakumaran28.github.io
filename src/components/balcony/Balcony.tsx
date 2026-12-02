@@ -166,7 +166,7 @@ export function Balcony({
                 stroke="#4d4d4d"
                 strokeWidth="4"
                 strokeMiterlimit="10"
-                d="M0,10 Q600,66 1200,10"
+                d="M0,4 Q600,122 1200,4"
               />
             </svg>
           </div>
