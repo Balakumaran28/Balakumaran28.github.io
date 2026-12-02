@@ -85,7 +85,7 @@ const STUDIO_OBJECTS: StudioObjectConfig[] = [
   {
     id: "headphones",
     src: "/assets/studio-objects/headphones.png",
-    alt: "Matte black over-ear headphones on desk",
+    alt: "Vintage cognac leather and antique brass headphones on desk",
     ariaLabel: "Toggle interactive portfolio sound",
     placement: "desk",
   },
@@ -99,7 +99,7 @@ const STUDIO_OBJECTS: StudioObjectConfig[] = [
   {
     id: "laptop",
     src: "/assets/studio-objects/laptop.png",
-    alt: "Open silver coding laptop",
+    alt: "Dark bronze and antique brass coding laptop on desk",
     ariaLabel: "Interact with coding laptop workspace",
     placement: "desk",
   },
