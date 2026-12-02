@@ -5801,6 +5801,27 @@ a {
   }
 }
 
+/* Phone-Sized Screens (< 768px): Hide decorative room & desk props while keeping top theme lamp */
+@media (max-width: 767px) {
+  .hero-studio-obj--window,
+  .hero-studio-obj--plant,
+  .hero-studio-obj--lantern,
+  .hero-studio-obj--laptop,
+  .hero-studio-obj--notebook,
+  .hero-studio-obj--headphones {
+    display: none !important;
+  }
+
+  .hero-studio-objects {
+    padding: 0;
+    min-height: 0;
+  }
+
+  .hero-studio-desk {
+    height: 76px;
+  }
+}
+
 /* =============================================================================
    Phase 3 — Hallway Corridor & Tactile Wooden Door System
    Authentic hallway-floor.png backdrop, panelled wood doors, signs, and stickers.
