@@ -11,6 +11,7 @@ import type { ComponentType, ReactNode } from "react";
 // =============================================================================
 
 export type ViewId =
+  | "hall-of-fame"
   | "education"
   | "certifications"
   | "projects"

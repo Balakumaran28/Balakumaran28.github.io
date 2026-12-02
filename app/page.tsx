@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useMemo, useState } from "react";
-import { ArrowUp } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import type {
   FrameEntry,
   ModalPayload,
@@ -312,6 +312,23 @@ export default function HomePage() {
     },
   });
 
+  const openHallOfFameEntry = (entry: FrameEntry, verifiedLabel: string) => {
+    openModal({
+      title: entry.name,
+      eyebrow: `${entry.year ?? "All-Time"} / Hall of Fame`,
+      description:
+        entry.description ??
+        `${entry.result}${entry.organizer ? ` at ${entry.organizer}` : ""}.`,
+      tags: [
+        entry.result,
+        entry.category,
+        entry.organizer ?? verifiedLabel,
+        entry.asset ? verifiedLabel : "Owner Verified",
+      ].filter(Boolean) as string[],
+      image: entry.asset ? asset(entry.asset) : null,
+    });
+  };
+
   return (
     <main className="sketch-page">
       {/* Accessibility: Skip to Main Content Link */}
@@ -343,85 +360,74 @@ export default function HomePage() {
         />
       )}
 
-      {/* Main Progression: Landing Room + 2 Hall of Fame Floors */}
+      {/* Main Landing Room View */}
       <div className="hallway">
-        {/* Floor 00: Landing Room (Left Photo ID Card, Center About Me + 6 Balconies, Right Contact Links) */}
         <HeroFloor
-          onExplore={() => scrollToId("competitions-floor")}
+          onExplore={() => openView("hall-of-fame")}
           onOpenView={openView}
           soundOn={soundOn}
           onToggleSound={handleToggleSound}
         />
-
-        {/* Floor 01: Hall of Fame (Part 1 - Tournaments & Hackathons) */}
-        <section className="floor floor--hall-of-fame" id="competitions-floor">
-          <FloorLabel
-            eyebrow="01 / Hall of Fame"
-            title="Hall of Fame"
-            copy="Tournament victories, hackathon championships, and innovation awards."
-          />
-          <Frames
-            entries={hallOfFameFloor3}
-            onOpen={(entry) =>
-              openModal({
-                title: entry.name,
-                eyebrow: `${entry.year ?? "All-Time"} / Hall of Fame`,
-                description:
-                  entry.description ??
-                  `${entry.result}${entry.organizer ? ` at ${entry.organizer}` : ""}.`,
-                tags: [
-                  entry.result,
-                  entry.category,
-                  entry.organizer ?? "Organizer not listed",
-                  entry.asset ? "Verified Certificate" : "Owner Verified",
-                ].filter(Boolean) as string[],
-                image: entry.asset ? asset(entry.asset) : null,
-              })
-            }
-          />
-          <span className="floor__number">01</span>
-        </section>
-
-        {/* Floor 02: Hall of Fame (Part 2 - Honors, Awards & Premier Challenges) */}
-        <section className="floor floor--hall-of-fame floor--hall-of-fame-end" id="awards-floor">
-          <FloorLabel
-            eyebrow="02 / Hall of Fame"
-            title="Hall of Fame"
-            copy="Special recognitions, global programming ranks, and merit distinctions."
-          />
-          <Frames
-            entries={hallOfFameFloor4}
-            onOpen={(entry) =>
-              openModal({
-                title: entry.name,
-                eyebrow: `${entry.year ?? "All-Time"} / Hall of Fame`,
-                description:
-                  entry.description ??
-                  `${entry.result}${entry.organizer ? ` at ${entry.organizer}` : ""}.`,
-                tags: [
-                  entry.result,
-                  entry.category,
-                  entry.organizer ?? "Recognition",
-                  entry.asset ? "Verified Plaque & Certificate" : "Owner Verified",
-                ].filter(Boolean) as string[],
-                image: entry.asset ? asset(entry.asset) : null,
-              })
-            }
-          />
-          <div className="hof-return-wrap">
-            <button
-              type="button"
-              className="return-to-top-btn"
-              onClick={() => scrollToId("about-floor")}
-              aria-label="Return to landing room at top of portfolio"
-            >
-              <ArrowUp size={16} className="return-arrow-icon" aria-hidden="true" />
-              <span className="return-text">RETURN TO TOP</span>
-            </button>
-          </div>
-          <span className="floor__number">02</span>
-        </section>
       </div>
+
+      {/* Hall of Fame Gallery Overlay (Opened from Desk "Hall of Fame" Button / Trophy / Menu) */}
+      {view === "hall-of-fame" && (
+        <div
+          className="hof-overlay"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Hall of Fame Gallery"
+        >
+          <button
+            type="button"
+            className="balcony-back-btn hof-overlay__back"
+            onClick={closeView}
+            aria-label="Return to Landing Room"
+          >
+            <ArrowLeft size={18} aria-hidden="true" />
+            <span>Return to Landing</span>
+          </button>
+
+          {/* Floor 01: Hall of Fame (Part 1 - Tournaments & Hackathons) */}
+          <section className="floor floor--hall-of-fame" id="competitions-floor">
+            <FloorLabel
+              eyebrow="01 / Hall of Fame"
+              title="Hall of Fame"
+              copy="Tournament victories, hackathon championships, and innovation awards."
+            />
+            <Frames
+              entries={hallOfFameFloor3}
+              onOpen={(entry) => openHallOfFameEntry(entry, "Verified Certificate")}
+            />
+            <span className="floor__number">01</span>
+          </section>
+
+          {/* Floor 02: Hall of Fame (Part 2 - Honors, Awards & Premier Challenges) */}
+          <section className="floor floor--hall-of-fame floor--hall-of-fame-end" id="awards-floor">
+            <FloorLabel
+              eyebrow="02 / Hall of Fame"
+              title="Hall of Fame"
+              copy="Special recognitions, global programming ranks, and merit distinctions."
+            />
+            <Frames
+              entries={hallOfFameFloor4}
+              onOpen={(entry) => openHallOfFameEntry(entry, "Verified Plaque & Certificate")}
+            />
+            <div className="hof-return-wrap">
+              <button
+                type="button"
+                className="return-to-top-btn"
+                onClick={closeView}
+                aria-label="Return to Landing Room"
+              >
+                <ArrowLeft size={16} className="return-arrow-icon" aria-hidden="true" />
+                <span className="return-text">RETURN TO LANDING</span>
+              </button>
+            </div>
+            <span className="floor__number">02</span>
+          </section>
+        </div>
+      )}
 
       {/* Balcony Overlays for Projects & Internships */}
       {view === "projects" && (
@@ -635,9 +641,8 @@ export default function HomePage() {
             setTrophyOpen(false);
           }}
           onJumpToAwards={() => {
-            sound.playClick();
             setTrophyOpen(false);
-            scrollToId("awards-floor");
+            openView("hall-of-fame");
           }}
         />
       )}

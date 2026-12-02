@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { ArrowDown, ArrowUpRight, ExternalLink, X } from "lucide-react";
+import { ArrowUpRight, ExternalLink, Trophy, X } from "lucide-react";
 import profile from "../../data/profile.json";
 import contact from "../../data/contact.json";
 import type { ViewId } from "../../types/portfolio";
@@ -710,15 +710,15 @@ export function HeroFloor({
         </div>
       )}
 
-      {/* Bottom Center: Carved Wooden Scroll Down Plaque on Desk */}
+      {/* Bottom Center: Carved Wooden Hall of Fame Plaque on Desk */}
       <button
         className="scroll-sign hero-scroll-sign"
         type="button"
         onClick={onExplore}
-        aria-label="Scroll down to explore Hall of Fame"
+        aria-label="Open Hall of Fame gallery"
       >
-        <span>scroll down to explore</span>
-        <ArrowDown size={18} className="scroll-sign__arrow" />
+        <Trophy size={17} className="hero-scroll-sign__icon" aria-hidden="true" />
+        <span>Hall of Fame</span>
       </button>
 
       {/* Lightbox Modal when clicking the ID Card Photo */}

@@ -5304,6 +5304,29 @@ a {
   outline-offset: 3px;
 }
 
+.hero-scroll-sign__icon {
+  flex-shrink: 0;
+  color: #e8be76;
+}
+
+/* Interactive Hall of Fame Fullscreen Overlay (Opened from Desk "Hall of Fame" Button) */
+.hof-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: var(--scene);
+  animation: balconyFadeIn 0.25s ease both;
+}
+
+.hof-overlay__back {
+  position: fixed !important;
+  top: 20px;
+  left: 24px;
+  z-index: 70;
+}
+
 .scroll-sign__arrow {
   animation: bounceDown 1.6s infinite ease-in-out;
 }

@@ -10,11 +10,10 @@ export interface MenuPanelProps {
 
 const FLOOR_LINKS: [string, string][] = [
   ["about-floor", "Landing Room"],
-  ["competitions-floor", "01 / Hall of Fame"],
-  ["awards-floor", "02 / Hall of Fame"],
 ];
 
 const BALCONY_LINKS: [Exclude<ViewId, null>, string][] = [
+  ["hall-of-fame", "Hall of Fame"],
   ["education", "Education"],
   ["certifications", "Certifications"],
   ["projects", "Projects"],
